@@ -6,9 +6,52 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 11. Complemento único da 10 (24/12/2026)
+
+Já colou a 10? Cole **só este bloco**, uma vez. Ele junta tudo o que faltava.
+
+```text
+Complemento do modo automático. Não pare o que está fazendo e não me faça perguntas. Acrescente estes itens ao PROGRESSO.md. O que já estiver feito, não repita. Onde discordar da mensagem anterior, vale este. As outras regras e limites continuam iguais.
+
+COPIAR A NOVA UX, SEM ZIP
+Não baixe zip: é bloqueado aqui. Copie arquivo por arquivo, do mesmo jeito que copiou a pasta apolo.
+- A lista completa, com o endereço de cada arquivo, está em https://raw.githubusercontent.com/Ronildoc095/apolo/main/ARQUIVOS-UX.txt (116 arquivos).
+- Grave cada um no mesmo caminho dentro do projeto do app, na pasta apollo-ux. Copie os bytes como vieram: imagens e fonte são binários, e os textos não podem mudar de codificação nem de quebra de linha.
+- Confira o tamanho e o sha256 de cada um com a lista. O que não bater, copie de novo.
+- Comece pelos 68 primeiros, que são os essenciais. As 48 imagens de telas/ vêm por último: se alguma não vier, siga, porque o conferir.cjs gera as referências pelo protótipo.
+- Se o endereço raw for bloqueado, use a página do arquivo em https://github.com/Ronildoc095/apolo/tree/nova-ux/apollo-ux. Se nada funcionar, não contorne: anote, faça as Etapas 1 e 4 e o que mais não depender do layout.
+
+ETAPA 3B - O QUE AINDA FALTA DO APOLO (depois da Etapa 3, antes da 4)
+a) Sites: abrir direto no resultado da busca (atalhos.ts) e rodar oculto ou visível, como eu pedir, sem travar a conversa. Continua exigindo meu clique para comprar, enviar ou apagar.
+b) Fontes diretas que o app ainda não tem: bolsa (B3) e resultado de empresas (CVM), de fontes.ts, no chat e na voz. Se a rede bloquear, anote e deixe o caminho atual.
+c) Ativação pelo nome no computador, fora da reunião: use o reconhecimento local (vosk) do Apolo, sem mandar som para fora enquanto espera. Desligada por padrão, com botão em Configurações e aviso visível de microfone ligado. A palavra é a que o app já usa. Se o modelo de voz local não puder ser baixado, não contorne: anote e siga.
+d) No RELATORIO.md, inclua uma tabela com cada função do Apolo: igual, parcial ou não entrou, com o motivo e o tempo medido ao lado do tempo do Apolo.
+
+ETAPA 3C - REUNIÃO DO TEAMS SEM DEPENDER SÓ DA LEGENDA (depois da 3B)
+Objetivo: perceber o nome pelo som, como o Apolo, usando o agente de voz que já existe, sem alterar nada na Bridge.
+a) Ouça o som da chamada no próprio computador com o reconhecimento local (vosk), só para achar o nome. Veja gramatica.ts e a parte de ativação da skill voz-multi-sessoes. Aceite as variações com que o nome costuma ser ouvido.
+b) Mantenha a legenda ligada como segunda opção: vale o que perceber o nome primeiro, sem responder duas vezes.
+c) Guarde só na memória os últimos 5 segundos de som. Quando o nome for ouvido, mande esse trecho e o que vier depois para o Realtime que já funciona, para a pergunta não chegar cortada. Fora disso, o som não sai do computador.
+d) Deixe a conexão de voz pronta desde a entrada na reunião, se isso não gerar custo nem resposta sozinha.
+e) Trave a saída no código: a voz só vai para o microfone da chamada durante um atendimento. Resposta que surgir fora disso é cancelada e nunca é ouvida.
+f) Depois de responder, aceite a continuação pelo tempo que o app já usa e volte ao silêncio.
+g) Teste com áudio gravado ou gerado, sem dado real: nome bem dito, nome abafado, duas pessoas falando juntas, "bits" dito em outro contexto e conversa sem o nome. Mostre acertos, falsos chamados e o tempo do fim da pergunta até o som. Não entre em reunião de verdade.
+h) Só fica ligado se acertar mais do que a legenda sozinha, sem mais falsos chamados. Senão, deixe desligado e anote. Se o modelo local não puder ser baixado, anote e siga.
+
+ORDEM: termine a etapa atual, siga a sequência normal, faça a 3B e a 3C depois da Etapa 3 e, por fim, as Etapas 4 e 5. Siga até o fim.
+```
+
+**Se ele parar no meio, cole só isto:**
+
+```text
+Continue de onde parou. Leia o PROGRESSO.md e siga até o fim, no modo automático, com as mesmas regras. Não me faça perguntas.
+```
+
+---
+
 ## 10. MODO AUTOMÁTICO: terminar tudo, de ponta a ponta (24/12/2026)
 
-Cole só esta. Ela vale no lugar das respostas 8 e 9.
+Já colada. O que faltava está na 11.
 
 ```text
 Vou ficar fora e não consigo aprovar nada. Trabalhe sozinho, sem parar, até concluir tudo: as melhorias de desempenho que faltam e a interface nova. Esta mensagem é o meu ok para todas as fases abaixo e substitui todo "pare", "pergunte" e "espere meu ok" das mensagens anteriores e do apollo-ux/PROMPT.md. As outras regras continuam valendo.
@@ -130,41 +173,6 @@ Não baixe zip: é bloqueado aqui. Copie arquivo por arquivo, do mesmo jeito que
 - Confira o tamanho e o sha256 de cada um com a lista. O que não bater, copie de novo.
 - Comece pelos 68 primeiros, que são os essenciais. As 48 imagens de telas/ vêm por último: se alguma não vier, siga, porque o conferir.cjs gera as referências pelo protótipo.
 - Se o endereço raw for bloqueado, use a página do arquivo em https://github.com/Ronildoc095/apolo/tree/nova-ux/apollo-ux. Se nada funcionar, não contorne: anote, faça as Etapas 1 e 4 e o que mais não depender do layout.
-```
-
-**Se a resposta 10 que você colou não tinha a "ETAPA 3C", cole também isto:**
-
-```text
-Complemento, sem parar o que está fazendo. Acrescente ao PROGRESSO.md. Vale no lugar do que foi dito antes sobre a reunião continuar como está:
-
-ETAPA 3C - REUNIÃO DO TEAMS SEM DEPENDER SÓ DA LEGENDA (depois da 3B)
-Objetivo: perceber o nome pelo som, como o Apolo, usando o agente de voz que já existe, sem alterar nada na Bridge.
-a) Ouça o som da chamada no próprio computador com o reconhecimento local (vosk), só para achar o nome. Veja gramatica.ts e a parte de ativação da skill voz-multi-sessoes. Aceite as variações com que o nome costuma ser ouvido.
-b) Mantenha a legenda ligada como segunda opção: vale o que perceber o nome primeiro, sem responder duas vezes.
-c) Guarde só na memória os últimos 5 segundos de som. Quando o nome for ouvido, mande esse trecho e o que vier depois para o Realtime que já funciona, para a pergunta não chegar cortada. Fora disso, o som não sai do computador.
-d) Deixe a conexão de voz pronta desde a entrada na reunião, se isso não gerar custo nem resposta sozinha.
-e) Trave a saída no código: a voz só vai para o microfone da chamada durante um atendimento. Resposta que surgir fora disso é cancelada e nunca é ouvida.
-f) Depois de responder, aceite a continuação pelo tempo que o app já usa e volte ao silêncio.
-g) Teste com áudio gravado ou gerado, sem dado real: nome bem dito, nome abafado, duas pessoas falando juntas, "bits" dito em outro contexto e conversa sem o nome. Mostre acertos, falsos chamados e o tempo do fim da pergunta até o som. Não entre em reunião de verdade.
-h) Só fica ligado se acertar mais do que a legenda sozinha, sem mais falsos chamados. Senão, deixe desligado e anote. Se o modelo local não puder ser baixado, anote e siga.
-```
-
-**Se a resposta 10 que você colou não tinha a "ETAPA 3B", cole também isto:**
-
-```text
-Complemento, sem parar o que está fazendo. Acrescente ao PROGRESSO.md:
-
-ETAPA 3B - O QUE AINDA FALTA DO APOLO (depois da Etapa 3, antes da 4)
-a) Sites: abrir direto no resultado da busca (atalhos.ts) e rodar oculto ou visível, como eu pedir, sem travar a conversa. Continua exigindo meu clique para comprar, enviar ou apagar.
-b) Fontes diretas que o app ainda não tem: bolsa (B3) e resultado de empresas (CVM), de fontes.ts, no chat e na voz. Se a rede bloquear, anote e deixe o caminho atual.
-c) Ativação pelo nome no computador, fora da reunião: use o reconhecimento local (vosk) do Apolo, sem mandar som para fora enquanto espera. Desligada por padrão, com botão em Configurações e aviso visível de microfone ligado. A palavra é a que o app já usa. Se o modelo de voz local não puder ser baixado, não contorne: anote e siga.
-d) No RELATORIO.md, inclua uma tabela com cada função do Apolo: igual, parcial ou não entrou, com o motivo e o tempo medido ao lado do tempo do Apolo.
-```
-
-**Se ele parar no meio, cole só isto:**
-
-```text
-Continue de onde parou. Leia o PROGRESSO.md e siga até o fim, no modo automático, com as mesmas regras. Não me faça perguntas.
 ```
 
 ---
