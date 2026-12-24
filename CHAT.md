@@ -6,6 +6,52 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 3. Como seguir na Fase 2: opção A2 (24/12/2026)
+
+```text
+Sigo com a A2: pelo agente local, com um modelo que não seja Gemini. Não faça a B nem a C.
+
+MODELO
+Não comece pelo Opus: ele tende a ser lento e caro para respostas rápidas. Compare, nesta ordem, os que eu já tenho liberados:
+   1º GPT-6 luna (o motor do Apolo foi feito com ele). Confirme que o agente local converte para Responses quando o Apolo pede em /v1/chat/completions, incluindo tools e várias tool_calls.
+   2º Claude Haiku, se não usar o caminho assíncrono que precisa ficar consultando.
+   3º Claude Sonnet.
+   Opus só se nenhum dos três passar.
+Fica o mais rápido que passar em tudo: ferramentas, várias chamadas na mesma resposta e JSON com esquema. Deixe em MODELO, sem fixar no código. O chat do app continua com o modelo dele.
+
+AUTORIZAÇÃO 1: subir o agente de teste com npm run dev:web. Pode, com estas condições:
+- só em 127.0.0.1, em porta diferente da do app aberto, sem fechar nem alterar o app;
+- leia o script antes e me avise se ele apagar, migrar ou gravar algo nos dados que o app usa. Nesse caso, pare;
+- eu mesmo faço o login se ele pedir. Não abra, não copie e não mostre credencial;
+- a regra de quais modelos posso usar continua valendo;
+- encerre no fim só o agente de teste que você abriu.
+
+AUTORIZAÇÃO 2: instalar os pacotes, só dentro da pasta apolo. Use este comando, que não baixa o Electron nem roda scripts de instalação:
+   npm ci --omit=dev --ignore-scripts
+Ele instala ws, playwright-core e vosk-browser, nas versões do package-lock.json. Use o registro de pacotes configurado pelo banco. Se for bloqueado, não contorne: pare e me mostre o erro. A pasta node_modules não entra no git.
+
+ORDEM
+a) cópia de segurança ou branch, e me diga como voltar atrás;
+b) instalar os pacotes;
+c) subir o agente de teste;
+d) testar os modelos, só com frases inventadas, sem e-mail, agenda nem dado do banco;
+e) rodar o testeBridge com o modelo escolhido, com voz e transcrição vazias;
+f) encerrar o agente de teste.
+
+ME MOSTRE
+- uma tabela por modelo: ferramentas, várias chamadas, JSON com esquema, tempo médio de 5 pedidos simples e de 5 com ferramenta;
+- a saída real do testeBridge, sem chave, token nem endereço;
+- 4 pedidos ao mesmo tempo: o tempo total e o de cada um;
+- o git diff provando que nenhum arquivo visual mudou.
+
+PARA A FASE 3 (não faça agora, só me diga o plano)
+No app de verdade, a chave local muda a cada abertura e fica só na memória. O motor deve recebê-la do próprio app, em memória, pelo processo principal, usando IA_AUTENTICACAO=agente e usarToken(). Nunca grave a chave em arquivo, log ou variável de ambiente, nem mande para a tela.
+
+Pare no fim da Fase 2 e espere meu ok.
+```
+
+---
+
 ## 2. Escolhas para começar a Fase 2 (24/12/2026)
 
 ```text
