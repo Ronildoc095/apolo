@@ -79,11 +79,22 @@ b) Fontes diretas que o app ainda não tem: bolsa (B3) e resultado de empresas (
 c) Ativação pelo nome no computador, fora da reunião: use o reconhecimento local (vosk) do Apolo, sem mandar som para fora enquanto espera. Desligada por padrão, com botão em Configurações e aviso visível de microfone ligado. A palavra é a que o app já usa. Se o modelo de voz local não puder ser baixado, não contorne: anote e siga.
 d) No RELATORIO.md, inclua uma tabela com cada função do Apolo: igual, parcial ou não entrou, com o motivo e o tempo medido ao lado do tempo do Apolo.
 
+ETAPA 3C - REUNIÃO DO TEAMS SEM DEPENDER SÓ DA LEGENDA (depois da 3B)
+Objetivo: perceber o nome pelo som, como o Apolo, usando o agente de voz que já existe, sem alterar nada na Bridge.
+a) Ouça o som da chamada no próprio computador com o reconhecimento local (vosk), só para achar o nome. Veja gramatica.ts e a parte de ativação da skill voz-multi-sessoes. Aceite as variações com que o nome costuma ser ouvido.
+b) Mantenha a legenda ligada como segunda opção: vale o que perceber o nome primeiro, sem responder duas vezes.
+c) Guarde só na memória os últimos 5 segundos de som. Quando o nome for ouvido, mande esse trecho e o que vier depois para o Realtime que já funciona, para a pergunta não chegar cortada. Fora disso, o som não sai do computador.
+d) Deixe a conexão de voz pronta desde a entrada na reunião, se isso não gerar custo nem resposta sozinha.
+e) Trave a saída no código: a voz só vai para o microfone da chamada durante um atendimento. Resposta que surgir fora disso é cancelada e nunca é ouvida.
+f) Depois de responder, aceite a continuação pelo tempo que o app já usa e volte ao silêncio.
+g) Teste com áudio gravado ou gerado, sem dado real: nome bem dito, nome abafado, duas pessoas falando juntas, "bits" dito em outro contexto e conversa sem o nome. Mostre acertos, falsos chamados e o tempo do fim da pergunta até o som. Não entre em reunião de verdade.
+h) Só fica ligado se acertar mais do que a legenda sozinha, sem mais falsos chamados. Senão, deixe desligado e anote. Se o modelo local não puder ser baixado, anote e siga.
+
 ETAPA 4 - SEGURANÇA
 a) e-mail, mensagem e convite só saem com o clique em Enviar. "Enviar" ou "sim" falado abre a confirmação na tela, mas não envia;
 b) na reunião, recusar agenda, e-mail e mensagens de outra pessoa, e pedir "Pode falar" na tela antes de dizer algo meu em voz alta;
 c) na reunião, o nome mostra "assistente de IA" e ele se apresenta ao entrar. Não entre em reunião de verdade para testar.
-O agente de voz só para reunião e o envio contínuo do som ficam só como proposta escrita: dependem do banco.
+O agente de voz só para reunião e o envio contínuo do som à Bridge ficam só como proposta escrita: dependem do banco. A Etapa 3C não depende disso.
 
 ETAPA 5 - TESTAR E EMPACOTAR
 - Rode todos os testes do app e crie testes para o que mudou.
@@ -119,6 +130,23 @@ Não baixe zip: é bloqueado aqui. Copie arquivo por arquivo, do mesmo jeito que
 - Confira o tamanho e o sha256 de cada um com a lista. O que não bater, copie de novo.
 - Comece pelos 68 primeiros, que são os essenciais. As 48 imagens de telas/ vêm por último: se alguma não vier, siga, porque o conferir.cjs gera as referências pelo protótipo.
 - Se o endereço raw for bloqueado, use a página do arquivo em https://github.com/Ronildoc095/apolo/tree/nova-ux/apollo-ux. Se nada funcionar, não contorne: anote, faça as Etapas 1 e 4 e o que mais não depender do layout.
+```
+
+**Se a resposta 10 que você colou não tinha a "ETAPA 3C", cole também isto:**
+
+```text
+Complemento, sem parar o que está fazendo. Acrescente ao PROGRESSO.md. Vale no lugar do que foi dito antes sobre a reunião continuar como está:
+
+ETAPA 3C - REUNIÃO DO TEAMS SEM DEPENDER SÓ DA LEGENDA (depois da 3B)
+Objetivo: perceber o nome pelo som, como o Apolo, usando o agente de voz que já existe, sem alterar nada na Bridge.
+a) Ouça o som da chamada no próprio computador com o reconhecimento local (vosk), só para achar o nome. Veja gramatica.ts e a parte de ativação da skill voz-multi-sessoes. Aceite as variações com que o nome costuma ser ouvido.
+b) Mantenha a legenda ligada como segunda opção: vale o que perceber o nome primeiro, sem responder duas vezes.
+c) Guarde só na memória os últimos 5 segundos de som. Quando o nome for ouvido, mande esse trecho e o que vier depois para o Realtime que já funciona, para a pergunta não chegar cortada. Fora disso, o som não sai do computador.
+d) Deixe a conexão de voz pronta desde a entrada na reunião, se isso não gerar custo nem resposta sozinha.
+e) Trave a saída no código: a voz só vai para o microfone da chamada durante um atendimento. Resposta que surgir fora disso é cancelada e nunca é ouvida.
+f) Depois de responder, aceite a continuação pelo tempo que o app já usa e volte ao silêncio.
+g) Teste com áudio gravado ou gerado, sem dado real: nome bem dito, nome abafado, duas pessoas falando juntas, "bits" dito em outro contexto e conversa sem o nome. Mostre acertos, falsos chamados e o tempo do fim da pergunta até o som. Não entre em reunião de verdade.
+h) Só fica ligado se acertar mais do que a legenda sozinha, sem mais falsos chamados. Senão, deixe desligado e anote. Se o modelo local não puder ser baixado, anote e siga.
 ```
 
 **Se a resposta 10 que você colou não tinha a "ETAPA 3B", cole também isto:**
