@@ -8,7 +8,7 @@ await build({
   platform: "node", format: "cjs", target: "node24", external: ["electron", "playwright-core", "bufferutil", "utf-8-validate"],
 });
 
-await build({ entryPoints: ["electron/ponte.ts"], outfile: "dist-electron/ponte.cjs", bundle: true, platform: "node", format: "cjs", target: "node24", external: ["electron"] });
+for (const ponte of ["ponte", "ponteMotor"]) await build({ entryPoints: [`electron/${ponte}.ts`], outfile: `dist-electron/${ponte}.cjs`, bundle: true, platform: "node", format: "cjs", target: "node24", external: ["electron"] });
 
 if (process.argv.includes("--pacote")) {
   const { packager } = await import("@electron/packager");

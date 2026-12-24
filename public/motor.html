@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Motor</title>
+<!-- Página invisível: só microfone, nome de ativação e som. Nenhum visual: a interface é a do seu agente. -->
+<script type="module">
+import { criarMotor } from "/motor.js";
+const motor = criarMotor({ aoEvento: (e) => window.ponteMotor.evento(e) });
+window.ponteMotor.aoComando((m) => motor.comando(m));
+</script>
+</html>

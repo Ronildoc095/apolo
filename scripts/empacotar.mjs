@@ -12,7 +12,7 @@ await build({
 writeFileSync("dist/sea.json", JSON.stringify({
   main: "dist/servidor.cjs", output: process.platform === "win32" ? "dist/multi-sessoes.exe" : "dist/multi-sessoes",
   disableExperimentalSEAWarning: true,
-  assets: { "index.html": "public/index.html", "microfone.js": "public/microfone.js", "outlook.ps1": "public/outlook.ps1", "teams.ps1": "public/teams.ps1", "flutuante.html": "public/flutuante.html",
+  assets: { "index.html": "public/index.html", "microfone.js": "public/microfone.js", "outlook.ps1": "public/outlook.ps1", "teams.ps1": "public/teams.ps1", "flutuante.html": "public/flutuante.html", "motor.html": "public/motor.html", "motor.js": "public/motor.js",
     ...Object.fromEntries(["vosk.js", "modelo.tar.gz", "vocabulario.txt"].map((n) => [`voz-local/${n}`, `public/voz-local/${n}`]).filter(([, c]) => existsSync(c))) },
 }));
 execFileSync(process.execPath, ["--build-sea", "dist/sea.json"], { stdio: "inherit" });

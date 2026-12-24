@@ -33,6 +33,8 @@ export interface OpcoesServidor {
 const arquivos: Record<string, [string, string]> = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/flutuante.html": ["flutuante.html", "text/html; charset=utf-8"],
+  "/motor.html": ["motor.html", "text/html; charset=utf-8"],
+  "/motor.js": ["motor.js", "text/javascript; charset=utf-8"],
   "/microfone.js": ["microfone.js", "text/javascript; charset=utf-8"],
   "/voz-local/vosk.js": ["voz-local/vosk.js", "text/javascript; charset=utf-8"],
   "/voz-local/modelo.tar.gz": ["voz-local/modelo.tar.gz", "application/gzip"],

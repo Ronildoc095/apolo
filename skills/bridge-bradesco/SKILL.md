@@ -122,6 +122,7 @@ Se a Bridge oferecer o **GPT Realtime** em vez do GPT-Live, o protocolo é outro
 
 ## Regras
 
+- **Não mexa no design.** O agente já tem interface e um bonequinho, e eles ficam como estão: telas, cores, textos, animações e janelas. Esta troca é só de motor. Se for preciso mostrar algo novo, pergunte antes.
 - **Nada de desvio para a OpenAI.** Se a Bridge falhar, mostre o erro. O provedor já recusa configuração incompleta.
 - **Nada de segredo dentro do executável.** Qualquer pessoa extrai. `IA_CLIENTE_SEGREDO` só em teste ou em servidor; em computador de usuário, use o login da pessoa.
 - Credencial e token nunca vão para log, tela ou mensagem de erro.
@@ -146,6 +147,7 @@ Se a Bridge oferecer o **GPT Realtime** em vez do GPT-Live, o protocolo é outro
 
 ## Pronto quando
 
+- A interface e o bonequinho estão iguais aos de antes.
 - `testeBridge` termina com "O essencial funciona".
 - A busca do passo 1 só encontra o endereço da OpenAI dentro de `provedor.ts`.
 - Com a rede vigiada ou `api.openai.com` bloqueado, o agente continua respondendo.

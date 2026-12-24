@@ -1,11 +1,21 @@
 ---
 name: voz-multi-sessoes
-description: Adiciona conversa por voz em tempo real (OpenAI GPT-Live por WebSocket), ativação por nome em stand-by, navegação em sites por comando (RPA, oculta ou visível), e-mail pelo Outlook clássico ou novo e chat do Teams (ler e enviar) sem Microsoft Graph, participação em reuniões do Teams (entra pelo link, ouve, responde e resume), logo flutuante com atalhos e várias tarefas em paralelo a um agente em TypeScript/Node, inclusive quando ele é distribuído como executável (Electron ou Node SEA). Use quando pedirem voz, "falar com o agente", gpt-live, nome de ativação ou stand-by, automação de sites, e-mail ou agenda do Outlook sem Graph, ler ou enviar mensagens do Teams, agente em reunião do Teams, transcrição ou resumo de reunião, botão flutuante, várias sessões ou tarefas simultâneas, fila de tarefas, ou para empacotar esse sistema em um .exe.
+description: Adiciona conversa por voz em tempo real (OpenAI GPT-Live por WebSocket), ativação por nome em stand-by, navegação em sites por comando (RPA, oculta ou visível), e-mail pelo Outlook clássico ou novo e chat do Teams (ler e enviar) sem Microsoft Graph, participação em reuniões do Teams (entra pelo link, ouve, responde e resume), e várias tarefas em paralelo a um agente em TypeScript/Node. Leva só o motor e preserva a interface, o design e o personagem que o agente já tem,, inclusive quando ele é distribuído como executável (Electron ou Node SEA). Use quando pedirem voz, "falar com o agente", gpt-live, nome de ativação ou stand-by, automação de sites, e-mail ou agenda do Outlook sem Graph, ler ou enviar mensagens do Teams, agente em reunião do Teams, transcrição ou resumo de reunião, várias sessões ou tarefas simultâneas, fila de tarefas, ou para empacotar esse sistema em um .exe.
 ---
 
 # Voz, ativação por nome, sites e várias sessões em um agente TypeScript
 
 A pasta `codigo/` tem um projeto completo e funcionando. Use-o como referência: **adapte ao agente existente, não o substitua**.
+
+## Regra principal: não mexer no design
+
+O agente já tem interface, design e um bonequinho, e a pessoa quer manter tudo. **Leve só o motor.**
+
+- **Não altere** telas, HTML, CSS, cores, fontes, textos, ícones, posição, tamanho, animações, bonequinho, janelas, menus nem atalhos do agente.
+- **Não copie** as telas do Apolo: `public/index.html`, `public/flutuante.html`, `electron/principal.ts` e `electron/ponte.ts` são só exemplo.
+- **Ligue o motor ao que já existe**: o botão que já manda o pedido, a área que já mostra a resposta, a animação que o bonequinho já tem.
+- **Se faltar um lugar na tela** para algo de que o motor precisa, como a confirmação de envio, **pare e pergunte**. Mostre onde ficaria e use os componentes e o estilo do próprio agente. Não crie visual por conta própria.
+- Antes de começar, liste os arquivos visuais do agente. No fim, mostre que eles não mudaram, ou exatamente quais linhas mudaram para ligar os eventos, e por quê.
 
 ## Como funciona
 
@@ -26,6 +36,9 @@ O GPT-Live só conversa. Quem raciocina e chama ferramentas é o modelo de texto
 
 | Arquivo em `codigo/` | Papel |
 |---|---|
+| **`electron/motor.ts`** | **Comece por aqui.** `ligarMotor()`: liga tudo sem abrir janela visível e entrega eventos à interface do agente |
+| `public/motor.js`, `public/motor.html`, `electron/ponteMotor.ts` | Microfone, stand-by e som em uma página invisível, sem visual |
+| `scripts/testeMotor.mjs` | Prova o motor por baixo de outra interface, sem internet, créditos, Outlook nem Teams reais |
 | `src/limitador.ts` | Limita quantas funções rodam juntas; com `1`, vira uma fila |
 | `src/gerenciador.ts` | Sessões: estados, cancelamento, SQLite, eventos |
 | `src/vozLive.ts` | Conexão com o GPT-Live, ferramentas, limites de tempo |
@@ -46,9 +59,10 @@ O GPT-Live só conversa. Quem raciocina e chama ferramentas é o modelo de texto
 | `src/montar.ts` | Junta as partes; é o que o terminal e o Electron chamam |
 | `src/servidor.ts` | HTTP e WebSocket locais |
 | `src/ambiente.ts`, `src/terminal.ts` | Entrada pelo terminal e pelo executável SEA |
-| `electron/principal.ts`, `electron/ponte.ts` | Processo principal, atalhos, áudio do PC e a ponte mínima do logo flutuante |
-| `public/flutuante.html` | Logo flutuante: atalhos, perguntas por texto, reunião, confirmações |
-| `public/index.html`, `public/microfone.js` | Captura, stand-by, reprodução, legendas, confirmações, medição |
+| `electron/principal.ts`, `electron/ponte.ts` | **Exemplo, não copiar.** Processo principal, atalhos, áudio do PC e a ponte mínima do logo flutuante |
+| `public/flutuante.html` | **Exemplo, não copiar.** Logo flutuante: atalhos, perguntas por texto, reunião, confirmações |
+| `public/microfone.js` | Captura do microfone; o motor usa |
+| `public/index.html` | **Exemplo, não copiar.** Captura, stand-by, reprodução, legendas, confirmações, medição |
 | `src/executorOpenAI.ts` | Definição das ferramentas e pedidos digitados |
 | `src/executorDemo.ts`, `src/pedidos.ts` | Exemplo (clima, cotação, hora). Descartar ao integrar |
 | `scripts/testeVoz.ts` | Testa a conversa inteira sem microfone |
@@ -65,6 +79,8 @@ O GPT-Live só conversa. Quem raciocina e chama ferramentas é o modelo de texto
 
 ### 1. Conhecer o agente antes de mudar
 Descubra e relate: como o executável é gerado (Electron, Node SEA, pkg, Bun), a versão do Node embutida, a função que recebe um pedido e devolve a resposta, se ela aceita `AbortSignal`, e o que é **global** (navegador, pasta de trabalho, histórico, terminal). Estado global é o que mais atrapalha várias sessões. Mostre o plano antes de editar.
+
+Anote também o que é **visual** e não pode mudar: telas, bonequinho e seus estados, onde a pessoa digita, onde a resposta aparece e como as janelas são abertas.
 
 ### 2. Rodar a referência
 Em uma cópia de `codigo/`, com Node 24 ou mais novo:
@@ -97,7 +113,65 @@ Em `pedidoDaFerramenta`, devolva `a.tarefa`. Em `executar` (`vozLive.ts`), troqu
 
 Ações com efeito (enviar, comprar, apagar, publicar) precisam de **confirmação na interface**, feita pelo código. Não confie só na instrução ao modelo: a fala pode ser mal entendida.
 
-### 5. Sites, nome de ativação e pacote
+### 5. Ligar o motor à interface que já existe
+
+No processo principal do Electron, depois de `app.whenReady()`:
+
+```ts
+import { ligarMotor } from "./motor.ts";
+import { chaveIA } from "../src/provedor.ts";
+
+const motor = await ligarMotor({
+  pastaDados: join(app.getPath("userData"), "motor"),
+  lerPublico: (nome) => readFileSync(join(app.getAppPath(), "public-motor", nome)),
+  ponte: join(app.getAppPath(), "ponteMotor.cjs"),
+  chave: chaveIA(),
+  aoEvento: (e) => minhaJanela.webContents.send("motor", e), // pelo IPC que o agente já usa
+});
+```
+
+Leve para `public-motor`: `motor.html`, `motor.js`, `microfone.js`, `outlook.ps1`, `teams.ps1` e `voz-local/`. Compile `ponteMotor.ts` para `ponteMotor.cjs`, como em `scripts/electron.mjs`, e deixe `playwright-core` fora do bundle.
+
+**Comandos**, com `motor.mandar({ tipo, … })`:
+
+| Comando | O que faz |
+|---|---|
+| `motor.falar()`, `motor.parar()` | Abre e encerra a conversa por voz |
+| `pedido` com `pedido` (um id seu), `texto`, `direto: true` | Pedido digitado |
+| `preparar` | A pessoa clicou na caixa de texto: adianta e-mail, agenda e Teams |
+| `cancelar` com `id` | Cancela uma tarefa |
+| `confirmacao` com `id`, `ok` | Resposta do clique da pessoa. **Nunca mande `ok: true` sem um clique dela** |
+| `preferencias` com `voz`, `visivel`, `nome` ou `standby` | Muda uma ou mais preferências |
+| `participante.entrar` com `link`; `participante.sair` | Reunião do Teams |
+
+**Eventos**, em `aoEvento`, e onde costumam entrar:
+
+| Evento | Na interface do agente |
+|---|---|
+| `ola` | O que está disponível (`ia`, `voz`, `standby`) e as preferências |
+| `motor.estado`: `parada`, `preparando`, `standby`, `abrindo`, `aberta` | Estado do bonequinho: parado, esperando, ouvindo |
+| `motor.fala` com `falando` | Boca ou animação de fala |
+| `motor.chamado` | Ouviu o nome: som ou reação, se o agente já tiver |
+| `lote` com `pedido`, `ids` | Liga o seu pedido às tarefas criadas |
+| `sessao` com `sessao.estado`, `sessao.resposta` | Resposta ou andamento da tarefa |
+| `progresso` com `id`, `texto` | "Abrindo o site…" |
+| **`confirmar`** com `id`, `texto`, `botao` | **Obrigatório.** Mostre o texto inteiro, com o botão `botao` e o botão "Não". Sem isso, nenhum envio funciona |
+| `confirmada` com `id` | Tire a pergunta da tela |
+| `voz.legenda` com `quem`, `texto` | Legenda, se o agente tiver |
+| `motor.aviso`, `erro`, `voz.erro` | Mensagem curta, onde o agente já mostra avisos |
+| `participante`, `reuniao` | Situação da reunião |
+
+Cuidados:
+- `sessao` pode chegar antes do `lote`: guarde até saber de qual pedido é.
+- Mostre os textos com `textContent`, nunca como HTML: podem conter trechos de e-mails e sites.
+- Na tela, o texto de `confirmar` pode ter dados privados. Se o agente já se esconde quando a tela é compartilhada, mantenha.
+- A página invisível conta como janela: `window-all-closed` não dispara com ela aberta. Se o agente fecha por esse evento, chame `motor.fechar()` ao fechar a janela principal.
+- Chame `await motor.fechar()` antes de sair: a voz é cobrada enquanto está aberta.
+- A transcrição pelo áudio do PC não faz parte de `motor.js`; o código está em `flutuante.html`. Levar o agente à reunião pelo link funciona e não depende dela.
+
+Confira com `node scripts/testeMotor.mjs`.
+
+### 6. Sites, nome de ativação e pacote
 Veja as seções abaixo. Se o agente já navega, mantenha o navegador dele e aproveite só o desenho: segundo plano, escolha de modo e confirmação. Teste o executável **fora da pasta do projeto**.
 
 ## Desempenho: onde estava a espera
@@ -299,7 +373,9 @@ Todos na reunião falam com ele, e **a voz não prova quem falou**. As travas es
 ### Áudio do PC
 Funciona no Electron: `setDisplayMediaRequestHandler` com `audio: "loopback"` entrega o som do sistema. Só é liberado para o logo flutuante e depois do aviso "Já avisei, começar". O microfone é captado **mesmo com o Teams no mudo**, por isso é opcional. Sem fone, ele também ouve os participantes; `ehEco` descarta a repetição.
 
-## Logo flutuante
+## Logo flutuante (só exemplo)
+
+É o visual do Apolo. **Não leve para um agente que já tem o seu.** Fica aqui para mostrar como uma interface usa o motor.
 
 Fica sempre visível, no canto da tela. Clique abre os atalhos; arrastar move. `Ctrl+Alt+F` fala, `Ctrl+Alt+P` pergunta por texto e `Ctrl+Alt+G` transcreve a reunião. Se outro programa já usa um atalho, o painel avisa.
 
@@ -420,6 +496,8 @@ O SEA gerado abre um servidor e a pessoa acessa pelo navegador. Ele não abre a 
 
 ## Pronto quando
 
+- [ ] A interface, o design e o bonequinho estão iguais aos de antes, conferidos por comparação dos arquivos e por imagem da tela.
+- [ ] `node scripts/testeMotor.mjs` termina com "Tudo certo".
 - [ ] Os testes passam e duas sessões do agente rodam juntas sem misturar histórico, abas ou arquivos.
 - [ ] Cancelar interrompe o trabalho de verdade.
 - [ ] `npm run teste:voz` entende a fala, executa as tarefas e responde. Referência: começou a responder entre 0,9 e 1,8 s, inclusive com um site em andamento.
