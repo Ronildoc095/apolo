@@ -16,7 +16,7 @@ OBJETIVO
 
 REGRAS
 - NÃO altere telas, HTML, CSS, cores, textos, ícones, animações, janelas, menus, atalhos nem o bonequinho. Só ligue os eventos do motor ao que já existe.
-- ÚNICA EXCEÇÃO: o desenho do bonequinho vira o robozinho de pelúcia da pasta icones (PNG com fundo transparente). Use o modelo: liso (troque para "pontos" se eu pedir).
+- ÚNICA EXCEÇÃO: o desenho do bonequinho vira o robozinho de pelúcia da pasta icones (PNG com fundo transparente). Use só os arquivos que começam com "liso-"; ignore os "pontos-".
   - Troque só a imagem. Mantenha tamanho, posição, clique, arrastar e o flutuar que já existem.
   - Estados: normal; feliz ao passar o mouse; falando enquanto a voz toca, alternando com normal; dormindo em espera. Se o agente não tiver algum estado, me pergunte.
   - "natal" é a versão com gorro; "padrao" é a do resto do ano. Mantenha a regra de data que já existir.
