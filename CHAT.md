@@ -161,20 +161,6 @@ NO FIM, ESCREVA RELATORIO.md E ME MOSTRE
 Comece agora pela Etapa 0 e siga até o fim.
 ```
 
-**Se você já tinha colado esta resposta antes da correção do zip, cole também isto:**
-
-```text
-Complemento, sem parar o que está fazendo:
-
-COPIAR A NOVA UX, SEM ZIP
-Não baixe zip: é bloqueado aqui. Copie arquivo por arquivo, do mesmo jeito que copiou a pasta apolo.
-- A lista completa, com o endereço de cada arquivo, está em https://raw.githubusercontent.com/Ronildoc095/apolo/main/ARQUIVOS-UX.txt (116 arquivos).
-- Grave cada um no mesmo caminho dentro do projeto do app, na pasta apollo-ux. Copie os bytes como vieram: imagens e fonte são binários, e os textos não podem mudar de codificação nem de quebra de linha.
-- Confira o tamanho e o sha256 de cada um com a lista. O que não bater, copie de novo.
-- Comece pelos 68 primeiros, que são os essenciais. As 48 imagens de telas/ vêm por último: se alguma não vier, siga, porque o conferir.cjs gera as referências pelo protótipo.
-- Se o endereço raw for bloqueado, use a página do arquivo em https://github.com/Ronildoc095/apolo/tree/nova-ux/apollo-ux. Se nada funcionar, não contorne: anote, faça as Etapas 1 e 4 e o que mais não depender do layout.
-```
-
 ---
 
 ## 9. Nova UX: trocar a interface do Bits pelo layout do Apollo (24/12/2026)
