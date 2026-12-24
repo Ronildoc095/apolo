@@ -6,6 +6,101 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 10. MODO AUTOMÁTICO: terminar tudo, de ponta a ponta (24/12/2026)
+
+Cole só esta. Ela vale no lugar das respostas 8 e 9.
+
+```text
+Vou ficar fora e não consigo aprovar nada. Trabalhe sozinho, sem parar, até concluir tudo: as melhorias de desempenho que faltam e a interface nova. Esta mensagem é o meu ok para todas as fases abaixo e substitui todo "pare", "pergunte" e "espere meu ok" das mensagens anteriores e do apollo-ux/PROMPT.md. As outras regras continuam valendo.
+
+COMO DECIDIR SEM MIM
+- Não faça perguntas nem abra quadro de escolha. Na dúvida, escolha a opção mais simples e mais fácil de desfazer, anote e siga.
+- Se der erro, ache a causa e tente até 3 vezes, por caminhos diferentes. Se não resolver, desfaça só aquela parte, anote e vá para o próximo item. Nunca deixe o app quebrado para seguir em frente.
+- Se uma ação pedir uma aprovação que só eu posso dar, não contorne: anote e siga com o que não depende dela.
+- Não desative teste, não mude a tolerância da conferência e não invente resultado para dizer que passou.
+
+DIÁRIO
+Crie PROGRESSO.md na raiz do projeto do app e atualize a cada item: feito, pulado (com motivo), próximo passo, decisões tomadas por mim. Se a conversa for interrompida ou resumida, leia esse arquivo e continue de onde parou. Um commit por item, sempre com o app abrindo.
+
+LIMITES QUE NÃO MUDAM, MESMO SEM MIM
+- Não envie e-mail, mensagem, convite nem lembrete de verdade. Nos testes, tudo em ensaio.
+- Não apague dados, histórico, conversas nem arquivos meus. Não toque nos meus arquivos alterados fora da pasta do app.
+- Sem push, merge ou publicação. "Aprovar e lançar" fica simulado.
+- Não crie, altere nem publique agente na Bridge. Não mude login, permissões, agente local nem lista de modelos.
+- Não contorne bloqueio, limite de uso, proxy, certificado ou política do banco.
+- Não mostre nem grave chave, token ou dado pessoal.
+- Não feche, reinicie, atualize nem substitua o app instalado, e não reinicie o computador. Só encerre programas que você mesmo abriu.
+- Demandas não muda. No boneco flutuante, só "Bits" vira "Apollo" nos textos.
+
+AUTORIZADO
+- Abrir uma cópia de desenvolvimento do app para testar, em porta e pasta de dados separadas das que eu uso, com o login normal do app. Se ela exigir login manual, ou só funcionar com os meus dados de verdade, use o modo de demonstração e anote.
+- Instalar pacotes que já estão no package.json do projeto, pelo registro do banco. Pacote novo, só se for indispensável, e anote.
+- Gerar o instalador de teste, sem instalar.
+
+ETAPA 0 - PREPARAR
+Termine o que estiver aberto (mudança 1, mudança 2 do Outlook e medição) e grave os commits. Baixe de novo a branch nova-ux de https://github.com/Ronildoc095/apolo e copie a pasta apollo-ux para o projeto, sem alterar nada nela. Leia README, ESPECIFICACAO, FLUXO, prototipo.html e medidas/BLOCOS.md. Faça a Fase 0 do apollo-ux/PROMPT.md e grave o resultado no PROGRESSO.md, inclusive a tabela "função atual -> lugar novo".
+
+ETAPA 1 - DESEMPENHO NO SERVIDOR (branch desempenho-apolo)
+a) mudança 3: consultas de leitura ao mesmo tempo, com memória curta só para dado público;
+b) preparo antes do modelo: carregar em paralelo o que hoje é um depois do outro, e criar a sessão antes do pedido;
+c) instruções curtas para pedido simples, só com o contexto necessário;
+d) voz: trocar a trava fixa de 3 s da fila pelo aviso real de fim da resposta, e rever a espera de 4 s;
+e) comparar os modelos já liberados, com poucos pedidos (3 por modelo), e usar o mais rápido que acertar. Deixe em configuração, com o atual como volta;
+f) aviso claro quando o limite de uso acabar, mantendo o que não precisa do modelo.
+Meça antes e depois. O que não melhorar, desfaça.
+
+ETAPA 2 - INTERFACE NOVA (branch nova, a partir da desempenho-apolo)
+Siga as Fases 1 a 7 do apollo-ux/PROMPT.md, em ordem, sem parar entre elas. Decisões já tomadas:
+- Robô das telas: o do protótipo. O de pelúcia fica guardado.
+- Mantenha a interface antiga funcionando, com uma configuração para voltar a ela. No instalador de teste, a nova é a padrão.
+- Função atual sem lugar no layout: mantenha acessível em Configurações e anote.
+- Item do layout sem função real: mantenha o visual, mostre "Ainda não disponível" ao clicar e anote. Nada fingido com cara de verdadeiro.
+- Estado que falta desenhar (carregando, erro, sem conexão, arquivadas): use os componentes do próprio layout e anote.
+- Os números e listas vêm das funções reais que já existem, uma fonte só para cada número.
+- Conferência em 1440x940 e 1366x768, no modo de demonstração, sem dado real nas imagens. Depois de 3 rodadas de correção em uma tela, anote a diferença que sobrou e siga.
+
+ETAPA 3 - VOZ E CHAT NA INTERFACE NOVA
+a) mostrar a resposta do chat conforme chega;
+b) tirar a trava que impede a segunda tarefa durante a conversa;
+c) parar o som na hora em que eu falo por cima, com o corte local (interrupcao.ts do Apolo) e o truncate;
+d) manter a voz pelo Realtime da Bridge, como está.
+
+ETAPA 4 - SEGURANÇA
+a) e-mail, mensagem e convite só saem com o clique em Enviar. "Enviar" ou "sim" falado abre a confirmação na tela, mas não envia;
+b) na reunião, recusar agenda, e-mail e mensagens de outra pessoa, e pedir "Pode falar" na tela antes de dizer algo meu em voz alta;
+c) na reunião, o nome mostra "assistente de IA" e ele se apresenta ao entrar. Não entre em reunião de verdade para testar.
+O agente de voz só para reunião e o envio contínuo do som ficam só como proposta escrita: dependem do banco.
+
+ETAPA 5 - TESTAR E EMPACOTAR
+- Rode todos os testes do app e crie testes para o que mudou.
+- Abra a cópia de desenvolvimento e percorra o FLUXO.md linha por linha. Marque: passou, falhou ou não deu para testar.
+- Confira se nada chama as telas antigas por engano, se não há erro no console e se o app abre e fecha sem travar.
+- Meça: abertura do app, Enter até a resposta, fim da fala até o som, leitura da agenda.
+- Gere o instalador de teste, com nome diferente do atual. Não instale. Escreva como instalar e como voltar à versão de hoje.
+
+ECONOMIA DO LIMITE DE USO
+Não use o modelo do app para o que um teste local resolve. Se o limite acabar, continue com tudo o que não depende dele. Se você mesmo ficar sem uso, deixe o PROGRESSO.md pronto para retomar.
+
+NO FIM, ESCREVA RELATORIO.md E ME MOSTRE
+1. o que ficou pronto e o que foi pulado, com o motivo;
+2. tempos antes e depois;
+3. a tabela das 24 telas com o resultado da conferência;
+4. testes: quantos passaram e quais falharam;
+5. as decisões que tomou no meu lugar;
+6. o que só eu posso fazer: aprovar, instalar, testar com microfone, pedir ao banco;
+7. onde está o instalador de teste e como voltar atrás.
+
+Comece agora pela Etapa 0 e siga até o fim.
+```
+
+**Se ele parar no meio, cole só isto:**
+
+```text
+Continue de onde parou. Leia o PROGRESSO.md e siga até o fim, no modo automático, com as mesmas regras. Não me faça perguntas.
+```
+
+---
+
 ## 9. Nova UX: trocar a interface do Bits pelo layout do Apollo (24/12/2026)
 
 A nova UX está na branch **`nova-ux`**, pasta `apollo-ux`, e não na `main`. Para baixar: https://github.com/Ronildoc095/apolo/archive/refs/heads/nova-ux.zip
