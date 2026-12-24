@@ -6,7 +6,50 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
-## 7. Limite de uso atingido: o que dá para fazer sem o modelo (24/12/2026)
+## 8. Limite renovado: medir e seguir para o Outlook (24/12/2026)
+
+Cole só esta. Ela vale no lugar da 7, tendo colado a 7 ou não.
+
+```text
+O limite de uso foi renovado. Esta mensagem substitui a anterior. O que já estiver feito, não repita: só me mostre o resultado.
+
+1. GRAVAR A MUDANÇA 1
+Um commit próprio na branch desempenho-apolo, sem push nem merge, sem incluir meus arquivos alterados fora da pasta do app.
+
+2. MEDIR O "ANTES", NO APP INSTALADO (ele ainda não tem a mudança)
+- Faça 1 pedido para confirmar que o limite voltou. Se vier erro, pare e me avise.
+- Depois, 3 vezes cada: "que horas são"; "cotação do dólar"; "minha agenda de hoje"; "clima em São Paulo e cotação do euro". O pedido por voz eu faço quando você pedir.
+- Pare no primeiro erro de limite. Não contorne com outra conta ou outro caminho.
+- Use uma conversa separada, com o nome "Medição de tempo". Se não der, avise antes de gravar no meu chat.
+- Confira se cada resposta veio certa. Erro rápido não conta como tempo.
+
+3. MEDIR O ATALHO NOVO, SEM O MODELO
+Por um script que chama direto a função, com as fontes reais: hora, dólar, clima, e "clima e euro", 5 vezes cada, a primeira sem memória. Diga se a rede bloqueou alguma fonte. Deixe claro que é o tempo do atalho, não o do Enter até a tela.
+
+4. LIMPAR
+Pode arquivar, sem apagar, as 25 mensagens de erro da primeira medição. Antes, mostre como identificou que são só essas.
+
+5. MUDANÇA 2: OUTLOOK (ok para fazer)
+- Comece pela causa dos 15 segundos: meça cada etapa da leitura, gravando só o nome da etapa e os milissegundos, sem assunto, nomes nem conteúdo.
+- Meça a leitura 5 vezes antes e 5 depois.
+- Use a última agenda lida, mostrando a hora da leitura, e renove em segundo plano. Se passou de 15 minutos ou é de outro dia, diga isso. Se não houver nenhuma, avise que está lendo. Se a renovação trouxer mudança, me avise.
+- Para marcar, mudar ou responder reunião, leia de novo antes.
+- Se corrigir a causa exigir trocar o método de leitura, só me traga a proposta.
+- Commit separado, todos os testes do app e git diff provando que o visual não mudou.
+
+6. NÃO FAÇA AGORA
+Não instale nada, não gere instalador, não abra uma segunda cópia do app e não comece a mudança 3. O "depois" completo fica para um instalador de teste único, com as 3 mudanças prontas e a versão atual guardada.
+
+ME MOSTRE NO FIM, em uma tabela: pedido, antes (mediana e pior), atalho novo (mediana e pior); e a leitura do Outlook antes e depois, com a causa encontrada.
+
+Uma proposta para trazer junto, sem fazer: quando o limite acabar, o app dizer claramente "limite de uso do mês atingido" e continuar atendendo o que não precisa do modelo.
+
+Pare e espere meu ok.
+```
+
+---
+
+## 7. Limite de uso atingido: o que dá para fazer sem o modelo (24/12/2026) (substituída pela 8)
 
 ```text
 Boa decisão de parar. Não contorne o limite: nada de outra conta, outro login ou outro caminho até o modelo. Eu falo com a equipe responsável.
