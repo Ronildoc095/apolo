@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Apolo</title>
+<style>
+  :root { color-scheme: light dark; --fundo: light-dark(#fbfaf7, #1b1d22); --texto: light-dark(#23211c, #ecebe7); --suave: light-dark(#6b665b, #a8a59d); --linha: light-dark(#ddd8cc, #3a3d45); --sol: #e8a317; --ativo: #14866d; --gravando: #cf3a2e; }
+  * { box-sizing: border-box; } html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  body { font: 14px/1.45 "Segoe UI", system-ui, sans-serif; color: var(--texto); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; padding: 6px; gap: 8px; }
+  button, input { font: inherit; color: inherit; } button { cursor: pointer; } [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--ativo); outline-offset: 2px; }
+  #logo { width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%; background: #20242c; position: relative; flex: none; touch-action: none; box-shadow: 0 2px 8px #0006; }
+  #logo svg { width: 60px; height: 60px; display: block; pointer-events: none; }
+  #logo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent; }
+  #logo.standby::after { border-color: #e8a31788; } #logo.aberta::after { border-color: #2fc59f; } #logo.abrindo::after { border-color: #2fc59f77; }
+  #logo.aberta svg g { transform-origin: 50% 50%; animation: gira 12s linear infinite; } @keyframes gira { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { #logo svg g { animation: none !important; } }
+  #rec { position: absolute; right: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--gravando); border: 3px solid #20242c; }
+  #painel { width: 100%; flex: 1; min-height: 0; background: var(--fundo); border: 1px solid var(--linha); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 10px #0005; overflow-y: auto; }
+  #painel > * { flex-shrink: 0; }
+  .acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .acoes button, .pergunta button, #aviso button { padding: 8px 10px; border: 1px solid var(--linha); border-radius: 8px; background: transparent; text-align: left; }
+  .acoes small { display: block; color: var(--suave); font-size: 12px; }
+  button.principal { background: var(--ativo) !important; border-color: transparent !important; color: #fff; } button.gravando { background: var(--gravando) !important; border-color: transparent !important; color: #fff; } .gravando small { color: #fff; }
+  #saida { flex: 1 1 60px; min-height: 60px; overflow-y: auto; overflow-wrap: anywhere; white-space: pre-wrap; } #saida p { margin: 0 0 8px; } #saida .meu { color: var(--suave); }
+  form { display: flex; gap: 8px; } form input { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--linha); background: transparent; } form button { padding: 8px 12px; border-radius: 8px; border: 0; }
+  .pergunta, #aviso { border: 1px solid var(--ativo); border-radius: 8px; padding: 10px; } .pergunta p, #aviso p { margin: 0 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 170px; overflow-y: auto; }
+  .linha { display: flex; gap: 8px; } #estado { color: var(--suave); font-size: 12px; min-height: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #ver { font-size: 13px; color: var(--suave); } #painel:has(#entrada:not([hidden]), #aviso:not([hidden])) :is(#saida, #ver) { display: none; }
+  #participar { grid-column: 1 / -1; } #entrada > div { width: 100%; border: 1px solid var(--ativo); border-radius: 8px; padding: 10px; } #entrada input { width: 100%; margin: 4px 0 8px; } #entrada p { margin: 0 0 8px; } #entrada .linha button { border: 1px solid var(--linha); background: transparent; }
+  .rodape { display: flex; justify-content: space-between; } .rodape button { border: 0; background: none; padding: 2px 4px; color: var(--suave); font-size: 12px; text-decoration: underline; }
+</style>
+</head>
+<body>
+<section id="painel" hidden aria-label="Apolo">
+  <div class="acoes">
+    <button id="falar" type="button"><span>Falar</span><small>Ctrl+Alt+F</small></button>
+    <button id="reuniao" type="button"><span>Transcrever reunião</span><small>Ctrl+Alt+G</small></button>
+    <button id="participar" type="button"><span>Levar o Apolo à reunião do Teams</span><small>Entra pelo link, ouve e responde</small></button>
+  </div>
+  <form id="entrada" hidden>
+    <div><label for="link">Link da reunião do Teams</label><input id="link" type="text" autocomplete="off" spellcheck="false" placeholder="https://teams.microsoft.com/…">
+    <p>O Apolo entra como convidado, visível como “Apolo - assistente de IA”, se apresenta, transcreve e responde a quem o chamar. Use só onde isso é permitido. Custa cerca de US$ 3 por hora.</p>
+    <div class="linha"><button class="principal">Entrar</button><button id="naoEntrar" type="button">Cancelar</button></div></div>
+  </form>
+  <div id="aviso" hidden>
+    <p>O áudio deste PC e o seu microfone serão transcritos pela <span id="nomeIA">OpenAI</span>, e o texto fica salvo aqui. Avise os participantes antes de começar. Use fone de ouvido.</p>
+    <p><label><input id="comMic" type="checkbox" checked> Incluir meu microfone (capta mesmo com o Teams no mudo)</label></p>
+    <div class="linha"><button id="comecar" class="principal" type="button">Já avisei, começar</button><button id="desistir" type="button">Cancelar</button></div>
+  </div>
+  <label id="ver"><input id="visivel" type="checkbox"> Mostrar o navegador quando eu pedir um site</label>
+  <div id="perguntas" role="alert"></div>
+  <div id="saida" aria-live="polite"></div>
+  <div id="estado" role="status"></div>
+  <form id="form"><input id="texto" type="text" autocomplete="off" aria-label="Pergunta para o Apolo" placeholder="Pergunte ou peça algo (Ctrl+Alt+P)"><button class="principal">Enviar</button></form>
+  <div class="rodape"><button id="arquivo" type="button" hidden>Abrir transcrição</button><button id="abrirPainel" type="button">Painel completo</button><button id="sair" type="button">Sair</button></div>
+</section>
+<button id="logo" type="button" aria-label="Apolo: abrir atalhos" aria-expanded="false" title="Apolo">
+  <svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#e8a317" stroke-width="3" stroke-linecap="round">
+    <path d="M30 9v5M30 46v5M9 30h5M46 30h5M15.2 15.2l3.5 3.5M41.3 41.3l3.5 3.5M44.8 15.2l-3.5 3.5M18.7 41.3l-3.5 3.5"/></g>
+    <circle cx="30" cy="30" r="12.5" fill="#e8a317"/><path d="M25 36l5-13 5 13M26.8 32h6.4" fill="none" stroke="#20242c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span id="rec" hidden></span>
+</button>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const app = window.apolo; // ponte do Electron
+let ws, voz = "parada", reuniao = { ativa: false }, aberto = false, ultimoResumo = null;
+const mandar = (m) => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); else dizer("Sem conexão com o servidor."); };
+const dizer = (t) => { $("estado").textContent = t; $("estado").title = t; };
+
+function abrir(sim, foco) {
+  if (sim !== aberto) { aberto = sim; app.tamanho(sim); $("painel").hidden = !sim; $("logo").setAttribute("aria-expanded", sim); }
+  if (sim && foco) setTimeout(() => $("texto").focus(), 60);
+}
+function escrever(texto, classe) {
+  const p = document.createElement("p"); p.className = classe ?? ""; p.textContent = texto; $("saida").append(p); $("saida").scrollTop = $("saida").scrollHeight; return p;
+}
+
+// Clique abre; arrastar move.
+let arrasto = null;
+$("logo").onpointerdown = (e) => { arrasto = { x: e.screenX, y: e.screenY, moveu: false }; $("logo").setPointerCapture(e.pointerId); app.arrastar(true); };
+$("logo").onpointermove = (e) => { if (!arrasto) return; if (Math.hypot(e.screenX - arrasto.x, e.screenY - arrasto.y) > 4) arrasto.moveu = true; if (arrasto.moveu) app.arrastar(false); };
+$("logo").onclick = () => { const moveu = arrasto?.moveu; arrasto = null; if (!moveu) abrir(!aberto, true); };
+$("logo").onpointercancel = () => { arrasto = null; };
+document.onkeydown = (e) => { if (e.key === "Escape") abrir(false); };
+
+$("falar").onclick = () => mandar({ tipo: "atalho", acao: "falar" });
+$("visivel").onchange = () => mandar({ tipo: "preferencias", visivel: $("visivel").checked });
+$("abrirPainel").onclick = () => app.painel();
+$("sair").onclick = async () => { if (reuniao.ativa) { dizer("Encerrando a reunião antes de sair…"); await pararReuniao(); } app.sair(); };
+$("arquivo").onclick = () => app.abrirTranscricao();
+app.aoAtalho((a) => {
+  if (a === "falar") mandar({ tipo: "atalho", acao: "falar" });
+  if (a.startsWith("ocupado ")) setTimeout(() => dizer(`Atalho em uso por outro programa: ${a.slice(8).replace("Control", "Ctrl")}`), 1500);
+  if (a === "perguntar") abrir(true, true);
+  if (a === "reuniao") { abrir(true); $("reuniao").click(); }
+});
+
+// ---- Perguntas por texto: a resposta aparece só aqui ----
+const esperando = new Map(), sessoes = new Map(); let n = 0;
+$("form").onsubmit = (e) => {
+  e.preventDefault(); const t = $("texto").value.trim(); if (!t) return;
+  escrever(t, "meu"); const id = "f" + ++n; esperando.set(id, escrever("…")); mandar({ tipo: "pedido", pedido: id, texto: t, direto: true }); $("texto").value = "";
+};
+
+function conectar() {
+  ws = new WebSocket(`ws://${location.host}/ws`);
+  ws.onmessage = ({ data }) => { if (typeof data === "string") receber(JSON.parse(data)); };
+  ws.onclose = () => { dizer("Reconectando…"); if (captura) pararCaptura(); setTimeout(conectar, 1500); };
+}
+function receber(m) {
+  if (m.tipo === "ola") { $("perguntas").replaceChildren(); dizer(m.voz ? "" : m.ia ? "Voz desligada: escreva o seu pedido." : "Sem chave da IA: só pedidos simples."); $("nomeIA").textContent = m.ia ?? "IA"; $("falar").disabled = !m.voz; $("reuniao").disabled = !m.reuniao; $("visivel").checked = m.preferencias.visivel; if (m.reuniao) mostrarReuniao(m.reuniao); $("participar").disabled = !m.participante; if (m.participante) mostrarParticipante(m.participante); }
+  if (m.tipo === "lote") { const p = esperando.get(m.pedido); if (p) { esperando.delete(m.pedido); for (const id of m.ids) { sessoes.set(id, p); if (adiantadas.has(id)) { responder(adiantadas.get(id)); } } } adiantadas.clear(); }
+  if (m.tipo === "sessao" && ["concluida", "falhou", "cancelada"].includes(m.sessao.estado)) sessoes.has(m.sessao.id) ? responder(m.sessao) : esperando.size && adiantadas.set(m.sessao.id, m.sessao);
+  if (m.tipo === "progresso" && sessoes.has(m.id)) sessoes.get(m.id).textContent = m.texto + "…";
+  if (m.tipo === "erro") { const p = esperando.get(m.pedido); if (p) { esperando.delete(m.pedido); p.textContent = m.erro; } else dizer(m.erro); }
+  if (m.tipo === "preferencias") $("visivel").checked = m.preferencias.visivel;
+  if (m.tipo === "confirmar") perguntar(m);
+  if (m.tipo === "confirmada") $("p-" + m.id)?.remove();
+  if (m.tipo === "voz.estado") { voz = m.estado; $("logo").className = voz; $("falar").firstElementChild.textContent = voz === "aberta" ? "Encerrar conversa" : "Falar"; if (!reuniao.ativa) dizer({ aberta: "Conversando.", abrindo: "Conectando…", standby: "Esperando você chamar." }[voz] ?? ""); }
+  if (m.tipo === "reuniao") mostrarReuniao(m.reuniao);
+  if (m.tipo === "participante") mostrarParticipante(m.participante);
+}
+const adiantadas = new Map();
+function responder(s) { const p = sessoes.get(s.id); sessoes.delete(s.id); p.textContent = s.resposta ?? "Cancelada."; $("saida").scrollTop = $("saida").scrollHeight; }
+
+// Ações sensíveis só seguem com um clique; o painel abre sozinho para pedir.
+function perguntar(p) {
+  if ($("p-" + p.id)) return;
+  const d = document.createElement("div"), t = document.createElement("p"), b = document.createElement("div");
+  d.id = "p-" + p.id; d.className = "pergunta"; b.className = "linha"; t.textContent = p.texto;
+  for (const [rotulo, ok] of [[p.botao, true], ["Não", false]]) { const x = document.createElement("button"); x.type = "button"; x.textContent = rotulo; if (ok) x.className = "principal"; x.onclick = () => mandar({ tipo: "confirmacao", id: p.id, ok }); b.append(x); }
+  d.append(t, b); $("perguntas").append(d); abrir(true);
+}
+
+// ---- Reunião ----
+let captura = null;
+function mostrarReuniao(r) {
+  reuniao = r; $("rec").hidden = !r.ativa; $("arquivo").hidden = !r.arquivo;
+  $("reuniao").className = r.ativa ? "gravando" : ""; $("reuniao").firstElementChild.textContent = r.ativa ? "Encerrar e resumir" : r.resumindo ? "Resumindo…" : "Transcrever reunião";
+  $("logo").title = r.ativa ? "Apolo: transcrevendo a reunião" : "Apolo";
+  if (r.ativa) dizer(r.erro ? `Falha em um trecho: ${r.erro}` : r.ultimo || "Transcrevendo. Pode perguntar durante a reunião.");
+  else if (r.resumindo) dizer("Gerando o resumo…");
+  else if (r.resumo && r.resumo !== ultimoResumo) { ultimoResumo = r.resumo; escrever(r.resumo); dizer("Resumo salvo."); }
+}
+// ---- O Apolo como participante ----
+let participante = { fase: "fora", texto: "" };
+function mostrarParticipante(p) {
+  participante = p; const fora = p.fase === "fora";
+  $("participar").className = fora ? "" : "gravando"; $("participar").disabled = p.fase === "saindo";
+  $("participar").firstElementChild.textContent = fora ? "Levar o Apolo à reunião do Teams" : p.fase === "dentro" ? "Tirar o Apolo da reunião" : p.fase === "saindo" ? "Saindo…" : "Cancelar a entrada";
+  if (p.texto) dizer(p.texto);
+}
+$("participar").onclick = () => { if (participante.fase !== "fora") return mandar({ tipo: "participante.sair" }); $("entrada").hidden = false; $("link").focus(); mandar({ tipo: "participante.preparar" }); };
+$("naoEntrar").onclick = () => { $("entrada").hidden = true; };
+$("entrada").onsubmit = (e) => { e.preventDefault(); const link = $("link").value.trim(); if (!link) return; $("entrada").hidden = true; mandar({ tipo: "participante.entrar", link }); };
+
+$("reuniao").onclick = () => { if (reuniao.ativa) pararReuniao(); else if (!reuniao.resumindo) { $("aviso").hidden = false; $("comecar").focus(); } };
+$("desistir").onclick = () => { $("aviso").hidden = true; };
+$("comecar").onclick = async () => {
+  $("aviso").hidden = true;
+  try { await comecarCaptura($("comMic").checked); mandar({ tipo: "reuniao.iniciar" }); }
+  catch (e) { pararCaptura(); dizer("Não consegui captar o áudio: " + e.message); }
+};
+async function pararReuniao() {
+  pararCaptura(); mandar({ tipo: participante.fase === "fora" ? "reuniao.encerrar" : "participante.sair" });
+  for (let i = 0; i < 100; i++) { await new Promise((r) => setTimeout(r, 500)); if (!reuniao.ativa && !reuniao.resumindo) return; }
+}
+
+async function comecarCaptura(comMic) {
+  // O vídeo é exigência do navegador para dar o áudio do sistema; é descartado na hora.
+  const tela = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+  tela.getVideoTracks().forEach((t) => { t.stop(); tela.removeTrack(t); });
+  if (!tela.getAudioTracks().length) throw new Error("o áudio do PC não veio");
+  const mic = comMic ? await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } }) : null;
+  const ctx = new AudioContext({ sampleRate: 24000 }); await ctx.resume(); await ctx.audioWorklet.addModule("/microfone.js");
+  captura = { ctx, fluxos: [tela, mic].filter(Boolean), canais: [], inicio: performance.now() };
+  for (const [fluxo, quem] of [[tela, "participantes"], [mic, "voce"]]) {
+    if (!fluxo) continue;
+    const no = new AudioWorkletNode(ctx, "microfone", { numberOfOutputs: 0, channelCount: 1, channelCountMode: "explicit" });
+    const canal = separador(quem); no.port.onmessage = ({ data }) => canal.receber(data);
+    ctx.createMediaStreamSource(fluxo).connect(no); captura.canais.push(canal);
+  }
+}
+/** Junta blocos de 40 ms em falas, cortando no silêncio. */
+function separador(quem) {
+  const LIMIAR = 0.008, PAUSA = 20, MAXIMO = 500, MINIMO = 8, ANTES = 8;
+  let blocos = [], antes = [], calado = 0, comVoz = 0, inicio = 0;
+  const agora = () => (performance.now() - captura.inicio) / 1000;
+  const soltar = () => {
+    if (comVoz >= MINIMO) {
+      const pcm = new Int16Array(blocos.length * 960); blocos.forEach((b, i) => pcm.set(b, i * 960));
+      mandar({ tipo: "reuniao.trecho", quem, inicio, fim: inicio + blocos.length * 0.04 }); if (ws?.readyState === 1) ws.send(pcm.buffer);
+    }
+    blocos = []; calado = comVoz = 0;
+  };
+  return { soltar, receber(data) {
+    if (!captura) return;
+    // Conversa com o Apolo não faz parte da reunião.
+    if (voz === "aberta" && quem === "voce") { if (blocos.length) soltar(); antes = []; return; }
+    const b = new Int16Array(data); let s = 0; for (const x of b) s += (x / 32768) ** 2;
+    const som = Math.sqrt(s / b.length) > LIMIAR;
+    if (!blocos.length) { if (!som) { antes.push(b); if (antes.length > ANTES) antes.shift(); return; } inicio = Math.max(0, agora() - antes.length * 0.04); blocos = antes; antes = []; }
+    blocos.push(b); if (som) { calado = 0; comVoz++; } else calado++;
+    if (calado >= PAUSA || blocos.length >= MAXIMO) soltar();
+  } };
+}
+function pararCaptura() {
+  if (!captura) return;
+  captura.canais.forEach((c) => c.soltar()); captura.fluxos.forEach((f) => f.getTracks().forEach((t) => t.stop())); captura.ctx.close(); captura = null;
+}
+conectar();
+// Ao entrar na caixa de texto, o Apolo já vai lendo e-mail, agenda e Teams.
+$("texto").addEventListener("focus", () => { if (typeof ws !== "undefined" && ws?.readyState === 1) ws.send(JSON.stringify({ tipo: "preparar" })); });
+</script>
+</body>
+</html>

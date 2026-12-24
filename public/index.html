@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de voz e sessões</title>
+<style>
+  :root { color-scheme: light dark; --linha: light-dark(#d5d9dd, #3a4046); --suave: light-dark(#5a636b, #a3adb5); --acao: light-dark(#0b6b57, #4fc3a6); --sobre: light-dark(#fff, #10201c); --erro: light-dark(#b3261e, #ff9a91); }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 32px 20px; background: light-dark(#fafbfb, #16191c); color: light-dark(#1b2024, #e8ebed); }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  p { margin: 0 0 16px; } .suave { color: var(--suave); font-size: 14px; }
+  button, select, input[type=text] { font: inherit; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--linha); background: transparent; color: inherit; }
+  select, option { background: light-dark(#fafbfb, #16191c); }
+  button { cursor: pointer; } button.principal { background: var(--acao); color: var(--sobre); border-color: transparent; }
+  :focus-visible { outline: 2px solid var(--acao); outline-offset: 2px; }
+  form, .barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  #texto { flex: 1 1 260px; min-width: 0; } #nome { width: 110px; padding: 6px 10px; }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 20px 0; padding: 14px 0; border-block: 1px solid var(--linha); }
+  dt { font-size: 13px; color: var(--suave); } dd { margin: 0; font-size: 20px; font-variant-numeric: tabular-nums; }
+  ul { list-style: none; padding: 0; margin: 0; } li { padding: 12px 0; border-bottom: 1px solid var(--linha); overflow-wrap: anywhere; }
+  .topo { display: flex; justify-content: space-between; gap: 12px; } .topo strong { font-weight: 600; }
+  .falhou .estado { color: var(--erro); } li button { padding: 2px 10px; font-size: 14px; }
+  #conversa { margin: 0 0 20px; } #conversa p { margin: 0 0 8px; overflow-wrap: anywhere; } #conversa b { font-weight: 600; }
+  .pergunta { border: 1px solid var(--acao); border-radius: 8px; padding: 14px; margin-bottom: 16px; overflow-wrap: anywhere; } .pergunta p { white-space: pre-wrap; max-height: 50vh; overflow-y: auto; } .pergunta div { display: flex; gap: 10px; }
+  h2 { font-size: 18px; margin: 24px 0 4px; } [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>Teste de voz e sessões</h1>
+<p class="suave">Exemplos: “abre a Wikipédia e procura a população de Recife”, “tenho e-mail novo?”, “manda um e-mail para a Ana”. Você pode interromper a qualquer momento.</p>
+
+<div class="barra">
+  <button id="falar" class="principal" type="button" disabled>Conversar</button>
+  <label>Voz <select id="voz"><option value="tempo">Masculina</option><option value="bossa">Feminina</option></select></label>
+  <label>Navegador <select id="navegador"><option value="oculto">Oculto</option><option value="visivel">Visível</option></select></label>
+  <label id="blocoNome" hidden><input id="standby" type="checkbox"> Ativar pelo nome <input id="nome" type="text" size="10" maxlength="20" aria-label="Nome de ativação"></label>
+  <span id="aviso" class="suave" role="status">Conectando…</span>
+</div>
+<div id="perguntas" role="alert"></div>
+<div id="conversa"></div>
+<form id="form"><input id="texto" type="text" aria-label="Pedido" placeholder="Ou digite um pedido, com resposta em texto"><button>Enviar</button></form>
+
+<dl>
+  <div><dt>Última resposta falada</dt><dd id="mFala">–</dd></div>
+  <div><dt>Média das respostas</dt><dd id="mMedia">–</dd></div>
+  <div><dt>Tempo de conversa</dt><dd id="mTempo">–</dd></div>
+</dl>
+<h2>Tarefas</h2>
+<ul id="lista"></ul>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const nomes = { na_fila: "Na fila", executando: "Executando", concluida: "Concluída", falhou: "Falhou", cancelada: "Cancelada", interrompida: "Interrompida" };
+const finais = new Set(["concluida", "falhou", "cancelada"]);
+const tempo = (ms) => ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} s`;
+const avisar = (t) => { $("aviso").textContent = t; };
+
+// ---- WebSocket: JSON para comandos, binário para áudio ----
+let ws = null, temVoz = false;
+const mandar = (m) => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); else avisar("Sem conexão com o servidor."); };
+function conectar() {
+  ws = new WebSocket(`ws://${location.host}/ws`);
+  ws.binaryType = "arraybuffer";
+  ws.onmessage = ({ data }) => typeof data === "string" ? receber(JSON.parse(data)) : tocar(data);
+  ws.onclose = () => { pararAudio(); $("falar").disabled = true; avisar("Conexão com o servidor perdida. Tentando de novo…"); setTimeout(conectar, 1500); };
+}
+function receber(m) {
+  if (m.tipo === "ola") { temVoz = m.voz; $("voz").value = m.preferencias.voz; $("navegador").value = m.preferencias.visivel ? "visivel" : "oculto"; $("navegador").disabled = !m.ia; $("perguntas").replaceChildren(); $("blocoNome").hidden = !m.standby; aplicar(m.preferencias); if (m.preferencias.standby && m.standby) entrarEmStandby(); $("falar").disabled = !temVoz; avisar(temVoz ? "" : m.ia ? "Voz desligada: só texto." : "Modo gratuito: só texto."); }
+  if (m.tipo === "sessao") desenhar(m.sessao);
+  if (m.tipo === "atalho" && m.acao === "falar" && !$("falar").disabled) $("falar").click();
+  if (m.tipo === "preferencias") aplicar(m.preferencias);
+  if (m.tipo === "progresso") { const r = $("s-" + m.id)?.querySelector(".resposta"); if (r) r.textContent = m.texto + "…"; }
+  if (m.tipo === "confirmar") perguntar(m);
+  if (m.tipo === "confirmada") $("p-" + m.id)?.remove();
+  if (m.tipo === "erro") { avisar(m.erro); if (estado === "abrindo") encerrarConversa(); }
+  if (m.tipo === "voz.pronta") { estado = "aberta"; inicio = performance.now(); relogio = setInterval(marcarTempo, 1000); $("falar").textContent = "Encerrar"; $("falar").disabled = false; avisar("Pode falar."); $("voz").disabled = true; for (const b of atrasados.splice(0)) ws.send(b); }
+  if (m.tipo === "voz.legenda") legenda(m.quem, m.texto);
+  if (m.tipo === "voz.calar") { for (const n of tocando) n.stop(); tocando.clear(); proximo = 0; } // interrompeu: cala já
+  if (m.tipo === "voz.pesquisa") avisar("Pesquisando na web…");
+  if (m.tipo === "voz.erro") avisar(m.erro);
+  if (m.tipo === "voz.fim") { encerrarConversa(); if (estado === "parada") avisar(m.motivo); }
+}
+
+// Ações sensíveis só seguem com um clique aqui; a voz não autoriza.
+function perguntar(p) {
+  const d = document.createElement("div"), t = document.createElement("p"), b = document.createElement("div");
+  d.id = "p-" + p.id; d.className = "pergunta"; t.textContent = p.texto;
+  for (const [rotulo, ok] of [[p.botao, true], ["Não", false]]) {
+    const x = document.createElement("button"); x.type = "button"; x.textContent = rotulo; if (ok) x.className = "principal";
+    x.onclick = () => mandar({ tipo: "confirmacao", id: p.id, ok }); b.append(x);
+  }
+  d.append(t, b); $("perguntas").append(d);
+}
+$("voz").onchange = () => mandar({ tipo: "preferencias", voz: $("voz").value });
+$("navegador").onchange = () => mandar({ tipo: "preferencias", visivel: $("navegador").value === "visivel" });
+
+function desenhar(s) {
+  let li = $("s-" + s.id);
+  if (!li) {
+    li = document.createElement("li"); li.id = "s-" + s.id;
+    li.innerHTML = '<div class="topo"><strong></strong><span class="estado suave"></span></div><div class="resposta"></div><button type="button">Cancelar</button>';
+    li.querySelector("strong").textContent = s.pedido;
+    li.querySelector("button").onclick = () => mandar({ tipo: "cancelar", id: s.id });
+    $("lista").prepend(li);
+  }
+  li.className = s.estado;
+  li.querySelector(".estado").textContent = nomes[s.estado] + (s.duracaoMs != null ? ` em ${tempo(s.duracaoMs)}` : "");
+  li.querySelector(".resposta").textContent = s.resposta ?? "";
+  li.querySelector("button").hidden = finais.has(s.estado);
+}
+$("form").onsubmit = (e) => { e.preventDefault(); const texto = $("texto").value.trim(); if (texto) { mandar({ tipo: "pedido", texto }); $("texto").value = ""; } };
+
+// Usuário e assistente podem falar ao mesmo tempo: cada um tem sua própria linha.
+const linhas = {};
+function legenda(quem, texto) {
+  const agora = performance.now(), outro = linhas[quem === "usuario" ? "assistente" : "usuario"];
+  let l = linhas[quem];
+  if (!l || (agora - l.t > 1500 && outro && outro.t > l.t)) {
+    const p = document.createElement("p"), b = document.createElement("b"), span = document.createElement("span");
+    b.textContent = quem === "usuario" ? "Você: " : "Assistente: ";
+    p.append(b, span); $("conversa").append(p);
+    l = linhas[quem] = { span };
+  }
+  l.t = agora; l.span.textContent += texto;
+}
+
+// ---- Áudio ----
+let estado = "parada", ctx = null, mic = null, proximo = 0, inicio = 0, relogio = 0;
+let ultimaVoz = 0, assistenteAte = 0, esperando = false, medidas = [];
+const LIMIAR = 0.015;
+function volume(pcm) { let s = 0; for (const x of pcm) s += (x / 32768) ** 2; return Math.sqrt(s / pcm.length); }
+function marcarTempo() { const s = Math.round((performance.now() - inicio) / 1000); $("mTempo").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+
+// Um só microfone para os dois modos. Em stand-by, o áudio é analisado aqui e não sai do computador.
+let atrasados = [], recentes = [], reconhecedor = null, nomeAtual = "", ouvidas = 0;
+const RECENTES = 200; // blocos de 40 ms = 8 s
+
+async function abrirMicrofone() {
+  if (ctx) return;
+  mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+  ctx = new AudioContext({ sampleRate: 24000, latencyHint: "interactive" });
+  await ctx.resume();
+  await ctx.audioWorklet.addModule("/microfone.js");
+  const no = new AudioWorkletNode(ctx, "microfone", { numberOfOutputs: 0 });
+  no.port.onmessage = ({ data }) => receberMicrofone(data);
+  ctx.createMediaStreamSource(mic).connect(no);
+}
+function receberMicrofone(data) {
+  if (estado === "standby") {
+    recentes.push(data); if (recentes.length > RECENTES) recentes.shift();
+    const pcm = new Int16Array(data), f = new Float32Array(pcm.length);
+    for (let i = 0; i < pcm.length; i++) f[i] = pcm[i] / 32768;
+    ouvidas++; reconhecedor?.acceptWaveformFloat(f, 24000);
+  } else if (estado === "abrindo") atrasados.push(data); // guarda o que você disser enquanto conecta
+  else if (estado === "aberta" && ws.readyState === 1) ws.send(data);
+  else return;
+  if (estado !== "standby" && volume(new Int16Array(data)) > LIMIAR) { ultimaVoz = performance.now(); if (ultimaVoz > assistenteAte) esperando = true; }
+}
+function falhaDeAudio(e) {
+  avisar({ NotAllowedError: "O microfone está bloqueado para esta página.", NotFoundError: "Nenhum microfone encontrado." }[e.name] ?? "Não foi possível abrir o áudio: " + e.message);
+}
+async function abrirVoz(porNome = false) {
+  if (!porNome) atrasados = [];
+  reconhecedor?.retrieveFinalResult(); // esquece o que ouviu, para não reativar na volta
+  estado = "abrindo"; $("falar").disabled = true; avisar(porNome ? "Já vou…" : "Conectando…");
+  try {
+    await abrirMicrofone();
+    proximo = 0; medidas = []; ultimaVoz = 0; esperando = false; $("mFala").textContent = $("mMedia").textContent = "–";
+    mandar({ tipo: "voz.iniciar", porNome });
+  } catch (e) { pararAudio(); falhaDeAudio(e); }
+}
+
+// ---- Stand-by: espera o nome ----
+const maiuscula = (t) => t[0].toUpperCase() + t.slice(1);
+function aplicar(p) { $("nome").value = maiuscula(p.nome); $("standby").checked = p.standby; if (nomeAtual !== p.nome) { nomeAtual = p.nome; if (reconhecedor) criarReconhecedor().then(() => { if (estado === "standby") avisar(`Em stand-by. Diga “${maiuscula(nomeAtual)}” para começar.`); }, falhaDeAudio); } }
+let modeloLocal = null;
+function carregarModelo() {
+  modeloLocal ??= (async () => {
+    await new Promise((ok, erro) => { const s = document.createElement("script"); s.src = "/voz-local/vosk.js"; s.onload = ok; s.onerror = () => erro(new Error("reconhecimento local não instalado")); document.head.append(s); });
+    return Vosk.createModel("/voz-local/modelo.tar.gz", -1);
+  })();
+  modeloLocal.catch(() => { modeloLocal = null; });
+  return modeloLocal;
+}
+const FIRMEZA = 12; // blocos seguidos (0,5 s) com o nome antes de ativar: ruído e palavras parecidas duram menos
+async function criarReconhecedor() {
+  const modelo = await carregarModelo(), nome = nomeAtual;
+  const gramatica = await (await fetch("/voz-local/gramatica.json")).text();
+  reconhecedor?.remove();
+  const r = reconhecedor = new modelo.KaldiRecognizer(24000, gramatica);
+  r.setWords(true); reiniciarEscuta();
+  // Cada bloco de áudio gera uma resposta: parcial, enquanto a pessoa fala, ou final, no silêncio.
+  const conferir = (tem, certeza) => {
+    if (r !== reconhecedor || estado !== "standby") return;
+    lidos++;
+    if (!tem) { seguidos = 0; return; }
+    if (!seguidos++) desde = lidos;
+    if (certeza || seguidos >= FIRMEZA) ativar();
+  };
+  r.on("partialresult", (e) => conferir(e.result.partial.split(" ").includes(nome), false));
+  r.on("result", (e) => { const w = (e.result.result ?? []).find((w) => w.word === nome); conferir(w?.conf >= 0.8, true); if (estado === "standby") seguidos = 0; });
+}
+let lidos = 0, seguidos = 0, desde = 0;
+function reiniciarEscuta() { ouvidas = lidos = seguidos = 0; recentes = []; }
+function ativar() {
+  // Leva junto o que foi dito desde o nome (1 s antes de ele ser reconhecido): "Apolo, vê o clima" não perde o pedido.
+  const blocos = Math.min(recentes.length, ouvidas - desde + 25);
+  atrasados = recentes.slice(recentes.length - blocos);
+  bipe(); abrirVoz(true);
+}
+function bipe() {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  g.gain.setValueAtTime(0.08, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+  o.frequency.value = 880; o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.2);
+}
+async function entrarEmStandby() {
+  if (estado !== "parada") return;
+  estado = "preparando"; avisar("Preparando o stand-by…");
+  try {
+    await abrirMicrofone(); if (!reconhecedor) await criarReconhecedor();
+    if (estado !== "preparando") return;
+    if (!$("standby").checked) return pararAudio();
+    reiniciarEscuta(); estado = "standby"; $("falar").disabled = false;
+    avisar(`Em stand-by. Diga “${maiuscula(nomeAtual)}” para começar.`);
+  } catch (e) { pararAudio(); falhaDeAudio(e); }
+}
+$("standby").onchange = () => {
+  mandar({ tipo: "preferencias", standby: $("standby").checked });
+  if ($("standby").checked) entrarEmStandby(); else if (estado === "standby") { pararAudio(); avisar(""); }
+};
+$("nome").onchange = () => { mandar({ tipo: "preferencias", nome: $("nome").value }); };
+
+/** Fim da conversa: volta ao stand-by, se estiver ligado; senão, solta o microfone. */
+function encerrarConversa() {
+  clearInterval(relogio); atrasados = [];
+  $("voz").disabled = false; $("falar").textContent = "Conversar"; $("falar").disabled = false;
+  if ($("standby").checked && ctx) { estado = "parada"; entrarEmStandby(); } else pararAudio();
+}
+const tocando = new Set();
+function tocar(dados) {
+  if (estado !== "aberta") return;
+  const pcm = new Int16Array(dados), b = ctx.createBuffer(1, pcm.length, 24000), canal = b.getChannelData(0);
+  for (let i = 0; i < pcm.length; i++) canal[i] = pcm[i] / 32768;
+  const n = ctx.createBufferSource(); n.buffer = b; n.connect(ctx.destination);
+  if (proximo < ctx.currentTime) proximo = ctx.currentTime + 0.06; // folga contra oscilação da rede
+  n.start(proximo); tocando.add(n); n.onended = () => tocando.delete(n);
+  if (volume(pcm) > LIMIAR) {
+    const quando = performance.now() + (proximo - ctx.currentTime) * 1000;
+    // Mede do fim da sua fala até o assistente começar a ser ouvido.
+    if (esperando && quando - ultimaVoz > 100) {
+      esperando = false; medidas.push(quando - ultimaVoz);
+      $("mFala").textContent = tempo(medidas.at(-1));
+      $("mMedia").textContent = tempo(medidas.reduce((a, x) => a + x, 0) / medidas.length);
+    }
+    assistenteAte = quando + b.duration * 1000 + 400;
+  }
+  proximo += b.duration;
+}
+function pararAudio() {
+  estado = "parada"; clearInterval(relogio); reconhecedor?.remove(); reconhecedor = null; recentes = []; atrasados = [];
+  mic?.getTracks().forEach((t) => t.stop()); mic = null;
+  ctx?.close(); ctx = null;
+  $("voz").disabled = false;
+  $("falar").textContent = "Conversar"; $("falar").disabled = !temVoz || ws?.readyState !== 1;
+}
+$("falar").onclick = () => { if (estado === "aberta") { $("falar").disabled = true; mandar({ tipo: "voz.parar" }); avisar("Encerrando…"); } else abrirVoz(); };
+// O logo flutuante mostra o estado da voz.
+let informado = "";
+setInterval(() => { if (estado !== informado && ws?.readyState === 1) { informado = estado; mandar({ tipo: "voz.estado", estado }); } }, 200);
+conectar();
+// Ao entrar na caixa de texto, o Apolo já vai lendo e-mail, agenda e Teams.
+$("texto").addEventListener("focus", () => { if (typeof ws !== "undefined" && ws?.readyState === 1) ws.send(JSON.stringify({ tipo: "preparar" })); });
+</script>
+</body>
+</html>

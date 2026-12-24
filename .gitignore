@@ -1,0 +1,9 @@
+node_modules/
+dados/
+dist/
+dist-electron/
+public/voz-local/
+.env*
+*.log
+*.pem
+*.pfx

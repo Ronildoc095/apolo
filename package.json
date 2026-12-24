@@ -1,0 +1,33 @@
+{
+  "name": "multi-sessoes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/principal.cjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "preparar": "node scripts/baixarModelo.mjs",
+    "start": "node src/terminal.ts",
+    "start:openai": "node src/terminal.ts --openai",
+    "test": "node --test test/*.test.ts",
+    "velocidade": "node scripts/velocidade.ts",
+    "teste:velocidade": "node scripts/testeVelocidade.ts",
+    "teste:voz": "node scripts/testeVoz.ts",
+    "empacotar": "node scripts/empacotar.mjs",
+    "electron": "node scripts/electron.mjs && electron .",
+    "electron:empacotar": "node scripts/electron.mjs --pacote",
+    "teste:electron": "node scripts/testeElectron.ts"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1",
+    "vosk-browser": "^0.0.8",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2"
+  }
+}
