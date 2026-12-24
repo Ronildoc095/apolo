@@ -38,7 +38,15 @@ AUTORIZADO
 - Gerar o instalador de teste, sem instalar.
 
 ETAPA 0 - PREPARAR
-Termine o que estiver aberto (mudança 1, mudança 2 do Outlook e medição) e grave os commits. Baixe de novo a branch nova-ux de https://github.com/Ronildoc095/apolo e copie a pasta apollo-ux para o projeto, sem alterar nada nela. Leia README, ESPECIFICACAO, FLUXO, prototipo.html e medidas/BLOCOS.md. Faça a Fase 0 do apollo-ux/PROMPT.md e grave o resultado no PROGRESSO.md, inclusive a tabela "função atual -> lugar novo".
+Termine o que estiver aberto (mudança 1, mudança 2 do Outlook e medição) e grave os commits. Copie a pasta apollo-ux da branch nova-ux para o projeto, como está abaixo, sem alterar nada nela. Leia README, ESPECIFICACAO, FLUXO, prototipo.html e medidas/BLOCOS.md. Faça a Fase 0 do apollo-ux/PROMPT.md e grave o resultado no PROGRESSO.md, inclusive a tabela "função atual -> lugar novo".
+
+COPIAR A NOVA UX, SEM ZIP
+Não baixe zip: é bloqueado aqui. Copie arquivo por arquivo, do mesmo jeito que copiou a pasta apolo.
+- A lista completa, com o endereço de cada arquivo, está em https://raw.githubusercontent.com/Ronildoc095/apolo/main/ARQUIVOS-UX.txt (116 arquivos).
+- Grave cada um no mesmo caminho dentro do projeto do app, na pasta apollo-ux. Copie os bytes como vieram: imagens e fonte são binários, e os textos não podem mudar de codificação nem de quebra de linha.
+- Confira o tamanho e o sha256 de cada um com a lista. O que não bater, copie de novo.
+- Comece pelos 68 primeiros, que são os essenciais. As 48 imagens de telas/ vêm por último: se alguma não vier, siga, porque o conferir.cjs gera as referências pelo protótipo.
+- Se o endereço raw for bloqueado, use a página do arquivo em https://github.com/Ronildoc095/apolo/tree/nova-ux/apollo-ux. Se nada funcionar, não contorne: anote, faça as Etapas 1 e 4 e o que mais não depender do layout.
 
 ETAPA 1 - DESEMPENHO NO SERVIDOR (branch desempenho-apolo)
 a) mudança 3: consultas de leitura ao mesmo tempo, com memória curta só para dado público;
@@ -93,6 +101,20 @@ NO FIM, ESCREVA RELATORIO.md E ME MOSTRE
 Comece agora pela Etapa 0 e siga até o fim.
 ```
 
+**Se você já tinha colado esta resposta antes da correção do zip, cole também isto:**
+
+```text
+Complemento, sem parar o que está fazendo:
+
+COPIAR A NOVA UX, SEM ZIP
+Não baixe zip: é bloqueado aqui. Copie arquivo por arquivo, do mesmo jeito que copiou a pasta apolo.
+- A lista completa, com o endereço de cada arquivo, está em https://raw.githubusercontent.com/Ronildoc095/apolo/main/ARQUIVOS-UX.txt (116 arquivos).
+- Grave cada um no mesmo caminho dentro do projeto do app, na pasta apollo-ux. Copie os bytes como vieram: imagens e fonte são binários, e os textos não podem mudar de codificação nem de quebra de linha.
+- Confira o tamanho e o sha256 de cada um com a lista. O que não bater, copie de novo.
+- Comece pelos 68 primeiros, que são os essenciais. As 48 imagens de telas/ vêm por último: se alguma não vier, siga, porque o conferir.cjs gera as referências pelo protótipo.
+- Se o endereço raw for bloqueado, use a página do arquivo em https://github.com/Ronildoc095/apolo/tree/nova-ux/apollo-ux. Se nada funcionar, não contorne: anote, faça as Etapas 1 e 4 e o que mais não depender do layout.
+```
+
 **Se ele parar no meio, cole só isto:**
 
 ```text
@@ -103,7 +125,7 @@ Continue de onde parou. Leia o PROGRESSO.md e siga até o fim, no modo automáti
 
 ## 9. Nova UX: trocar a interface do Bits pelo layout do Apollo (24/12/2026)
 
-A nova UX está na branch **`nova-ux`**, pasta `apollo-ux`, e não na `main`. Para baixar: https://github.com/Ronildoc095/apolo/archive/refs/heads/nova-ux.zip
+A nova UX está na branch **`nova-ux`**, pasta `apollo-ux`, e não na `main`. Não use zip: copie pela lista de [ARQUIVOS-UX.txt](ARQUIVOS-UX.txt).
 
 Se a resposta 8 ainda estiver rodando, espere terminar antes de colar esta.
 
