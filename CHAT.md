@@ -6,6 +6,43 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 5. Complemento da 4: voz e reunião do Teams em tempo real (24/12/2026)
+
+Cole depois da resposta 4. Ela continua valendo.
+
+```text
+Complemento: além da velocidade, quero manter no Bits as funções do Apolo que ele ainda não tem. Continue só na leitura, sem editar nada, e acrescente à sua resposta:
+
+1. TABELA DE FUNÇÕES: para cada uma, diga se o Bits já tem, tem em parte ou não tem, com arquivo e linha:
+   - conversa por voz contínua por WebSocket, com interrupção;
+   - ativação pelo nome;
+   - várias tarefas ao mesmo tempo durante a conversa;
+   - entrar na reunião do Teams pelo link, ouvir e responder em voz quando for chamado;
+   - transcrever e resumir a reunião;
+   - ler e enviar e-mail e chat do Teams, com meu clique para enviar;
+   - navegar em sites, oculto ou visível.
+
+2. VOZ: a conexão continua sendo o Realtime da Bridge que já funciona. Diga se o áudio vai direto do app por WebSocket ou passa por etapas no caminho, e onde há espera: detecção do fim da fala, tamanho dos blocos de áudio, fila para tocar o som, ferramenta que trava a conversa.
+
+3. REUNIÃO DO TEAMS: leia no Apolo src/participante.ts, src/reuniao.ts e, na skill voz-multi-sessoes, a parte "Participante: por que é rápido". O Apolo usa o GPT-Live; no Bits seria o Realtime. Diga o que precisa ser adaptado:
+   - o som da reunião entra direto na voz, e a voz sai pelo microfone da chamada, sem passar por legenda nem caixa de som;
+   - com o Realtime, desligue a resposta automática a cada pausa (create_response: false). Ele só responde quando me chamarem pelo nome dele, ou logo depois, na continuação;
+   - tudo que ele falar sobre meu e-mail, agenda ou chat exige minha autorização na tela. Agenda e mensagens de outra pessoa são recusadas;
+   - ele entra visível como assistente de IA e se apresenta.
+   Diga também o que falta instalar e o que o banco pode bloquear (robô, convidado, navegador automatizado, gravação ou transcrição). Não contorne nada.
+
+4. MEDIÇÕES QUE VOU QUERER, antes e depois:
+   - do fim da minha fala até o começo do som da resposta;
+   - do momento em que falo por cima até o som parar;
+   - na reunião, do fim da pergunta até o começo da resposta.
+   Referência do Apolo no meu PC, com GPT-Live: cerca de 1,5 segundo na primeira.
+
+Não some isso às 3 mudanças da letra d). Faça uma segunda lista, com a ordem recomendada. A reunião fica por último, depois que a voz estiver rápida e estável.
+Pare e espere meu ok.
+```
+
+---
+
 ## 4. MUDANÇA DE CAMINHO: levar as melhorias do Apolo para o Bits (24/12/2026)
 
 Esta resposta substitui a 3. Se a 3 já foi colada, cole esta em seguida.
