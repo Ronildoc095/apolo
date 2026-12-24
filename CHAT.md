@@ -6,6 +6,52 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 9. Nova UX: trocar a interface do Bits pelo layout do Apollo (24/12/2026)
+
+A nova UX está na branch **`nova-ux`**, pasta `apollo-ux`, e não na `main`. Para baixar: https://github.com/Ronildoc095/apolo/archive/refs/heads/nova-ux.zip
+
+Se a resposta 8 ainda estiver rodando, espere terminar antes de colar esta.
+
+```text
+Chegou um pedido novo: trocar a interface do meu app pelo layout aprovado, que está na branch nova-ux do repositório https://github.com/Ronildoc095/apolo, pasta apollo-ux. Ela não está na main.
+
+ANTES DE COMEÇAR
+1. Termine o que estiver em andamento da mensagem anterior (medição e mudança 2, do Outlook), grave os commits e me mostre os números. Não deixe trabalho pela metade.
+2. A mudança 3 de desempenho fica pausada. Não a perca de vista: voltamos a ela depois da Fase 2 da interface.
+3. Copie a pasta apollo-ux inteira para dentro do projeto do app, sem alterar nada nela. Confira que vieram README.md, PROMPT.md, ESPECIFICACAO.md, FLUXO.md, prototipo.html e as pastas estados, medidas, telas, conferir, fonte e icones.
+
+O PEDIDO
+Siga o comando que está em apollo-ux/PROMPT.md, com as fases dele. Agora faça só a Fase 0, que é só leitura, e pare.
+
+O QUE ESTE PEDIDO MUDA
+- A regra "não mude o visual" deixa de valer para as telas que o layout cobre. Continua valendo para Demandas e para o boneco flutuante, onde só "Bits" vira "Apollo" nos textos.
+- O robozinho de pelúcia da pasta icones fica em espera. Nas telas, use o robô do protótipo. Não troque o boneco flutuante.
+- Onde esta mensagem e o PROMPT.md da pasta apollo-ux discordarem, vale esta.
+
+CUIDADOS QUE O COMANDO NÃO TRAZ
+- Crie a branch da interface a partir da desempenho-apolo, para não perder as melhorias. Interface e desempenho em commits separados. Sem push nem merge sem o meu ok.
+- A interface nova chama as mesmas funções que já existem. Não refaça conexão, login, voz, reunião nem o atalho sem modelo.
+- A tela nova não pode deixar o app mais lento. Meça antes e depois: tempo até a tela inicial aparecer e tempo do Enter até a resposta.
+- "Pedir ao Apollo" executa tarefas sem outra aprovação, mas qualquer mensagem, e-mail ou convite para outra pessoa só sai com o meu clique em Enviar. "Enviar" ou "sim" falado não vale como clique nas telas novas.
+- "Aprovar e lançar", em Manutenção, faz commit e push. Nos testes e na demonstração, isso fica simulado. De verdade, só com o meu clique.
+- O modo de demonstração usa só os dados de exemplo do protótipo. Nenhuma imagem de conferência pode ter dado real do banco.
+- Para a conferência, use o Electron que o app já tem. Não baixe outro.
+- Nomes de pastas, chaves, tabelas e a palavra de ativação por voz continuam como estão.
+
+NA FASE 0, ME MOSTRE
+a) a tecnologia da interface atual e os arquivos que vão mudar;
+b) a tabela "função atual -> lugar no layout novo", com tudo o que ficou sem lugar;
+c) o que o layout mostra e o app ainda não faz de verdade, com o tamanho de cada item: pequeno, médio ou grande;
+d) os pontos em que layout e regras de segurança se chocam;
+e) como voltar atrás, e como manter a interface antiga disponível até a nova ficar pronta;
+f) uma estimativa de quanto do limite mensal de uso isso consome, e o que dá para fazer gastando menos;
+g) a ordem que você recomenda.
+
+Não edite nada na Fase 0. Pare e espere meu ok.
+```
+
+---
+
 ## 8. Limite renovado: medir e seguir para o Outlook (24/12/2026)
 
 Cole só esta. Ela vale no lugar da 7, tendo colado a 7 ou não.
