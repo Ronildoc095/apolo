@@ -6,6 +6,40 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 7. Limite de uso atingido: o que dá para fazer sem o modelo (24/12/2026)
+
+```text
+Boa decisão de parar. Não contorne o limite: nada de outra conta, outro login ou outro caminho até o modelo. Eu falo com a equipe responsável.
+
+DECISÕES
+1. "Antes": esperar o limite voltar e medir com os mesmos pedidos. Os 5,4 s da voz ficam só como referência, não como prova.
+2. "Depois": não abra uma segunda cópia e não instale nada agora. Quando o limite voltar e as 3 mudanças estiverem prontas, geramos um instalador de teste só uma vez, guardando a versão atual para eu poder voltar.
+
+AGORA, SEM USAR O MODELO
+a) Grave a mudança 1 em um commit próprio na branch desempenho-apolo. Não faça push nem merge. Não inclua meus arquivos alterados fora da pasta do app.
+b) Meça o atalho por um script de teste que chama direto a função dele, com as fontes reais: hora, dólar, clima e "clima e euro", 5 vezes cada, a primeira sem memória. Isso não passa pelo modelo nem pelo meu chat. Mostre mediana e pior caso, e diga se a rede bloqueou alguma fonte.
+c) Pode arquivar, sem apagar, as 25 mensagens de teste do chat. Antes, me mostre como identificou que são só essas.
+
+OK PARA A MUDANÇA 2 (Outlook), com os cuidados da resposta 6. Ela também não depende do modelo:
+- comece pela causa dos 15 segundos: meça cada etapa da leitura, só com nome da etapa e milissegundos, sem assunto, nomes nem conteúdo;
+- meça a leitura 5 vezes antes e 5 depois;
+- faça a parte de usar a última leitura, mostrando a hora, e renovar por trás;
+- se a correção da causa exigir trocar o método de leitura, só me traga a proposta;
+- grave em um commit separado, rode os testes e prove que o visual não mudou.
+
+PARA AS PRÓXIMAS MEDIÇÕES COM O MODELO
+- Antes de começar, faça 1 pedido só para ver se o limite voltou.
+- 3 repetições em vez de 5, para gastar menos. Pare no primeiro erro de limite.
+- Não grave as medições no meu chat. Se não houver como, me avise antes.
+
+UMA PROPOSTA PARA ME TRAZER (não faça ainda)
+Quando o limite acabar, o app deve dizer claramente "limite de uso do mês atingido", em vez de um erro genérico, e continuar atendendo o que não precisa do modelo. Diga como está hoje e o que mudaria.
+
+Termine a mudança 2, mostre os números e pare. A mudança 3 só depois do meu ok.
+```
+
+---
+
 ## 6. Ok para as 3 mudanças, com cuidados (24/12/2026)
 
 **Primeiro, clique no quadro de perguntas:** `Sim, nas 3` · `Os dois` · `Deixar como está` · **Responder**.
