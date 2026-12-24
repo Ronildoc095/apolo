@@ -73,6 +73,12 @@ b) tirar a trava que impede a segunda tarefa durante a conversa;
 c) parar o som na hora em que eu falo por cima, com o corte local (interrupcao.ts do Apolo) e o truncate;
 d) manter a voz pelo Realtime da Bridge, como está.
 
+ETAPA 3B - O QUE AINDA FALTA DO APOLO (depois da Etapa 3, antes da 4)
+a) Sites: abrir direto no resultado da busca (atalhos.ts) e rodar oculto ou visível, como eu pedir, sem travar a conversa. Continua exigindo meu clique para comprar, enviar ou apagar.
+b) Fontes diretas que o app ainda não tem: bolsa (B3) e resultado de empresas (CVM), de fontes.ts, no chat e na voz. Se a rede bloquear, anote e deixe o caminho atual.
+c) Ativação pelo nome no computador, fora da reunião: use o reconhecimento local (vosk) do Apolo, sem mandar som para fora enquanto espera. Desligada por padrão, com botão em Configurações e aviso visível de microfone ligado. A palavra é a que o app já usa. Se o modelo de voz local não puder ser baixado, não contorne: anote e siga.
+d) No RELATORIO.md, inclua uma tabela com cada função do Apolo: igual, parcial ou não entrou, com o motivo e o tempo medido ao lado do tempo do Apolo.
+
 ETAPA 4 - SEGURANÇA
 a) e-mail, mensagem e convite só saem com o clique em Enviar. "Enviar" ou "sim" falado abre a confirmação na tela, mas não envia;
 b) na reunião, recusar agenda, e-mail e mensagens de outra pessoa, e pedir "Pode falar" na tela antes de dizer algo meu em voz alta;
@@ -113,6 +119,18 @@ Não baixe zip: é bloqueado aqui. Copie arquivo por arquivo, do mesmo jeito que
 - Confira o tamanho e o sha256 de cada um com a lista. O que não bater, copie de novo.
 - Comece pelos 68 primeiros, que são os essenciais. As 48 imagens de telas/ vêm por último: se alguma não vier, siga, porque o conferir.cjs gera as referências pelo protótipo.
 - Se o endereço raw for bloqueado, use a página do arquivo em https://github.com/Ronildoc095/apolo/tree/nova-ux/apollo-ux. Se nada funcionar, não contorne: anote, faça as Etapas 1 e 4 e o que mais não depender do layout.
+```
+
+**Se a resposta 10 que você colou não tinha a "ETAPA 3B", cole também isto:**
+
+```text
+Complemento, sem parar o que está fazendo. Acrescente ao PROGRESSO.md:
+
+ETAPA 3B - O QUE AINDA FALTA DO APOLO (depois da Etapa 3, antes da 4)
+a) Sites: abrir direto no resultado da busca (atalhos.ts) e rodar oculto ou visível, como eu pedir, sem travar a conversa. Continua exigindo meu clique para comprar, enviar ou apagar.
+b) Fontes diretas que o app ainda não tem: bolsa (B3) e resultado de empresas (CVM), de fontes.ts, no chat e na voz. Se a rede bloquear, anote e deixe o caminho atual.
+c) Ativação pelo nome no computador, fora da reunião: use o reconhecimento local (vosk) do Apolo, sem mandar som para fora enquanto espera. Desligada por padrão, com botão em Configurações e aviso visível de microfone ligado. A palavra é a que o app já usa. Se o modelo de voz local não puder ser baixado, não contorne: anote e siga.
+d) No RELATORIO.md, inclua uma tabela com cada função do Apolo: igual, parcial ou não entrou, com o motivo e o tempo medido ao lado do tempo do Apolo.
 ```
 
 **Se ele parar no meio, cole só isto:**
