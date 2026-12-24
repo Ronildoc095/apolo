@@ -16,6 +16,7 @@ Informação pública, verificada em dezembro de 2026. **Nada aqui veio de docum
 | Usa Azure e Azure OpenAI, e tem acesso a vários modelos | Público: [Microsoft](https://www.microsoft.com/en/customers/story/25660-banco-bradesco-sa-azure-ai-foundry), [IT Forum](https://itforum.com.br/inteligencia-artificial/plataforma-ia-bradesco-bridge/) |
 | Endereço, forma de login, nomes dos modelos, formato dos pedidos | **Não é público. Perguntar ao time da Bridge** |
 | Se a API repassa voz em tempo real (WebSocket) | **Não é público. É o ponto que mais pode mudar o projeto** |
+| GPT-Live na Bridge | **Relato do dono do agente (dezembro de 2026): o `gpt-live-1` está com problema e ele usa o Realtime.** Causa ainda não identificada. Veja o passo 6 |
 | Se um programa no computador do usuário pode chamar a API | **Não é público. Confirmar antes de tudo** |
 
 Não invente endereço, cabeçalho nem nome de modelo. O que faltar, pergunte à pessoa ou descubra com o teste abaixo.
@@ -31,7 +32,7 @@ Peça à pessoa que leve estas perguntas ao time da Bridge:
 3. O formato é **Responses** ou **Chat Completions**?
 4. Como é o login: chave, cabeçalho próprio, ou token? O token é **do usuário** ou do aplicativo?
 5. Quais são os nomes dos modelos, e quais aceitam ferramentas e saída em JSON com esquema?
-6. Há modelo de **voz em tempo real** (GPT-Live) e o gateway aceita **WebSocket**? E de transcrição?
+6. O `gpt-live-1` está com problema: é conhecido, tem previsão? Qual é o nome e a rota do **Realtime**, e em qual versão (GA ou preview)? E a transcrição?
 7. A busca na web é permitida?
 8. Que dados podem ir: e-mail, agenda, mensagens do Teams, áudio de reuniões? O que fica registrado?
 
@@ -114,11 +115,51 @@ No aplicativo pronto, `MultiSessoes.exe --bridge` grava "Teste da Bridge.txt" em
 
 Não use a OpenAI "só para a voz": o áudio sairia do banco. Em ordem de preferência:
 
-1. Pedir ao time da Bridge a liberação do GPT-Live e do WebSocket.
+1. Usar o Realtime da Bridge, se ele funcionar (passo 6), e pedir ao time a correção ou a liberação do GPT-Live.
 2. Usar texto primeiro. Com `MODELO_VOZ` vazio, o botão de falar fica desligado e o resto funciona.
 3. Montar voz por etapas: transcrição da Bridge → modelo de texto → voz instalada no Windows. Fica mais lento e com interrupção pior, e **não está pronto neste projeto**: trate como tarefa nova. Reaproveite `transcritorOpenAI` (`reuniao.ts`) e `criarInterrupcao` (`interrupcao.ts`).
 
-Se a Bridge oferecer o **GPT Realtime** em vez do GPT-Live, o protocolo é outro (por turnos, com eventos diferentes). Trocar só o endereço não funciona: `vozLive.ts` precisa de um adaptador.
+### 6. GPT-Live com problema: cair para o Realtime
+
+Tente o GPT-Live primeiro. Se ele não funcionar, use o Realtime **da própria Bridge**, nunca o da OpenAI.
+
+**Este adaptador ainda não está no código da skill.** O agente do banco já tem uma conexão Realtime que funciona: reaproveite endereço, login, modelo e nomes de eventos dela. Não a remova nem a reescreva.
+
+Quando trocar:
+
+- O GPT-Live não abriu, foi recusado, devolveu `error` antes de `session.started` ou não ficou pronto em 5 segundos.
+- A conexão caiu no meio da conversa: abra o Realtime uma vez e avise em poucas palavras que a conversa recomeçou.
+- Não troque em erro de login (401) nem de limite de uso (429): mostre o erro.
+- Feche a conexão antiga antes de abrir a outra, para não haver duas vozes nem custo em dobro. Uma troca por conversa, sem ficar alternando.
+- Depois de uma falha, comece direto pelo Realtime até o programa ser reaberto, para a pessoa não esperar 5 segundos toda vez.
+- Registre o motivo da falha (código e mensagem), sem token, endereço nem fala. É isso que o time da Bridge vai precisar.
+
+Como fazer: crie `src/vozRealtime.ts` com a mesma entrada e a mesma saída de `iniciarVoz` (`enviarAudio`, `avisar`, `instruir`, `encerrar` e os eventos `voz.*`), e uma função que escolhe entre os dois. O resto do agente não percebe a diferença. Crie duas variáveis novas: `MODELO_VOZ_RESERVA` e `IA_ROTA_VOZ_RESERVA`. Com `MODELO_VOZ` vazio e a reserva preenchida, use só o Realtime.
+
+Trocar só o endereço não funciona, porque o protocolo é outro:
+
+| No GPT-Live (`vozLive.ts`) | No Realtime |
+|---|---|
+| `session.start` | `session.update`, com instruções, voz e ferramentas na própria sessão |
+| `session.started` | `session.updated` |
+| `session.input_audio.append` | `input_audio_buffer.append` |
+| `session.output_audio.delta` | `response.output_audio.delta` (preview: `response.audio.delta`) |
+| `session.output_transcript.delta` | `response.output_audio_transcript.delta` (preview: `response.audio_transcript.delta`) |
+| `session.input_transcript.delta` | `conversation.item.input_audio_transcription.completed`; é preciso ligar a transcrição na sessão |
+| Delegação para o modelo de texto (`response.event`) | Não existe. O Realtime chama as ferramentas: `response.function_call_arguments.done` → `conversation.item.create` com `function_call_output` → `response.create` |
+| `session.commentary.append` (`avisar`) | `conversation.item.create` + `response.create`, só quando não houver resposta em curso |
+| `session.instructions.append` (`instruir`) | `conversation.item.create` com papel `system`, sem `response.create` |
+| Calar pelo `interrupcao.ts` | `input_audio_buffer.speech_started`: pare o som na hora, descarte o que falta tocar e mande `conversation.item.truncate` com o tempo realmente ouvido. A resposta já é cancelada se `interrupt_response` estiver ligado |
+| `session.close` | Feche o WebSocket |
+
+Confira os nomes na versão que a Bridge usa. Cuidados:
+
+- **Reunião:** o Realtime responde a cada pausa. Use `create_response: false` na detecção de fala e só mande `response.create` quando a transcrição mostrar que chamaram o Apolo pelo nome, ou na continuação logo depois. Senão, ele fala por cima de todos.
+- **Pesquisa e raciocínio:** para pedidos difíceis, crie uma ferramenta que chame `responderIA` com o modelo de texto.
+- **Mesmas travas:** envio só com clique na tela, recusa da agenda de outra pessoa, limite de tempo e fim por silêncio valem igual. Reaproveite `executar`, não copie.
+- `testeBridge` hoje só testa o GPT-Live. Acrescente o teste do Realtime.
+
+Teste os quatro casos: GPT-Live funciona; GPT-Live recusado; GPT-Live que não responde; os dois falham (erro claro e texto continua funcionando).
 
 ## Regras
 
@@ -142,6 +183,7 @@ Se a Bridge oferecer o **GPT Realtime** em vez do GPT-Live, o protocolo é outro
 | Erro 400 no nível de raciocínio | `IA_RACIOCINIO=0` |
 | "Veio sem texto" | `IA_FORMATO` trocado |
 | Filtro de segurança | O próprio filtro da plataforma. Reescreva o pedido; não tente burlar |
+| GPT-Live falha e o Realtime funciona | Situação já relatada na Bridge: siga o passo 6 e guarde o erro para o time da Bridge |
 | Texto funciona, voz não | WebSocket bloqueado no gateway, `MODELO_VOZ` errado ou voz não aceita: teste `IA_VOZ=marin` |
 | Voz recusada por campo desconhecido | A sessão do Azure é estrita. Não envie `audio.format`; `VOZ_AGILIDADE` não aparece na documentação da Microsoft: deixe vazio |
 
@@ -157,4 +199,4 @@ Se a Bridge oferecer o **GPT Realtime** em vez do GPT-Live, o protocolo é outro
 
 ## Limites desta skill
 
-O código passou nos testes contra uma **Bridge falsa** e segue a documentação da Microsoft, mas nunca falou com a Bridge verdadeira. Só o passo 4, no computador do banco, confirma.
+O código passou nos testes contra uma **Bridge falsa** e segue a documentação da Microsoft, mas nunca falou com a Bridge verdadeira. A troca para o Realtime (passo 6) está descrita, não programada. Só o passo 4, no computador do banco, confirma.

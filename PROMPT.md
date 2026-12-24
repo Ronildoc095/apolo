@@ -16,6 +16,11 @@ OBJETIVO
 
 REGRAS
 - NÃO altere telas, HTML, CSS, cores, textos, ícones, animações, janelas, menus, atalhos nem o bonequinho. Só ligue os eventos do motor ao que já existe.
+- ÚNICA EXCEÇÃO: o desenho do bonequinho vira o robozinho de pelúcia da pasta icones (PNG com fundo transparente). Use o modelo: liso (troque para "pontos" se eu pedir).
+  - Troque só a imagem. Mantenha tamanho, posição, clique, arrastar e o flutuar que já existem.
+  - Estados: normal; feliz ao passar o mouse; falando enquanto a voz toca, alternando com normal; dormindo em espera. Se o agente não tiver algum estado, me pergunte.
+  - "natal" é a versão com gorro; "padrao" é a do resto do ano. Mantenha a regra de data que já existir.
+  - Guarde o desenho atual para eu poder voltar. Não crie outro desenho por conta própria.
 - Não copie as telas do Apolo (index.html, flutuante.html, principal.ts, ponte.ts).
 - Se faltar lugar na tela para algo, pare e me pergunte.
 - Não remova funções que já existem. Se houver conflito, me mostre as opções.
@@ -25,12 +30,20 @@ REGRAS
 - E-mail e Teams só em ensaio (EMAIL_ENSAIO=1 e TEAMS_ENSAIO=1). Todo envio exige meu clique na tela.
 - Não contorne bloqueios do banco (proxy, certificado, scripts). Me avise.
 
+VOZ: O GPT-LIVE ESTÁ COM PROBLEMA NA BRIDGE
+- Na Bridge, o gpt-live-1 está falhando. Hoje eu uso o Realtime, e ele funciona. Não remova nem quebre essa conexão.
+- Tente o gpt-live-1 primeiro. Se der erro ou não ficar pronto em 5 segundos, passe sozinho para o Realtime, sem eu precisar fazer nada.
+- Depois de uma falha, use direto o Realtime até eu reabrir o programa.
+- O Realtime tem eventos diferentes: trocar só o nome do modelo não funciona. Reaproveite o código Realtime que já existe no agente e siga o passo 6 da skill bridge-bradesco.
+- Nunca deixe as duas vozes abertas ao mesmo tempo. O Realtime também tem de ser o da Bridge.
+- Me mostre o erro exato do gpt-live-1, sem token nem endereço, para eu mandar ao time da Bridge.
+
 TRABALHE EM FASES. No fim de cada uma, PARE e espere meu "ok".
-Fase 1 - Só leitura: explique como o agente funciona hoje, liste os arquivos visuais que não serão tocados, onde a OpenAI é chamada, os riscos e o plano, arquivo por arquivo. Não edite nada.
+Fase 1 - Só leitura: explique como o agente funciona hoje, liste os arquivos visuais que não serão tocados, onde a OpenAI é chamada, como a voz pelo Realtime funciona hoje, os riscos e o plano, arquivo por arquivo. Não edite nada.
 Fase 2 - Crie uma branch ou cópia de segurança. Ligue a Bridge e rode scripts/testeBridge.ts.
 Fase 3 - Ligue o motor com pedidos por texto e várias tarefas ao mesmo tempo.
 Fase 4 - Ligue a confirmação na tela, os sites, o Outlook e o Teams, em ensaio.
-Fase 5 - Ligue a voz, o nome de ativação, o bonequinho e as reuniões, se a Bridge tiver voz em tempo real.
+Fase 5 - Ligue a voz (gpt-live-1 com troca automática para o Realtime), o nome de ativação, o bonequinho e as reuniões. Teste a troca simulando a falha do gpt-live-1.
 Fase 6 - Gere o executável e teste fora da pasta do projeto.
 
 EM CADA FASE, ME MOSTRE
@@ -43,7 +56,8 @@ DADOS DA BRIDGE (o que estiver "não sei", me pergunte antes da Fase 2)
 - Formato (Responses ou Chat Completions): não sei
 - Tipo de login: não sei
 - Nome do modelo de texto: não sei
-- Voz em tempo real e transcrição: não sei
+- Voz: gpt-live-1 com problema; Realtime funciona (veja no código o modelo e o endereço que já uso)
+- Transcrição: não sei
 
 Comece pela Fase 1.
 ```

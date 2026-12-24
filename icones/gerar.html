@@ -1,0 +1,51 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Robozinho de pelúcia</title><body><script>
+// desenhar({rosto:'liso'|'pontos', gorro:bool, estado:'normal'|'feliz'|'falando'|'dormindo'}, tamanho) -> canvas transparente
+function desenhar({rosto,gorro,estado},T){
+  let s=11; const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  const c=document.createElement('canvas'); c.width=c.height=T; const x=c.getContext('2d'); x.scale(T/240,T/240); x.lineCap='round'; x.lineJoin='round';
+  const caixa=(cx,cy,w,h,R)=>(px,py)=>{const a=Math.abs(px-cx)-w+R,b=Math.abs(py-cy)-h+R;return Math.hypot(Math.max(a,0),Math.max(b,0))+Math.min(Math.max(a,b),0)-R;};
+  const oval=(cx,cy,w,h,g=0)=>(px,py)=>{const X=px-cx,Y=py-cy,a=X*Math.cos(g)+Y*Math.sin(g),b=-X*Math.sin(g)+Y*Math.cos(g);return (Math.hypot(a/w,b/h)-1)*Math.min(w,h);};
+  // Pelo sobre qualquer forma: sombra pelo volume, fios caindo para baixo e para fora.
+  function pelo(d,[x0,y0,x1,y1],fundo,[h,sat,l],k=5.5){
+    const n=(x1-x0)*(y1-y0)*2.1, ps=[]; for(let i=0;i<n;i++){const px=x0+r()*(x1-x0),py=y0+r()*(y1-y0),v=d(px,py); if(v<-.6)ps.push([px,py,v]);}
+    x.fillStyle=`hsl(${h} ${sat}% ${l*.7}%)`; for(const [px,py,v] of ps)if(v<-1.5)x.fillRect(px-1.2,py-1.2,2.4,2.4);
+    ps.sort((a,b)=>b[2]-a[2]);
+    for(const [px,py,v] of ps){const gx=d(px+.5,py)-d(px-.5,py),gy=d(px,py+.5)-d(px,py-.5),m=Math.hypot(gx,gy)||1,t=Math.min(1,-v/fundo),q=Math.sqrt(1-(1-t)**2),nx=gx/m*(1-t),ny=gy/m*(1-t);
+      const luz=-nx*.45-ny*.75+q*.42, L=l*(.72+luz*.5)+(r()-.5)*l*.24, a=Math.atan2(gy/m*(1-t)+.55,gx/m*(1-t)+.05)+(r()-.5)*1.5,z=k*(.6+r()*.7);
+      x.strokeStyle=`hsl(${h+(r()-.5)*6} ${sat}% ${Math.max(4,Math.min(98,L))}%)`; x.lineWidth=.45+r()*.65; x.beginPath(); x.moveTo(px,py); x.quadraticCurveTo(px+Math.cos(a)*z*.6,py+Math.sin(a)*z*.6,px+Math.cos(a+.4)*z,py+Math.sin(a+.4)*z); x.stroke();}
+  }
+  const rr=(cx,cy,w,h,R)=>{x.beginPath();x.roundRect(cx-w,cy-h,2*w,2*h,R);};
+  const VERM=[352,74,40], feliz=estado==='feliz', cy=gorro?146:126;
+  let g=x.createRadialGradient(0,0,0,0,0,1); g.addColorStop(0,'#4a101a66');g.addColorStop(1,'#4a101a00'); x.save();x.translate(120,cy+78);x.scale(50,8);x.fillStyle=g;x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore();
+  // braços
+  for(const k of[-1,1]){const ax=120+k*(feliz?80:74),ay=cy+(feliz?-14:14),t=feliz?k*-.55+Math.PI/2*0:k*-.3; pelo(oval(ax,ay,feliz?19:14,feliz?13:20,t),[ax-26,ay-26,ax+26,ay+26],13,VERM,4.5);}
+  pelo(caixa(120,cy,60,60,42),[56,cy-64,184,cy+64],30,VERM);
+  // visor com borda costurada
+  const vy=cy-8; x.save(); x.shadowColor='#2a0009aa';x.shadowBlur=T/60; g=x.createLinearGradient(0,vy-34,0,vy+34);g.addColorStop(0,'#2b2429');g.addColorStop(.5,'#120d10');g.addColorStop(1,'#0a0709');x.fillStyle=g;rr(120,vy,47,33,27);x.fill();x.restore();
+  x.strokeStyle='#ffffff14';x.lineWidth=1.4;rr(120,vy,45.5,31.5,25.5);x.stroke();
+  x.save();rr(120,vy,47,33,27);x.clip();g=x.createLinearGradient(80,vy-33,110,vy);g.addColorStop(0,'#ffffff2b');g.addColorStop(1,'#ffffff00');x.fillStyle=g;x.beginPath();x.ellipse(98,vy-27,44,17,-.12,0,7);x.fill();x.restore();
+  // rosto
+  function face(z){ z.lineCap='round'; z.fillStyle=z.strokeStyle='#fffaf3';
+    for(const k of[-1,1]){const ex=120+k*19,ey=vy-6; if(feliz){z.lineWidth=4;z.beginPath();z.arc(ex,ey+4,8,Math.PI*1.1,Math.PI*1.9);z.stroke();} else if(estado==='dormindo'){z.lineWidth=4;z.beginPath();z.arc(ex,ey-3,8,Math.PI*.12,Math.PI*.88);z.stroke();} else {z.beginPath();z.ellipse(ex,ey,8.6,11,0,0,7);z.fill();}}
+    if(estado==='falando'){z.beginPath();z.ellipse(120,vy+15,7,6.5,0,0,7);z.fill();} else if(estado==='dormindo'){z.beginPath();z.arc(120,vy+14,3.2,0,7);z.fill();} else {z.lineWidth=4;z.beginPath();z.arc(120,vy+7,9.5,Math.PI*.15,Math.PI*.85);z.stroke();}}
+  const blush=z=>{z.fillStyle='#ff7d8c';for(const k of[-1,1]){z.beginPath();z.ellipse(120+k*34,vy+11,6.5,3.6,0,0,7);z.fill();}};
+  if(rosto==='liso'){ x.save();x.globalAlpha=.85;blush(x);x.restore(); x.save();x.shadowColor='#ffffff88';x.shadowBlur=T/90;face(x);x.restore();
+    if(estado==='normal'||estado==='falando')for(const k of[-1,1]){x.fillStyle='#17101444';x.beginPath();x.arc(120+k*19+2.2,vy-9,3,0,7);x.fill();} }
+  else { const p=3.1, aceso=new Map(), por=(ci,j0,linhas,cor)=>linhas.forEach((l,j)=>[...l].forEach((q,i)=>{if(q==='#')aceso.set((ci+i-(l.length-1)/2)+','+(j0+j),cor);}));
+    const olho={feliz:['..###..','.#...#.','#.....#'],dormindo:['#.....#','.#...#.','..###..']}[estado]??['.###.','#####','#####','#####','#####','.###.'];
+    const boca={falando:['.###.','#####','#####','.###.'],dormindo:['.#.','###','.#.']}[estado]??['#.....#','.#...#.','..###..'];
+    for(const k of[-1,1]){por(k*6,olho.length>3?-5:-3,olho,'#fffaf3');por(k*11,3,['###','###'],'#ff7d8c');} por(0,4,boca,'#fffaf3');
+    for(let j=-10;j<=10;j++)for(let i=-14;i<=14;i++){const px=120+i*p,py=vy+j*p,cor=aceso.get(i+','+j); if(caixa(120,vy,45,31,25)(px,py)>-1.5)continue;
+      x.save(); if(cor){x.fillStyle=x.shadowColor=cor;x.shadowBlur=T/140;}else x.fillStyle='#ffffff10'; x.beginPath();x.arc(px,py,cor?1.4:.75,0,7);x.fill();x.restore();} }
+  // botões do peito
+  const b=cy+41; x.save();x.shadowColor='#2a000988';x.shadowBlur=T/120;x.shadowOffsetY=T/200; g=x.createLinearGradient(0,b-7,0,b+7);g.addColorStop(0,'#fff');g.addColorStop(1,'#e6dcd8');x.fillStyle=g;rr(110,b,6.6,6.6,3.4);x.fill(); g=x.createRadialGradient(128,b-3,1,130,b,7);g.addColorStop(0,'#ff8a90');g.addColorStop(1,'#e2293f');x.fillStyle=g;x.beginPath();x.arc(130,b,6.8,0,7);x.fill();x.restore();
+  if(gorro){
+    const base=cy-50, dom=oval(120,base,56,54), cone=(px,py)=>Math.max(dom(px,py),py-base-2); pelo(cone,[60,base-58,180,base+4],26,[357,82,49],5);
+    pelo(caixa(120,base+1,63,10.5,10.5),[54,base-12,186,base+13],10,[30,28,91],6.5);
+    pelo(oval(178,base+14,14,14),[162,base-2,194,base+30],13,[30,28,92],6);
+    for(const k of[-1]){x.strokeStyle='#c9973f';x.lineWidth=1.2;x.beginPath();x.moveTo(60,base+8);x.quadraticCurveTo(38,base+18,44,base+46);x.stroke();
+      for(const [px,py,q] of[[49,base+15,'#ff5a5f'],[41.5,base+30,'#ffc23d'],[44,base+47,'#35b56a']]){x.save();x.shadowColor=q;x.shadowBlur=T/50;x.fillStyle=q;x.beginPath();x.arc(px,py,4,0,7);x.fill();x.restore();x.fillStyle='#ffffffaa';x.beginPath();x.arc(px-1.2,py-1.3,1.2,0,7);x.fill();}}
+  }
+  return c;
+}
+</script>
