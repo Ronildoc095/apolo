@@ -6,6 +6,42 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 2. Escolhas para começar a Fase 2 (24/12/2026)
+
+```text
+Respostas:
+
+1. Caminho do texto: opção A, pelo agente local. Antes de ligar, confirme com uma chamada de teste que ele:
+   - aceita "tools" no pedido e devolve "tool_calls" para o Apolo executar, sem executar ferramentas dele por conta própria;
+   - aceita várias chamadas de ferramenta na mesma resposta;
+   - aceita resposta em JSON com esquema (response_format);
+   - não mistura histórico nem instruções do chat do app com os pedidos do Apolo;
+   - atende vários pedidos ao mesmo tempo, sem fila.
+   Se algum item falhar, pare e me mostre. Aí avaliamos a opção B. Não mude o agente local sem me perguntar.
+   O agente local deve ser acessado só por localhost ou 127.0.0.1. Me diga como ele confere quem está chamando.
+
+2. Modelo de texto: sim, o mesmo do chat. Deixe em configuração (MODELO), não fixo no código. Se ele recusar o nível de raciocínio, use IA_RACIOCINIO=0. Me mostre o tempo de resposta de 5 pedidos simples e de 5 com ferramenta.
+
+3. Ficha do agente de voz: pode consultar, só leitura. Não altere, não publique e não crie agente nenhum na Bridge. Não mostre token nem dados internos no resultado.
+
+Sobre a voz (não faça agora, é da Fase 5):
+- O modelo de voz não bloqueia a Fase 2. Siga sem ele, com MODELO_VOZ vazio.
+- Hipótese para conferir na ficha: o gpt-live-1 pode ter falhado porque a rota de voz de hoje fala o protocolo Realtime, e o gpt-live-1 usa outro protocolo, com outros eventos. Verifique se a Bridge oferece uma rota própria para o gpt-live-1.
+- Se não oferecer, usamos só o Realtime, sem perder 5 segundos tentando o outro.
+- Se o gpt-live-1 exigir um agente novo na Bridge, me pergunte antes de criar.
+
+Transcrição desligada e testes dentro do Electron: ok.
+
+OK para a Fase 2, e só ela:
+a) faça a cópia de segurança ou a branch e me diga como voltar atrás;
+b) ligue o texto pela opção A;
+c) rode o testeBridge e me mostre a saída real, sem token nem endereço;
+d) prove com git diff que nenhum arquivo visual mudou;
+e) pare e espere meu ok.
+```
+
+---
+
 ## 1. Respostas para as 6 perguntas antes da Fase 2 (24/12/2026)
 
 ```text
