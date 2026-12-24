@@ -6,6 +6,62 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 6. Ok para as 3 mudanças, com cuidados (24/12/2026)
+
+**Primeiro, clique no quadro de perguntas:** `Sim, nas 3` · `Os dois` · `Deixar como está` · **Responder**.
+
+**Depois, cole isto:**
+
+```text
+Ótimo relatório. Ok para as 3 mudanças da letra d), uma por vez, nesta ordem, e para a medição de tempos desligada por padrão. Antes de tudo, veja se há alteração minha ainda não gravada no Git: preserve e me avise, não descarte nem misture com as suas.
+
+CUIDADOS EM CADA UMA
+
+1. Atalhos sem modelo no texto
+- Só quando o pedido inteiro for simples ("que horas são", "cotação do dólar", "clima em São Paulo e cotação do euro"). Se houver qualquer coisa a mais, como histórico, cálculo, comparação, projeto, carteira ou opinião, vai para o modelo como hoje.
+- Em "X e Y", use o atalho só se TODAS as partes forem simples.
+- Se a fonte falhar ou demorar mais de 3 segundos, siga para o modelo.
+- Cotação e notícia mostram a fonte e a hora do dado.
+- Crie testes com pelo menos 10 frases que devem usar o atalho e 10 parecidas que não devem, como "por que o dólar subiu" e "quanto o dólar pesou no projeto".
+
+2. Nunca esperar o Outlook
+- Mostre a última agenda lida com a hora da leitura ("atualizada às 10:32") e renove em segundo plano.
+- Se a renovação trouxer mudança, atualize a resposta ou me avise. Nunca apresente dado antigo como se fosse de agora.
+- Se a leitura tiver mais de 15 minutos, ou for de outro dia, diga isso antes da resposta. Se não houver nenhuma, espere, mas avise que está lendo.
+- Para marcar, mudar ou responder reunião, leia de novo antes. Não decida com dado guardado.
+- Descubra também POR QUE a leitura leva 15 segundos. No meu PC, o Apolo leu a agenda do dia em cerca de 2,3. Compare com src/email.ts e public/outlook.ps1: auxiliar aberto o tempo todo, período filtrado e poucos campos. Traga a causa e a proposta; não troque o método sem o meu ok.
+
+3. Consultas ao mesmo tempo, com memória curta
+- Só para leitura. Nada que envie, grave ou altere roda em paralelo nem se repete.
+- Se uma consulta falhar, as outras continuam, e a resposta diz qual faltou.
+- Memória só para dado público. E-mail, agenda, chat e projetos ficam fora dela.
+- Erro não fica guardado.
+
+MEDIÇÃO
+Mesmos 5 pedidos, 5 vezes cada, antes e depois. Mostre mediana e pior caso. Se não melhorar, desfaça. Rode os testes que o app já tem e prove com git diff que o visual não mudou.
+
+SEGUNDA RODADA (só me traga a proposta, não faça agora)
+Seus números mostram que, na voz, o peso está na resposta do modelo (5,4 s) e no preparo (2,5 s). Quero um plano, com ganho esperado e risco, para:
+a) trocar a trava fixa de 3 s da fila pelo aviso real de fim da resposta, e rever a espera de 4 s;
+b) tirar a trava que impede a segunda tarefa durante a conversa;
+c) parar o som na hora em que falo por cima, com o corte local e o truncate;
+d) preparar em paralelo o que hoje é carregado um depois do outro, e criar a sessão antes de eu pedir;
+e) instruções curtas para pedido simples, mandando só o contexto necessário;
+f) comparar os modelos já liberados, na voz e nos pedidos com várias ferramentas;
+g) mostrar a resposta do chat conforme chega. Isso muda o comportamento da tela: só com o meu ok.
+
+SEGURANÇA (entra na segunda rodada, antes da reunião)
+- Enviar e-mail ou mensagem só com o meu clique. Hoje "enviar" ou "sim" falado também confirma, e outra pessoa na sala ou na chamada poderia disparar um envio. Me mostre onde muda e o que deixa de funcionar.
+- Na reunião, recusar agenda, e-mail e mensagens de outra pessoa, e pedir "Pode falar" na tela antes de dizer algo meu em voz alta.
+
+REUNIÃO (por último)
+Não altere o agente de voz atual nem crie outro agora. Minha preferência é um agente separado, só para reunião, para não arriscar a voz que já funciona. Traga a configuração proposta e o que preciso autorizar. Mandar o som da reunião o tempo todo à Bridge, e não só depois do nome, depende de aprovação do banco: até lá, continua como está.
+
+Faça a mudança 1, mostre os números e pare. Só siga para a 2 depois do meu ok.
+```
+
+---
+
 ## 5. Complemento da 4: voz e reunião do Teams em tempo real (24/12/2026)
 
 Cole depois da resposta 4. Ela continua valendo.
