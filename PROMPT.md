@@ -1,5 +1,7 @@
 # Prompt para a IA que vai fazer a mudança
 
+> **Atenção:** o app do banco já está conectado à Bridge. O caminho atual é levar as melhorias de desempenho para dentro dele, sem trocar a conexão. Siga a resposta mais nova do [CHAT.md](CHAT.md); onde ela discordar deste texto, vale ela.
+
 Antes de usar: extraia `skills/voz-multi-sessoes.zip` e `skills/bridge-bradesco.zip` em uma pasta `skills` dentro do projeto do agente e preencha os dados da Bridge no fim do texto. Depois, copie o bloco abaixo (botão de copiar no canto dele).
 
 ```text

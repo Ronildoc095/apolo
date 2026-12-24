@@ -6,7 +6,56 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
-## 3. Como seguir na Fase 2: opção A2 (24/12/2026)
+## 4. MUDANÇA DE CAMINHO: levar as melhorias do Apolo para o Bits (24/12/2026)
+
+Esta resposta substitui a 3. Se a 3 já foi colada, cole esta em seguida.
+
+```text
+PARE: mudou o objetivo. Esqueça as opções A2, B e C e as duas autorizações anteriores. Não suba um segundo agente e não instale pacotes. Se já fez algo disso, me diga o que fez e como desfazer, antes de continuar.
+
+O QUE EU QUERO DE VERDADE
+O Bits já está conectado à Bridge no ambiente de desenvolvimento e funciona, no chat e na voz pelo Realtime. Não é para conectar o Apolo à Bridge. É para deixar o Bits tão rápido quanto o Apolo, trazendo as técnicas dele para dentro do código do Bits.
+
+NÃO MEXA
+- na conexão com a Bridge, no login, no agente local, na lista de modelos e no Realtime que já funcionam;
+- no visual. A única exceção continua sendo o desenho do robozinho.
+Não use o provedor.ts do Apolo nem a skill bridge-bradesco para trocar a conexão.
+
+O QUE LER NO APOLO
+- skills/voz-multi-sessoes/SKILL.md, seção "Desempenho: onde estava a espera"
+- src/executorOpenAI.ts, gerenciador.ts, limitador.ts, fontes.ts, atalhos.ts, email.ts, teams.ts, interrupcao.ts
+
+TÉCNICAS PARA COMPARAR COM O BITS
+1. Pedido simples não passa por um modelo só para ser separado (umPedidoSo).
+2. Quando a ferramenta já devolve a frase pronta, não há segunda ida ao modelo para reescrever (PRONTAS e "basta").
+3. Várias ferramentas rodam ao mesmo tempo (Promise.all), não uma depois da outra.
+4. Pedidos diferentes rodam em paralelo, sem um travar o outro (gerenciador e limitador).
+5. Bolsa, taxas e notícias vêm de fonte direta, com memória curta, antes de busca aberta (fontes.ts).
+6. Site abre direto no resultado da busca, sem o modelo procurar o campo (atalhos.ts).
+7. Outlook e Teams ficam preparados desde a abertura do app, e a leitura fica guardada por pouco tempo (aquecer e adiantar).
+8. A voz não espera tarefa demorada: diz que começou, segue a conversa e conta o resultado depois.
+9. O som para na hora em que eu falo por cima (interrupcao.ts).
+10. Modelo rápido e pouco raciocínio para tarefa simples; modelo forte só para o que precisa. Resposta curta e instruções enxutas.
+Se o Bits já fizer alguma, diga onde e não refaça.
+
+SOBRE O GEMINI: ele aceita só uma ferramenta por rodada no agente local. Não mude o agente local. Veja se compensa o Bits usar outro modelo já liberado só nos pedidos que precisam de várias ferramentas, e prove com tempo medido.
+
+AGORA, SÓ LEITURA (não edite nada):
+a) siga o caminho de um pedido no Bits, do meu Enter até a resposta aparecer, e da minha fala até o som. Liste cada etapa, com arquivo e linha, e quantas idas ao modelo acontecem;
+b) faça uma tabela com as 10 técnicas: o Bits já tem, tem em parte ou não tem; onde entraria; ganho esperado; risco;
+c) se já existirem tempos nos registros do app, use-os, sem mostrar conteúdo de conversa. Se não existirem, proponha uma medição que grave só etapa e milissegundos, desligada por padrão;
+d) recomende as 3 mudanças de maior ganho e menor risco, em ordem.
+
+DEPOIS DO MEU OK
+Crie uma branch ou cópia de segurança. Meça o antes. Faça uma mudança por vez, meça o depois com os mesmos pedidos e me mostre os dois números. Se não melhorar, desfaça.
+Meça com estes pedidos, 5 vezes cada: "que horas são"; "cotação do dólar"; "minha agenda de hoje"; "clima em São Paulo e cotação do euro"; e um pedido por voz.
+
+Pare depois da letra d) e espere meu ok.
+```
+
+---
+
+## 3. Como seguir na Fase 2: opção A2 (24/12/2026) (NÃO USAR: substituída pela 4)
 
 ```text
 Sigo com a A2: pelo agente local, com um modelo que não seja Gemini. Não faça a B nem a C.
