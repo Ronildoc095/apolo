@@ -1,0 +1,21 @@
+@font-face{font-family:Figtree;font-weight:300 900;src:url('fonte/Figtree.woff2') format('woff2')}
+body{margin:0}
+a{color:#A92A1C}a:hover{color:#4A1524}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #F07A54;outline-offset:2px}
+input{border-radius:22px}
+input:focus-visible{outline:2px solid #E9A08D;outline-offset:-2px}
+input::placeholder{color:#6D565D;opacity:1}
+aside input[aria-label="Buscar conversas"]::placeholder{color:#E9D0D6}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sp{animation:spin 1s linear infinite}
+@keyframes wave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.wv i{animation:wave .9s ease-in-out infinite}
+.wv i:nth-child(3n){animation-delay:-.35s}
+.wv i:nth-child(3n+1){animation-delay:-.6s}
+.wv i:nth-child(4n){animation-duration:.7s}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.eyes{transform-origin:80px 90px;animation:blink 5s infinite}
+@keyframes slide{from{opacity:0;transform:translateX(36px)}}
+.in{animation:slide .32s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.eyes,.in,.sp,.wv i{animation:none}}
+#app>div{min-height:100vh!important}

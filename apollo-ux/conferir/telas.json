@@ -1,0 +1,98 @@
+[
+ {
+  "tela": "01-home",
+  "inicio": "fechado"
+ },
+ {
+  "tela": "02-conversa",
+  "inicio": "conversa"
+ },
+ {
+  "tela": "03-chat-historico-pastas",
+  "inicio": "chat"
+ },
+ {
+  "tela": "04-chat-skills",
+  "inicio": "skills"
+ },
+ {
+  "tela": "05-multi-sessoes",
+  "inicio": "lado"
+ },
+ {
+  "tela": "06-painel-check",
+  "inicio": "respostas"
+ },
+ {
+  "tela": "07-painel-agenda",
+  "inicio": "agenda"
+ },
+ {
+  "tela": "08-marcar-reuniao",
+  "inicio": "marcar"
+ },
+ {
+  "tela": "09-painel-tarefas",
+  "inicio": "tarefas"
+ },
+ {
+  "tela": "10-painel-aprendi",
+  "inicio": "aprendi"
+ },
+ {
+  "tela": "11-painel-feito",
+  "inicio": "feito"
+ },
+ {
+  "tela": "12-ferramentas",
+  "inicio": "ferramentas"
+ },
+ {
+  "tela": "13-ferramenta-aberta",
+  "inicio": "ferramenta"
+ },
+ {
+  "tela": "14-gravar-1-preparar",
+  "inicio": "gravar"
+ },
+ {
+  "tela": "15-gravar-2-ao-vivo",
+  "inicio": "gravando"
+ },
+ {
+  "tela": "16-gravar-3-revisar",
+  "inicio": "revisar"
+ },
+ {
+  "tela": "17-manutencao-sua-vez",
+  "inicio": "manutencao"
+ },
+ {
+  "tela": "18-manutencao-gestor",
+  "inicio": "manutencao-gestor"
+ },
+ {
+  "tela": "19-manutencao-vazia",
+  "inicio": "manutencao-vazia"
+ },
+ {
+  "tela": "20-acompanhar-meu-trabalho",
+  "inicio": "acompanhar"
+ },
+ {
+  "tela": "21-acompanhar-portfolio",
+  "inicio": "acompanhar-portfolio"
+ },
+ {
+  "tela": "22-acompanhar-equipe",
+  "inicio": "acompanhar-equipe"
+ },
+ {
+  "tela": "23-configuracoes",
+  "inicio": "config"
+ },
+ {
+  "tela": "24-configuracoes-uso-de-ia",
+  "inicio": "config-ia"
+ }
+]
