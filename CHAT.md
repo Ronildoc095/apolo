@@ -6,6 +6,47 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 14. Incluir as melhorias do Matheus (28/12/2026)
+
+Cole depois da 13, mesmo com a IA trabalhando.
+
+```text
+Complemento do modo automático. Não pare e não me faça perguntas. O Matheus fez um push no repositório do app com melhorias que quero aproveitar, como multi-sessões e gravação de automação por voz. Inclua o trabalho dele ANTES de ligar as telas de Multi-sessões e de Ferramentas, para não refazer o que já existe. Se você já começou uma delas, grave o commit do que funciona e faça isto agora.
+
+1. ENCONTRAR
+- Rode git fetch no repositório do app e procure, em todas as branches remotas, os commits do Matheus que a minha branch ainda não tem. Confira autor, data e arquivos.
+- Se houver mais de uma pessoa com esse nome, ou mais de uma branch, use os commits que tratam de multi-sessões, gravação e automação por voz, e anote como escolheu.
+- Se não achar, ou se o acesso falhar, não contorne: anote no PROGRESSO.md o que procurou e siga com o resto.
+
+2. ENTENDER, ANTES DE JUNTAR
+Anote no PROGRESSO.md, por commit: o que faz, arquivos, telas, pacotes novos, mudanças em dados salvos e o que se sobrepõe ao que já fizemos. Procure também chave ou senha no código, envio sem clique e acesso novo a dados. Se achar, não copie esse trecho e anote onde está, sem mostrar o valor.
+
+3. JUNTAR
+- Só na minha branch local: git merge, ou cherry-pick se a branch dele tiver coisas sem relação. Preserve a autoria dele. Sem push, sem mexer na branch do Matheus nem na principal.
+- Antes, marque o ponto atual com uma tag local, para voltar se der errado.
+- Rode os testes antes e depois. Junte primeiro o que não tem conflito.
+
+4. QUANDO OS DOIS MEXERAM NA MESMA COISA
+- Funcionamento de multi-sessões e gravação por voz: parta do que o Matheus fez, se passar nos testes.
+- Visual: vale o layout do apollo-ux. A tela nova usa as funções dele por baixo.
+- Desempenho: mantenha as nossas melhorias (atalho sem modelo, consultas em paralelo, agenda guardada, fila da voz).
+- Segurança: vale a regra mais rígida. Envio só com meu clique, e senha nunca é gravada na automação.
+- Nunca descarte em silêncio algo dele. O que não entrar fica anotado, com o motivo.
+- Mudança em dados salvos: só com cópia de segurança e conversão testada na pasta de dados de teste. Nunca nos meus dados reais.
+
+5. TESTAR NA CÓPIA DE TESTE
+- Multi-sessões: 3 conversas ao mesmo tempo; enviar em uma não trava as outras; fechar e abrir o app mantém todas.
+- Gravação por voz: gravar, pausar, terminar, revisar, salvar e rodar uma automação simples em uma página de teste, sem enviar nada de verdade. A fala pode ser um áudio gerado.
+- Confira se as 24 telas continuam aprovadas na demonstração.
+
+NO RELATORIO.md
+Uma tabela com cada melhoria do Matheus: entrou, entrou em parte ou ficou de fora, com o motivo e o teste feito. E a lista do que ele precisa saber ou revisar.
+
+Depois disso, volte à ordem da mensagem anterior e siga até o fim.
+```
+
+---
+
 ## 13. Continua até o fim, sem parar para avisar (28/12/2026)
 
 ```text
