@@ -6,6 +6,49 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 16. Erro dos 30 segundos: continuar em partes pequenas (28/12/2026)
+
+**Cole este primeiro, na mesma conversa:**
+
+```text
+Continua, em português, em partes pequenas. A Bridge corta a resposta quando você passa de 30 segundos sem enviar nada, e o que estava sendo gravado se perde. Trabalhe assim até o fim:
+
+1. Antes de cada ação, escreva uma frase curta dizendo o que vai fazer. Uma ação por vez.
+2. Grave no máximo 60 linhas por vez. Arquivo novo: crie com a primeira parte e acrescente o resto em edições seguidas. Arquivo que já existe: edite só o trecho, nunca regrave inteiro.
+3. Prefira arquivos menores, separados por assunto. Conteúdo grande e repetitivo deve ser gerado por um script curto.
+4. Leia arquivos grandes por trechos e mostre só o fim da saída dos testes.
+5. Não planeje tudo de uma vez: decida o próximo passo pequeno e faça.
+6. Se cortar de novo, divida pela metade: 30 linhas, depois 15. Não repita a mesma gravação do mesmo tamanho.
+7. Faça commit a cada parte que funciona e anote no PROGRESSO.md em 1 ou 2 linhas.
+
+Não tente mudar nem contornar o limite da Bridge.
+
+COMECE ASSIM
+a) Rode git status e veja se algum arquivo ficou pela metade. Conserte só o que você estava editando. Não apague nem desfaça o que não reconhecer.
+b) Leia só a situação atual e o próximo passo do PROGRESSO.md.
+c) Anote estas 7 regras no topo do PROGRESSO.md.
+d) Siga do próximo item, com as mesmas regras e limites das respostas 10, 11, 14 e 15, até o instalador de teste e o RELATORIO.md, sem parar entre as fases.
+```
+
+**Se der o mesmo erro mais duas vezes, abra uma conversa nova, na mesma pasta do projeto, e cole este:**
+
+```text
+Você vai continuar um trabalho já começado neste projeto, em português e no modo automático, sem me fazer perguntas.
+
+A Bridge corta a resposta quando você passa de 30 segundos sem enviar nada. Por isso: uma frase curta antes de cada ação, uma ação por vez, no máximo 60 linhas gravadas por vez, edite só o trecho em vez de regravar arquivos e faça commit a cada parte que funciona. Se cortar, divida pela metade. Não tente mudar nem contornar esse limite.
+
+1. Leia o PROGRESSO.md por trechos, começando pela situação atual e pelo próximo passo.
+2. Rode git status e git log -10 e confirme que está na branch anotada no PROGRESSO.md. Não apague nem desfaça o que não reconhecer.
+3. Leia, por trechos, as respostas 10, 11, 14 e 15 deste arquivo. Elas têm as minhas regras e o que falta:
+https://raw.githubusercontent.com/Ronildoc095/apolo/main/CHAT.md
+Se não conseguir abrir, não contorne: pare e me peça para colar.
+4. Siga do próximo item até o instalador de teste e o RELATORIO.md.
+
+Limites que valem sempre: nada de enviar mensagem, e-mail ou convite de verdade nos testes; modo simulado sempre ligado neles; sem push, merge ou publicação; não apagar meus dados; não mexer no app instalado nem instalar nada; não mudar login, permissões nem a Bridge; não mostrar chave ou senha.
+```
+
+---
+
 ## 15. Continuar: Agenda até o instalador (28/12/2026)
 
 ```text
