@@ -6,7 +6,59 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
-## 19. Abrir para eu ver, dizer o que falta e continuar (28/12/2026)
+## 20. Mais rápido, sem perder qualidade (28/12/2026)
+
+Substitui a 19. Cole **só esta**.
+
+```text
+Continua a partir do último commit, em português. A qualidade está ótima, mas está lento. O tempo se perde em parar a cada parte, repetir a bateria inteira e planejar demais. Trabalhe assim daqui em diante. Onde for diferente das respostas anteriores, vale esta; os limites de segurança não mudam.
+
+COMO IR MAIS RÁPIDO
+1. Não pare entre partes nem fases e não escreva resumo. Uma linha no PROGRESSO.md por commit basta. Escreva para mim só nos dois instaladores abaixo, ou se nada mais puder ser feito sem mim.
+2. Testes na medida:
+   - a cada parte: só os testes do que mudou e a conferência das telas afetadas, em 1440;
+   - no fim de cada fase: bateria completa, tipos e as 24 telas nos dois tamanhos, uma vez, em segundo plano, enquanto você adianta a leitura da próxima fase;
+   - portão completo de 20 minutos: só antes de cada instalador.
+   Mexeu em envio, dados salvos ou login: rode sempre os testes de envio e de dados.
+3. Faça a tela inteira de uma vez: ligue todos os botões, depois um único teste de clique para ela. Reaproveite o mesmo modelo de teste, o gerador e as funções que a interface antiga já usa. Não reescreva o que existe.
+4. Leituras independentes podem ir juntas na mesma rodada. Não releia o que já leu nem revise fase fechada, a não ser que um teste falhe.
+5. Grave até 80 linhas por vez. Se a Bridge cortar, volte para 60.
+6. Problema que não resolver em 2 tentativas: anote, deixe "Ainda não disponível" e siga. Falha de envio, de dados ou de senha não pode ser pulada.
+
+PRIMEIRO, EM POUCOS MINUTOS
+- Abra a cópia de teste do último commit, na tela Hoje, com dados fictícios e envio simulado confirmado, e deixe aberta para eu ver. Não use nem feche o app instalado. Atualize a página telas-apollo.
+- Me diga em até 8 linhas o que falta e se o envio por "escreva enviar" e por "sim" falado já virou clique. Siga sem esperar resposta. Se ainda não virou, faça isso antes do resto.
+
+AJUSTES
+- Gorro e luzes de Natal: só de 1 a 31 de dezembro, pela data do computador, em todos os lugares onde o robô aparece. Nos outros meses, o mesmo robô sem gorro e sem luzes. Use a regra de data que o app já tiver. Teste 30/11, 1/12, 31/12 e 1/1. A demonstração usa uma data fixa de dezembro, para a conferência das telas continuar batendo.
+- Agendar ferramenta: eu escolho a hora, com 9h como sugestão, e o dia quando for toda semana.
+- Ferramenta agendada que envia algo: prepara e espera meu clique.
+- Compartilhar com a equipe: peça confirmação antes, dizendo quem vai ver.
+
+ENTREGA EM DUAS PARTES, SEM PARAR ENTRE ELAS
+Parte A, o que eu uso todo dia:
+- resto da Fase 4 (gravação real, "Editar passos" e Prontas), Multi-sessões e pastas se ainda faltarem, e Fases 5, 6 e 7;
+- da Etapa 3: a voz para na hora em que eu falo por cima, a resposta aparece enquanto é escrita e a segunda tarefa não espera a primeira;
+- Etapa 4, segurança;
+- portão completo, prova em uma cópia de que meus dados continuam depois de instalar, INSTALADOR DE TESTE 1 e RELATORIO.md com como instalar e como voltar à versão de hoje.
+Avise no topo do PROGRESSO.md que o instalador 1 está pronto e siga direto.
+Parte B, o que é mais demorado:
+- resto da Etapa 3, Etapas 3B (sites, bolsa, chamar pelo nome) e 3C (reunião do Teams), comparação de modelos;
+- portão completo, INSTALADOR DE TESTE 2 e RELATORIO.md atualizado. Não apague o instalador 1.
+
+LIMITES QUE VALEM SEMPRE
+Nada de envio de verdade nos testes. Sem push, merge na principal ou publicação. Não apagar meus dados. Não instalar nem mexer no app instalado. Não mudar login, permissões nem a Bridge. Não mostrar chave ou senha.
+```
+
+**Se ele parar antes do instalador, cole só isto:**
+
+```text
+Continua, no ritmo da resposta 20. Leia o próximo passo do PROGRESSO.md e siga sem parar até o próximo instalador de teste.
+```
+
+---
+
+## 19. Abrir para eu ver e continuar (NÃO USAR: já está dentro da 20)
 
 ```text
 Muito bom. Faça nesta ordem: 1) abra o app para eu ver, 2) me diga o que falta, 3) continue.
