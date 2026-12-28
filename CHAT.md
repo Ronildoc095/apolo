@@ -25,9 +25,8 @@ COMO IR MAIS RÁPIDO
 5. Grave até 80 linhas por vez. Se a Bridge cortar, volte para 60.
 6. Problema que não resolver em 2 tentativas: anote, deixe "Ainda não disponível" e siga. Falha de envio, de dados ou de senha não pode ser pulada.
 
-PRIMEIRO, EM POUCOS MINUTOS
-- Abra a cópia de teste do último commit, na tela Hoje, com dados fictícios e envio simulado confirmado, e deixe aberta para eu ver. Não use nem feche o app instalado. Atualize a página telas-apollo.
-- Me diga em até 8 linhas o que falta e se o envio por "escreva enviar" e por "sim" falado já virou clique. Siga sem esperar resposta. Se ainda não virou, faça isso antes do resto.
+JÁ FEITO, NÃO REPITA
+A cópia de teste e a página telas-apollo já estão abertas, o status já foi dado e o envio só com clique já está no commit 4882c65. Não abra de novo, não refaça o status e não feche a janela. Comece direto pelo Agendar.
 
 AJUSTES
 - Gorro e luzes de Natal: só de 1 a 31 de dezembro, pela data do computador, em todos os lugares onde o robô aparece. Nos outros meses, o mesmo robô sem gorro e sem luzes. Use a regra de data que o app já tiver. Teste 30/11, 1/12, 31/12 e 1/1. A demonstração usa uma data fixa de dezembro, para a conferência das telas continuar batendo.
