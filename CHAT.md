@@ -6,6 +6,43 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 19. Abrir para eu ver, dizer o que falta e continuar (28/12/2026)
+
+```text
+Muito bom. Faça nesta ordem: 1) abra o app para eu ver, 2) me diga o que falta, 3) continue.
+
+1. ABRA PARA EU VER, ANTES DE COMEÇAR QUALQUER COISA
+- Feche só a cópia de teste antiga que você abriu e abra uma nova, com o código do último commit, dados fictícios e envio simulado confirmado. Traga a janela para a frente, em tamanho normal, na tela Hoje, do jeito que eu vou ver quando instalar. Deixe aberta. Não use nem feche o app instalado.
+- Atualize a pasta telas-apollo com todas as telas que já abrem, inclusive Feito e Ferramentas, com as etiquetas "funcionando", "em parte" ou "só o desenho". Abra a página.
+- Confira uma imagem da janela aberta antes de me avisar: sem tela branca, texto cortado, erro ou dado faltando.
+
+2. ME DIGA O QUE FALTA (até 15 linhas, antes de seguir)
+- Uma linha: etapa e fase atuais.
+- Uma lista: Fase 4, 5, 6 e 7 e Etapas 3, 3B, 3C, 4 e 5, com o que falta em cada uma, em poucas palavras.
+- O envio por "escreva enviar" e por "sim" falado já virou clique em todos os caminhos? Sim ou não, e em qual commit.
+- O que depende de mim.
+
+3. CONTINUE SEM ESPERAR MINHA RESPOSTA
+Siga a resposta 18 a partir daqui, em partes pequenas, com as mesmas regras e limites. Não feche a janela que abriu para mim; nos testes, use outra porta e outra pasta de dados.
+- Se o envio só com clique ainda não estiver completo, faça primeiro.
+- Termine a Fase 4: gravação ligada ao gravador real, "Editar passos" e a seção Prontas.
+- Agendar: não fixe 9h. Deixe eu escolher a hora no próprio painel da ferramenta, com 9h como sugestão, e o dia quando for toda semana. Siga o estilo do layout.
+- Ferramenta agendada que envia algo: prepara e espera meu clique. Nunca envia sozinha.
+- Compartilhar com a equipe: peça confirmação antes, dizendo quem vai ver. Voltar para só eu não precisa.
+- Depois Fases 5, 6 e 7, Etapas 3, 3B, 3C e 4, comparação de modelos e Etapa 5.
+- Rode o portão completo de 20 minutos em segundo plano no fim da Fase 7 e de novo antes do instalador.
+
+NÃO ENCERRE AO TERMINAR UMA PARTE. Commit feito, comece a próxima. Só pare com o instalador de teste e o RELATORIO.md prontos, ou se nada mais puder ser feito sem mim.
+```
+
+**Se ele parar antes do fim, cole só isto:**
+
+```text
+Continua. Leia o PROGRESSO.md e siga do próximo item das respostas 18 e 19 até o instalador de teste e o RELATORIO.md, em partes pequenas, sem parar entre as fases e sem me perguntar nada.
+```
+
+---
+
 ## 18. Terminar a interface e seguir até o instalador (28/12/2026)
 
 ```text
