@@ -6,12 +6,23 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
-## 14. Incluir as melhorias do Matheus (28/12/2026)
+## 14. Continuar até o fim, com as melhorias do Matheus (28/12/2026)
 
-Cole depois da 13, mesmo com a IA trabalhando.
+Cole **só esta**. A 13 já está dentro dela.
 
 ```text
-Complemento do modo automático. Não pare e não me faça perguntas. O Matheus fez um push no repositório do app com melhorias que quero aproveitar, como multi-sessões e gravação de automação por voz. Inclua o trabalho dele ANTES de ligar as telas de Multi-sessões e de Ferramentas, para não refazer o que já existe. Se você já começou uma delas, grave o commit do que funciona e faça isto agora.
+Continua. Ótimo trabalho até aqui. Primeiro inclua as melhorias do Matheus; depois siga da Fase 2 até o relatório final, no modo automático, com as regras das respostas 10 e 11 (inclusive as Etapas 3B e 3C).
+
+NÃO PARE PARA ME ATUALIZAR
+O progresso vai no PROGRESSO.md, não em mensagem. Terminar uma fase não é motivo para parar: grave o commit, atualize o arquivo e comece a próxima na mesma hora. Só encerre com o RELATORIO.md e o instalador de teste prontos, ou se não houver mais nada que dê para fazer sem mim.
+
+RESPOSTAS PARA O QUE VOCÊ PEDIU
+1. Comparar modelos: autorizado, sem mim. 3 pedidos por modelo já liberado, com frases inventadas, na conversa "Medição de tempo". Compare acerto e tempo, use o mais rápido que acertar e deixe o atual como volta. Pare no primeiro aviso de limite.
+2. Mensagens de teste: não arquive. Como leva a conversa inteira, deixe como está. Eu decido depois.
+3. Voz falando de verdade: eu meço no fim. Deixe pronto um roteiro de 5 frases e a medição ligada só na versão de teste.
+
+PRIMEIRO: INCLUIR AS MELHORIAS DO MATHEUS
+O Matheus fez um push no repositório do app com melhorias que quero aproveitar, como multi-sessões e gravação de automação por voz. Faça isto antes da Fase 2, para não refazer o que já existe.
 
 1. ENCONTRAR
 - Rode git fetch no repositório do app e procure, em todas as branches remotas, os commits do Matheus que a minha branch ainda não tem. Confira autor, data e arquivos.
@@ -39,15 +50,37 @@ Anote no PROGRESSO.md, por commit: o que faz, arquivos, telas, pacotes novos, mu
 - Gravação por voz: gravar, pausar, terminar, revisar, salvar e rodar uma automação simples em uma página de teste, sem enviar nada de verdade. A fala pode ser um áudio gerado.
 - Confira se as 24 telas continuam aprovadas na demonstração.
 
-NO RELATORIO.md
-Uma tabela com cada melhoria do Matheus: entrou, entrou em parte ou ficou de fora, com o motivo e o teste feito. E a lista do que ele precisa saber ou revisar.
+ATENÇÃO NA FASE 2 EM DIANTE
+As 24 telas aprovadas usam dados de exemplo. Isso prova o desenho, não o funcionamento. Uma tela só está pronta quando:
+- mostra dados reais do app, sem nenhum nome, número ou texto de exemplo sobrando;
+- cada botão chama a função real, ou avisa "Ainda não disponível" e está anotado;
+- as linhas dela no FLUXO.md foram testadas na cópia de teste, com clique de verdade;
+- continua funcionando com lista vazia, texto comprido, muitos itens e sem Outlook ou Teams;
+- segue aprovada na conferência com os dados de exemplo.
+Crie um teste que falhe se algum dado de exemplo aparecer fora da demonstração.
 
-Depois disso, volte à ordem da mensagem anterior e siga até o fim.
+ORDEM
+Melhorias do Matheus; Fase 2 (Hoje, Chat, Multi-sessões), 3, 4, 5, 6 e 7; Etapas 3, 3B, 3C e 4; Etapa 5 com testes, instalador e relatório.
+Se o uso estiver acabando, priorize: Hoje, Chat, Check, Agenda e Tarefas funcionando; o envio só com clique; o instalador de teste. O resto fica na interface antiga, anotado.
+
+NO RELATÓRIO, INCLUA TAMBÉM
+- a causa dos 15 segundos do Outlook e o tempo de leitura antes e depois;
+- por tela: desenho aprovado, ligada às funções reais, fluxo testado (sim ou não em cada);
+- o que ficou "Ainda não disponível";
+- uma tabela com cada melhoria do Matheus: entrou, entrou em parte ou ficou de fora, com o motivo e o teste feito. E a lista do que ele precisa saber ou revisar.
+
+Comece agora pelas melhorias do Matheus e siga até o fim.
+```
+
+**Se ele parar antes do fim, cole só isto:**
+
+```text
+Continua. Leia o PROGRESSO.md e siga do próximo item até o RELATORIO.md e o instalador de teste, sem parar entre as fases e sem me perguntar nada.
 ```
 
 ---
 
-## 13. Continua até o fim, sem parar para avisar (28/12/2026)
+## 13. Continua até o fim (NÃO USAR: já está dentro da 14)
 
 ```text
 Continua. Ótimo trabalho até aqui. Siga da Fase 2 até o relatório final, no modo automático, com as regras das respostas 10 e 11 (inclusive as Etapas 3B e 3C).
