@@ -6,6 +6,45 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 17. Status, ver a interface nova e continuar (28/12/2026)
+
+Cancele o que travou e cole **só este**. Serve na mesma conversa ou em uma nova, na mesma pasta do projeto.
+
+```text
+Você travou e eu cancelei. Retome este trabalho em português, no modo automático. Faça nesta ordem: 1) status, 2) me mostrar a interface nova, 3) continuar até o fim.
+
+TRABALHE EM PARTES PEQUENAS
+A Bridge corta a resposta quando você passa de 30 segundos sem enviar nada. Uma frase curta antes de cada ação, uma ação por vez, no máximo 60 linhas gravadas por vez, e edite só o trecho em vez de regravar arquivos. Se cortar, divida pela metade. Comando demorado (testes, instalador, app aberto): rode em segundo plano, com tempo máximo e saída em arquivo, e olhe só o fim dele. Não tente contornar o limite.
+
+1. STATUS (primeiro, em até 15 linhas)
+Rode git status e git log -10 e leia o PROGRESSO.md por trechos. Vale o que está no código. Me diga:
+- etapa e fase atuais, e o último commit;
+- tabela: Etapas 0, 1, 2 (fase por fase), 3, 3B, 3C, 4 e 5 | pronta, parcial ou não feita;
+- melhorias do Matheus: entraram, em parte ou não;
+- algum teste antigo pode ter enviado mensagem ou e-mail de verdade? Sim, não ou não deu para saber;
+- onde travou, e se ficou arquivo pela metade.
+Conserte só o que você estava editando. Não apague nem desfaça o que não reconhecer. Se ficou programa aberto dos seus testes, feche só o que você tiver certeza de que abriu. Nunca o app instalado.
+
+2. ME MOSTRE A INTERFACE NOVA
+Mostre o que já existe, mesmo que incompleto.
+- Abra a cópia de teste com a interface nova, em porta e pasta de dados separadas, com o envio simulado ligado e confirmado antes de abrir. Deixe a janela aberta para eu clicar. Não use nem feche o app instalado.
+- Salve uma imagem de cada tela ligada às funções reais, usando dados de teste, na pasta "telas-apollo" ao lado do PROGRESSO.md. Crie nela um index.html com as imagens, o nome da tela e a etiqueta: "funcionando", "em parte" ou "só o desenho". Abra essa página para mim.
+- Essa pasta fica só neste PC: fora do Git e do instalador.
+- Me diga em poucas linhas: o que já posso clicar, o que ainda não funciona, onde estão as imagens e como abrir de novo, com um comando ou atalho.
+- Se a janela não abrir em 2 tentativas, mostre só as imagens, anote o motivo e siga.
+
+3. CONTINUE SEM ESPERAR MINHA RESPOSTA
+Siga do próximo item até o instalador de teste e o RELATORIO.md, sem parar entre as fases, com commit a cada parte que funciona e PROGRESSO.md atualizado. Não feche a janela que abriu para mim; use outra porta e outra pasta de dados nos testes.
+As regras e o que falta estão nas respostas 10, 11, 14 e 15 deste arquivo. Se não estiverem nesta conversa, leia por trechos:
+https://raw.githubusercontent.com/Ronildoc095/apolo/main/CHAT.md
+Se não conseguir abrir, não contorne: me peça para colar.
+
+LIMITES QUE VALEM SEMPRE
+Nada de enviar mensagem, e-mail ou convite de verdade nos testes. Sem push, merge na principal ou publicação. Não apagar meus dados. Não instalar nem mexer no app instalado. Não mudar login, permissões nem a Bridge. Não mostrar chave ou senha.
+```
+
+---
+
 ## 16. Erro dos 30 segundos: continuar em partes pequenas (28/12/2026)
 
 **Cole este primeiro, na mesma conversa:**
