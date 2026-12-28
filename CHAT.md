@@ -6,6 +6,41 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 12. Retomada: onde estamos e o que falta (28/12/2026)
+
+```text
+Voltei. Primeiro me diga onde estamos; depois, se faltar algo, termine.
+
+PARTE 1 - SITUAÇÃO REAL (responda antes de editar qualquer coisa)
+Leia PROGRESSO.md e RELATORIO.md, se existirem, e confira com o que está no código: git log, git status e a branch atual. Se o arquivo disser uma coisa e o código outra, vale o código. Não marque como pronto o que não foi testado.
+Se esses arquivos não existirem, diga isso e reconstrua a situação pelo Git.
+
+Me responda curto, para caber em uma ou duas fotos:
+1. Em uma frase: terminou, parou no meio (em qual etapa e por quê) ou nem começou.
+2. Uma tabela: Etapa 0, 1, 2 (por fase), 3, 3B, 3C, 4 e 5 | pronta, parcial ou não feita | testada, sim ou não.
+3. Telas: quantas das 24 deram OK e quais faltam.
+4. Tempos antes e depois: texto, agenda, voz.
+5. Erros abertos e itens pulados, com o motivo.
+6. Há mudança sem commit? O app da branch abre?
+7. O instalador de teste existe? Onde está?
+8. O que depende só de mim.
+
+PARTE 2 - TERMINAR
+Se faltar algo, siga sozinho a partir do primeiro item incompleto, na ordem das respostas 10 e 11, com as mesmas regras e limites. Antes, grave em um commit o que estiver pela metade e funcionando; o que estiver quebrado, conserte ou desfaça.
+- Se a pasta apollo-ux estiver incompleta, copie só o que falta pela lista ARQUIVOS-UX.txt, sem zip. A nova UX não mudou desde o dia 24.
+- Se o que parou foi o limite de uso, teste com 1 pedido. Se continuar bloqueado, faça o que não depende dele.
+- Atualize o PROGRESSO.md a cada item.
+
+PARTE 3 - SE JÁ ESTIVER TUDO PRONTO
+Não comece nada novo. Rode de novo todos os testes, confirme que o instalador foi gerado a partir do último commit e me passe:
+- como instalar e como voltar à versão de hoje, passo a passo;
+- os meus dados, conversas e configurações continuam depois de instalar? Prove pelo código e faça cópia de segurança deles antes;
+- os 10 testes mais importantes para eu fazer à mão, começando por voz, interrupção e envio com clique.
+Não instale: eu faço isso depois de ver o resultado.
+```
+
+---
+
 ## 11. Complemento único da 10 (24/12/2026)
 
 Já colou a 10? Cole **só este bloco**, uma vez. Ele junta tudo o que faltava.
