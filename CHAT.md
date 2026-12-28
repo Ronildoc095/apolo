@@ -6,6 +6,44 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 15. Continuar: Agenda até o instalador (28/12/2026)
+
+```text
+Continua, e responda em português. Muito bom ter achado e corrigido o envio simulado.
+
+ANTES DE SEGUIR, RESPONDA NO PROGRESSO.md (sem parar)
+1. Envio de verdade: algum teste que rodou antes da correção 78a74bd pode ter enviado mensagem ou e-mail real? Confira nos registros do app e nos scripts que rodaram. Se houver qualquer sinal, avise no topo da próxima mensagem, com data, hora e canal, sem o conteúdo.
+2. Matheus: as melhorias dele já entraram? Diga branch, commits e o que ficou de fora. Se ainda não entraram, faça isso agora, ANTES de Multi-sessões e Gravação, como pedi na resposta 14.
+
+PROTEÇÃO NOS TESTES
+- O modo simulado fica ligado por padrão em todo teste e na cópia de teste. Se ele não estiver ligado, o teste para antes de enviar.
+- Cubra todos os caminhos: Teams, e-mail, convite, lembrete, resposta a reunião, piloto automático, voz, automações gravadas e "Aprovar e lançar". Crie um teste que falhe se algum caminho de envio não passar por essa trava.
+- No instalador de teste, o envio é real, mas só com o meu clique na confirmação.
+
+AJUSTE NA CONFERÊNCIA
+A variação da tela inicial pela fonte não pode ficar como "ruído conhecido". Espere a fonte carregar antes de capturar e confirme com 5 capturas seguidas aprovadas, sem mudar a tolerância.
+
+SIGA NESTA ORDEM, NA MESMA EXECUÇÃO
+1. Agenda e Marcar reunião, em modo simulado. Confira o fuso horário, a duração, o conflito de horário e a reunião cancelada.
+2. Chat: pastas e Multi-sessões, sobre o trabalho do Matheus.
+3. Ferramentas e gravação por voz, sobre o trabalho do Matheus.
+4. Manutenção, Acompanhar e Configurações.
+5. Etapas 3, 3B, 3C e 4.
+6. Etapa 5: todos os testes, instalador de teste e RELATORIO.md.
+Cada tela segue a lista de "pronta" da resposta 14, com teste de clique.
+
+NÃO ENCERRE A CADA FASE
+Commit feito e PROGRESSO.md atualizado é sinal para começar o item seguinte, não para me escrever. Só me escreva quando o instalador e o RELATORIO.md estiverem prontos, se achar envio real no item 1, ou se nada mais puder ser feito sem mim.
+```
+
+**Se ele parar antes do fim, cole só isto:**
+
+```text
+Continua. Leia o PROGRESSO.md e siga do próximo item até o RELATORIO.md e o instalador de teste, sem parar entre as fases e sem me perguntar nada.
+```
+
+---
+
 ## 14. Continuar até o fim, com as melhorias do Matheus (28/12/2026)
 
 Cole **só esta**. A 13 já está dentro dela.
