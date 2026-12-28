@@ -6,6 +6,48 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 18. Terminar a interface e seguir até o instalador (28/12/2026)
+
+```text
+Ficou ótimo, continua. Mesmo jeito de trabalhar: português, uma frase antes de cada ação, uma ação por vez, até 60 linhas por gravação, comando demorado em segundo plano com tempo máximo, commit a cada parte que funciona. Valem as regras e os limites das respostas 10, 11, 14, 15 e 17.
+
+NÃO ME ESCREVA AO FIM DE CADA PARTE. Faça os itens abaixo em sequência, na mesma execução. Terminou um, anote no PROGRESSO.md e comece o próximo. Só encerre com o instalador de teste e o RELATORIO.md prontos, ou se nada mais puder ser feito sem mim.
+
+1. PRIMEIRO, O ENVIO SÓ COM CLIQUE (não deixe para a Etapa 4)
+Troque agora o "escreva enviar" e o "sim" falado por clique na confirmação, em todos os caminhos: chat, voz, automações e piloto automático. Falar ou digitar pode preparar o envio e abrir a confirmação, mas não enviar. A confirmação mostra canal, destinatário e texto completo. Teste que "sim", "pode enviar" e "enviar" por voz ou texto não enviam nada.
+
+2. FECHAR A FASE 3
+Complete o painel Feito. Rode a bateria completa de testes, não só a rápida, e a conferência das 24 telas nos dois tamanhos.
+
+3. FASES 4 A 7, LIGADAS ÀS FUNÇÕES REAIS
+- Ferramentas e Gravação por voz, sobre o trabalho do Matheus: gravar, pausar, terminar, revisar, salvar, rodar e agendar. Senha nunca é gravada.
+- Multi-sessões e pastas no Chat, sobre o trabalho do Matheus: 3 conversas ao mesmo tempo, sem uma travar a outra, e todas de volta ao reabrir o app.
+- Manutenção, Acompanhar e Enviar status.
+- Configurações completas.
+- O que mais o PROMPT.md e o FLUXO.md pedirem nessas fases.
+Cada tela segue a lista de "pronta" da resposta 14. "Ainda não disponível" só pode ficar no que a função não existe no app; anote cada caso.
+
+4. MOSTRAR DE NOVO, SEM PARAR
+Quando a Fase 7 acabar, atualize a pasta telas-apollo com as 24 telas e as etiquetas, e abra a página e a cópia de teste atualizada. Siga em frente sem esperar minha resposta.
+
+5. ETAPAS 3, 3B, 3C E 4
+Na 3, faça primeiro o que eu mais sinto no uso: a voz parar na hora em que eu falo por cima, a resposta aparecer enquanto é escrita e a segunda tarefa andar sem esperar a primeira. Item que depender do banco ou falhar 3 vezes: anote e pule.
+
+6. COMPARAR MODELOS (item 1e)
+Está autorizado: 3 pedidos por modelo já liberado, com frases inventadas. Se o motivo de ter ficado de fora for outro, escreva qual é.
+
+7. ETAPA 5
+Bateria completa, instalador de teste e RELATORIO.md, com o passo a passo para instalar e para voltar à versão de hoje. Prove, em uma cópia, que conversas, tarefas e configurações continuam depois de instalar. Não instale.
+```
+
+**Se ele parar antes do fim, cole só isto:**
+
+```text
+Continua. Leia o PROGRESSO.md e siga do próximo item da resposta 18 até o instalador de teste e o RELATORIO.md, em partes pequenas, sem parar entre as fases e sem me perguntar nada.
+```
+
+---
+
 ## 17. Status, ver a interface nova e continuar (28/12/2026)
 
 Cancele o que travou e cole **só este**. Serve na mesma conversa ou em uma nova, na mesma pasta do projeto.
