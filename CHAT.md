@@ -6,12 +6,12 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
-## 23. Modo live, gravação, navegador dentro do app, robô de pelúcia vivo e ajustes (29/12/2026)
+## 23. Tudo que falta até o instalador 2 (29/12/2026)
 
-Cole quando a 22 terminar ou parar.
+Pode colar agora, na mesma conversa. Se você colou uma 23 antes, cole esta de novo.
 
 ```text
-Testei o app novo e tenho estes ajustes. Ponha como caixas no topo do PROGRESSO.md, junto do que ainda faltar da resposta 22, e siga sem parar, com as mesmas regras e limites. Se o instalador 2 ainda não saiu, faça estes itens antes dele. Se já saiu, gere o INSTALADOR DE TESTE 3 e guarde os anteriores.
+A etapa 0 ficou ótima. Testei o instalador 1 e tenho os ajustes abaixo. Ponha como caixas no topo do PROGRESSO.md, junto dos itens A a F que faltam da resposta 22, e siga sem parar até o INSTALADOR DE TESTE 2, com as mesmas regras e limites. Terminar uma caixa não é motivo para me escrever: marque e comece a próxima. Se um pedido daqui for diferente de um anterior, vale este.
 
 [ ] G. MODO LIVE NO HOJE E NO CHAT
 - Botão visível ao lado do microfone, com nome "Conversar ao vivo", no Hoje e no Chat. Abre a conversa por voz direta com o Apollo. Reaproveite a função Falar do boneco e a voz que o app já usa; não crie outra.
@@ -21,8 +21,11 @@ Testei o app novo e tenho estes ajustes. Ponha como caixas no topo do PROGRESSO.
 - Pedido de envio por voz só abre a confirmação. Sai com meu clique.
 
 [ ] H. CHAT
-- Tire a barra de rolagem visível da conversa e do histórico. Rolar com o mouse, o toque e o teclado continua funcionando. Se houver duas áreas rolando uma dentro da outra, deixe só uma. Mensagem nova leva ao fim, mas não me puxa se eu estiver lendo mais acima; nesse caso mostre um botão para descer.
-- Botão para minimizar e reabrir o histórico, como na versão de hoje. Minimizado, a conversa usa o espaço todo. O app lembra a escolha ao trocar de tela e ao reabrir.
+- A tela cabe inteira na janela, sem rolar a página: hoje, no notebook, Nova conversa mais o histórico passam da altura. Topo, Nova conversa e o campo de escrever ficam sempre à vista. Só a lista de conversas e as mensagens rolam por dentro, cada uma na sua área, com mouse, toque e teclado, sem a barra aparecendo.
+- O histórico está ocupando metade da tela. Deixe uma coluna estreita: 240 px de base, entre 200 e 280, no máximo 22% da largura. Em monitor grande ela não cresce.
+- Botão para minimizar e reabrir o histórico, como na versão de hoje. Minimizado, a conversa usa o espaço todo. O app lembra a minha escolha.
+- Recentes mostra só conversas de verdade. "Rodar ferramenta" e outras execuções automáticas saem dali e ficam no último resultado da ferramenta. Não apague nada: só deixe de listar, inclusive as antigas. Se eu continuar conversando a partir de uma execução, aí vira conversa.
+- Mensagem nova leva ao fim, mas não me puxa se eu estiver lendo mais acima; nesse caso mostre um botão para descer.
 
 [ ] I. ÁUDIO NO MULTI-SESSÕES
 - Um microfone em cada conversa. Eu falo, o texto entra no campo daquela conversa e eu confiro antes de mandar. O áudio nunca cai em outra conversa, mesmo se eu clicar em outra enquanto ele transcreve. Um microfone ligado por vez. Use a transcrição que o app já tem.
@@ -41,19 +44,20 @@ Testei o app novo e tenho estes ajustes. Ponha como caixas no topo do PROGRESSO.
 
 [ ] L. ROBÔ DE PELÚCIA VIVO
 O app ainda abre com o ícone antigo do Bits. O robô novo é de pelúcia, com uma anteninha única em cima, e o pelo se mexe de verdade quando passo o mouse. Vale no lugar de qualquer pedido anterior sobre o desenho dele, inclusive o de tirar a antena.
-- Baixe um a um, sem zip, e confira o sha256. Endereço: https://raw.githubusercontent.com/Ronildoc095/apolo/7302859f2cc9144a16e83a94d104ef0bc1c8fcc3/icones/pelucia-viva/ + nome
-  pelucia.js  aa2978e5bae5fb8485ab544f2948c5ba4d04faf567bb7cf5faff4acd1e47822d
-  demo.html  f36aa6cf65d67c3a6cde32ca53866ddd55d539c21a8d1539ef3ca3b0b19f270b
-  apollo-natal-dormindo.png  52d5acd32f3bb28076bb8a2a287eb7e30d6fd7bfc765a78b9aac0f04261a09a8
-  apollo-natal-falando.png  34dd6ef0f61316ed37b4ce750a4c3dadeaca74b79ca7c159b6d45f15796fad4f
-  apollo-natal-feliz.png  bfe4aae19da9de8f2f4a7e25b6b0a19a2dfaec1343de9e2711286422468342cc
-  apollo-natal-normal.png  03d39eca36a634bcfc4e6ea97738c4f3493b2b0969fdb308ed9992aa0d69c376
-  apollo-padrao-dormindo.png  f3ffa6ac9490557be97016c05420c03c3b9e1dacc1da4a30246f335a83abe31e
-  apollo-padrao-falando.png  3b79f9c4f7cb54715a54e418d6f8c8ed2c34f75db527ded53167cee857047f17
-  apollo-padrao-feliz.png  d516a5de27a4ab460733b3a45ff32e1dbf6b7d14da81d18a9237934c99425943
-  apollo-padrao-normal.png  12eae52d32460246679f68dcc4e735a1aa809d82578d32cbf7e77ee608da2906
-- pelucia.js é o robô vivo: arquivo único, sem pacote e sem rede, precisa de WebGL2. O uso está no começo dele. demo.html mostra como fica; não vai no instalador.
+- Baixe um a um, sem zip, e confira o sha256. Endereço: https://raw.githubusercontent.com/Ronildoc095/apolo/ad5cae272379d03fa5611dfbca850c3d03057666/icones/pelucia-viva/ + nome
+  pelucia.js  3a42bad7b58f68cf523661030a2238894febceb78c13359038ddd46e41d1610f
+  demo.html  1a62c3de715c880443a9aa7397266a5357c73911b6a91fb9c5506990362c2b38
+  apollo-natal-dormindo.png  2e9f46396ee2350f6d5fd1f360a96e87d855f97a46ea33341aba3f4b6796e8fb
+  apollo-natal-falando.png  42cd7935d9ed68806671ae94e91c9f2b2b04b9f5e75850e9fa49f94045ecb949
+  apollo-natal-feliz.png  f2b68879b69e0898571408c6f0a22c7b544d37e9fb76b3c506ea7ecad2aa4df1
+  apollo-natal-normal.png  33cac8f271497b461c417869bd611f9bcf83d03c17040dccbdfd8a0f8789e8e0
+  apollo-padrao-dormindo.png  7e65d0ab40d711816f052658cc61c36b23906f93bb45c591477fa14680aa8a9f
+  apollo-padrao-falando.png  f1d3542edd4a406a7abc02cb12406c5d3962f7a235b9e0ad79dea69da0635d95
+  apollo-padrao-feliz.png  00568430246e637dad6718bece9eabe179d156d68edc8a07f11c597b5d39f5ff
+  apollo-padrao-normal.png  c70dd8a28c237e739be81e974f40b148f72ba3506e59ac479b1f1b949943e87d
+- pelucia.js é o robô vivo: arquivo único, sem pacote e sem rede, precisa de WebGL2. O uso está no começo dele. demo.html mostra como fica; não vai no instalador. O pelo é fino, cheio e aveludado: não troque os números dele.
 - Robô vivo: boneco flutuante, Hoje, modo live e o topo de Ferramentas. Nos lugares pequenos (ao lado das mensagens, avisos, lista), use a imagem parada. No máximo 2 vivos ao mesmo tempo; destrua ao sair da tela.
+- Só o robô: nenhum botão, texto ou dica dizendo para passar o mouse ou fazer carinho. Quem descobrir, descobriu.
 - Reações: olha para o mouse, o pelo penteia por onde passo, carinho deixa feliz, clique aperta. Ligue ao que já existe: falando com o volume real da voz, feliz ao terminar algo, dormindo quando parado há tempo. Mantenha as reações de hoje.
 - No boneco flutuante: passar o mouse só faz carinho; o menu e o arrastar continuam como hoje. Fora do robô, o clique atravessa para o programa de trás, como hoje.
 - Natal: natal(true) só de 1 a 31 de dezembro. Nesse mês, o gorro fica no lugar da anteninha.
@@ -61,25 +65,41 @@ O app ainda abre com o ícone antigo do Bits. O robô novo é de pelúcia, com u
 - Ícone do programa, atalho, barra de tarefas, perto do relógio, instalador, avisos do Windows e imagem na reunião: use apollo-padrao-normal.png. Gere o .ico com 16, 20, 24, 32, 40, 48, 64, 128 e 256. Nos pequenos, aproxime o rosto para ficar nítido. Fundo transparente, sem corte.
 - Procure todo lugar que ainda usa a imagem antiga. O Windows guarda ícone em memória: confira pelo arquivo do programa, e não mexa no cache do Windows.
 
-[ ] N. DEFEITOS NA GRAVAÇÃO DE FERRAMENTA (faça primeiro)
+[ ] N. DEFEITOS EM FERRAMENTAS E GRAVAÇÃO (faça primeiro)
 Achei usando o instalador 1. Reproduza cada um antes de corrigir e deixe um teste que falhe se voltar.
 1. Não captura a minha voz: só funciona digitando. Com "Falar enquanto faço" ligado, minha fala tem de virar legenda na hora e entrar no passo. Confira permissão do microfone, qual microfone está em uso, se outra parte do app já o ocupou e se o áudio chega na transcrição. Mostre um medidor de volume e, se não houver som, diga o motivo na tela.
 2. Passo repetido: cliquei em "Pular" uma vez e ele criou as etapas 5 e 6 iguais. Um clique é um passo. Descubra a causa: o mesmo clique contado por mais de um evento, por quadro interno da página ou depois que ela recarrega. Não resolva só apagando passos iguais: dois cliques de verdade no mesmo botão continuam sendo dois passos.
 3. Digitar o nome: o campo aceita uma letra e perde o foco, e preciso clicar de novo a cada letra. A causa provável é a tela ser redesenhada a cada letra ou a cada atualização. Corrija a causa e confira todos os campos do app, com atualização chegando durante a digitação: nome da ferramenta, assunto da reunião, tarefa, busca, resposta do Check, multi-sessões e Configurações. Foco, cursor, seleção e acentos têm de continuar.
-4. Confira também que digitar em um site gravado vira um passo só com o texto final, e não um passo por letra, e que senha continua fora.
+4. Rodar só funciona uma vez: no segundo clique em Rodar, sem agendamento, ele diz que já executou e não faz nada. Cada clique em Rodar executa de novo, do primeiro passo, e só diz "Pronta agora" quando terminou de verdade. Enquanto roda, o botão vira Parar. Teste 3 vezes seguidas, depois de erro e depois de reabrir o app.
+5. Fecha cedo demais: a ferramenta abriu o YouTube, clicou no vídeo e fechou. Crie "Ao terminar" em cada ferramenta: Deixar aberto ou Fechar. Sugestão marcada: Deixar aberto quando o último passo é para eu ver algo, como vídeo ou página; Fechar quando só busca dado ou baixa arquivo, e sempre que rodar agendada. Eu posso trocar. Deixado aberto, continua no espelho dentro do app, com botão Fechar, e não atrapalha a próxima execução. Vale para as ferramentas que já existem.
+6. Confira também que digitar em um site gravado vira um passo só com o texto final, e não um passo por letra, e que senha continua fora.
+
+[ ] O. TELA RESPONSIVA E PAINÉIS (faça junto com o D da 22)
+- A maioria usa notebook de 14 polegadas, mas o app também roda em outros monitores. Principal: 1366x768, 1920x1080 e 1920x1200 com Windows em 100%, 125% e 150%. Confira também 2560x1440, janela em metade da tela e o mínimo de 1100x640.
+- Defeito: no Hoje, ao abrir Aprendi, o campo de conversa desce para o final da tela. Em Ferramentas acontece igual. Com qualquer painel aberto ou fechado, em qualquer tela, o campo fica no mesmo lugar e centralizado no espaço que sobrou. O painel nunca aumenta a altura da página: a lista dele rola por dentro, sem a barra aparecendo.
+- Regra geral: nenhuma tela rola a página inteira nesses tamanhos. Se não couber, reduza primeiro os espaços vazios, depois o tamanho; texto nunca menor que 13 px na tela. O que ainda não couber rola só na própria área.
+- Monitor grande: conversa e campo centralizados, em largura boa de ler, sem esticar de ponta a ponta. Janela estreita: o histórico minimiza sozinho e o painel da direita abre por cima. Minha escolha manual vale mais que a automática.
+- Trocar de monitor, de escala ou de tamanho com o app aberto ajusta na hora.
+- Defeito: em Aprendi, texto longo, como o caminho de uma pasta, não quebra linha e passa por cima dos botões. Quebre em qualquer ponto; os botões ficam sempre visíveis e clicáveis. Confira em todos os cartões, painéis, listas e janelinhas do app, com caminho de rede de 200 letras, link longo e nome comprido.
+- Crie um teste que mede, em todas as telas e painéis, se algo se sobrepõe, sai do quadro ou faz a página rolar.
+
+[ ] P. CONFIGURAÇÕES: NADA PODE TER SUMIDO
+- Tenho a impressão de que há menos opções que antes. Compare com o código do Bits 1.0.24 e faça no RELATORIO.md uma tabela com cada opção antiga, uma por linha: nome, onde está agora, funciona e guarda o valor (sim ou não).
+- O que faltar volta, na seção que fizer mais sentido, com o valor que eu já tinha. Opção juntada com outra: diga qual. Me passe na mensagem final o total de antes, o de agora e o que tinha faltado.
+- Faça a mesma conferência com os botões e funções das outras telas antigas.
 
 [ ] M. CONFERIR
 - Teste de clique para cada item, com voz por áudio gerado e site de teste. Nada enviado de verdade.
 - Os prints da pasta telas-apollo incluem: modo live, histórico minimizado, microfone no multi-sessões, Demandas dentro do app, navegador ao vivo, gravação com voz e o robô novo em cada lugar.
-- G, H, I, J, K e L mudam o layout de propósito: atualize a referência só dessas telas e anote quais.
+- G, H, I, J, K, L e O mudam o layout de propósito: atualize a referência só dessas telas e anote quais.
 
-ORDEM: termine a parte em que você está, faça N, termine a 22, depois H, J, L, G, I, K e M. Portão completo, prova de que os dados continuam, instalador e RELATORIO.md. Não instale. Aí me escreva em até 15 linhas e pare.
+ORDEM: N, O com D, H, P, A, B, F, J, L, G, I, C com K, e por fim M com E. Depois portão completo, prova de que os dados continuam, INSTALADOR DE TESTE 2 ("Apollo Teste") e RELATORIO.md. Não instale. Aí me escreva em até 15 linhas e pare.
 ```
 
 **Se ele parar antes do instalador, cole só isto:**
 
 ```text
-Continua. Leia o topo do PROGRESSO.md e siga do primeiro item sem marca até o próximo instalador de teste, sem resumo e sem me perguntar nada.
+Continua. Leia o topo do PROGRESSO.md e siga do primeiro item sem marca até o INSTALADOR DE TESTE 2, sem resumo e sem me perguntar nada.
 ```
 
 ---
