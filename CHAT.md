@@ -6,6 +6,68 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 22. Agenda, fluxo das ferramentas, zoom e prints (29/12/2026)
+
+```text
+Novos pedidos meus para ESTA versão. Junte à lista de caixas no topo do PROGRESSO.md e continue sem parar, com as regras e limites das respostas 20 e 21. Termine primeiro a parte em que você está. Se o instalador 1 já foi gerado, faça estes itens e gere outro no lugar dele.
+
+A interface de hoje do Bits já faz bem o item A. Leia o código dela e reaproveite a regra e os dados.
+
+[ ] A. AGENDA, COMO NA VERSÃO DE HOJE
+- Cada dia com reunião mostra a quantidade em um número pequeno acima do dia (exemplo: 3 em cima do 29). Ele substitui o traço. Vale no mês e em "Ver só a semana". Dia sem reunião não mostra nada. Cancelada não conta.
+- Clicar no dia mostra embaixo as reuniões daquele dia.
+- Reunião marcada por mim tem um destaque de listrinhas diagonais discretas, igual à versão de hoje. Vale o organizador que vem do Outlook, não o nome no assunto. O texto continua fácil de ler.
+- Defeito: em um print, clicar em Agenda abriu o espaço do painel, mas o calendário não apareceu. Descubra se foi só a captura antes de carregar ou erro de verdade. Enquanto carrega, mostre o calendário do mês na hora e avise que está buscando; se o Outlook falhar, mostre o motivo e "Tentar de novo". Nunca um painel vazio.
+- Confira o mesmo em todos os botões do menu, da direita e das telas: cada um abre o conteúdo, não só o espaço. Teste com clique, 3 vezes seguidas e trocando rápido de um para outro.
+
+[ ] B. MARCAR REUNIÃO: QUEM
+- Os atalhos de "Quem" são as pessoas com quem falei mais recentemente no Teams e no Outlook, até 6, sem repetir, sem mim, sem grupos, salas nem endereços automáticos. Use só dados que o app já lê hoje. Minha base de pessoas entra como complemento.
+- Inclua um campo de busca por nome ou e-mail. Se a busca de contatos do Outlook já estiver disponível para o app, use; senão, procure nos recentes e na base, e aceite o e-mail completo.
+- Dois nomes iguais: mostre o e-mail para eu escolher. Nunca adivinhe.
+
+[ ] C. FERRAMENTAS: MONTAR EM FLUXO, NO ESTILO DO POWER AUTOMATE
+Na etapa Revisar e em "Editar passos", troque a lista por um fluxo de cartões ligados por uma linha, no visual do Apollo.
+- Cada cartão: ícone, nome, resumo em uma linha e estado. Clicar abre os detalhes na lateral.
+- Um "+" entre dois cartões e no fim abre a escolha do próximo passo, com busca. Dá para arrastar para mudar a ordem, duplicar, apagar e desfazer.
+- O que foi gravado no site já vira cartões. Dá também para começar um fluxo do zero.
+- Passos desta versão:
+  Site: abrir, clicar, preencher, capturar um dado ou uma tabela, baixar arquivo, e "Gravar mais passos aqui".
+  Arquivos: abrir pasta do computador ou da rede, copiar arquivo, ler Excel ou CSV.
+  Dados: juntar duas tabelas por uma coluna em comum, filtrar, comparar e salvar em um Excel novo.
+  E-mail e Teams: buscar mensagem ou anexo; preparar mensagem.
+  Controle: pedir um valor a mim, esperar, conferir uma condição.
+- O resultado de um passo pode ser usado nos seguintes, escolhido por nome em uma lista, sem escrever código. Exemplo que tem de funcionar: capturar uma tabela no site, juntar com um Excel de uma pasta, usar o resultado para preencher o site de novo.
+- Testar roda passo a passo, com dados de amostra, e mostra em cada cartão: rodando, certo ou erro com o motivo. Dá para testar só um passo e continuar do que falhou.
+- As ferramentas que já existem continuam abrindo e rodando. Faça cópia antes de converter e não altere a original se a conversão falhar.
+- Segurança: usa só os acessos que eu já tenho; senha nunca é gravada; nunca altera nem apaga o arquivo de origem; salvar por cima pede confirmação; enviar mensagem ou gravar dado em um site para antes e espera meu clique, mesmo agendada. Nada de comando ou código livre.
+- Reaproveite o motor de gravação e as funções que o app já tem. Passo que não ficar firme em 2 tentativas: não mostre na lista, e anote. Os de Site, Arquivos e Dados são obrigatórios.
+
+[ ] D. TAMANHO E ZOOM
+- Confira todas as telas, painéis e janelinhas em 1100x640, 1366x768, 1440x940 e maximizada em 1920x1080, e com a escala do Windows em 100%, 125% e 150%. Siga a regra de zoom da ESPECIFICACAO.md.
+- Nada grande demais, cortado, sobreposto, fora do quadro ou com rolagem para o lado. Teste também redimensionar com um painel aberto. Meça pelo código, não só pelo olho, e corrija o que achar.
+
+[ ] E. PRINTS PARA EU VER
+- Refaça a pasta telas-apollo, com página única: todas as telas, todos os painéis abertos com o conteúdo carregado, as janelinhas de confirmação, a Agenda com números e listrinhas e o fluxo de ferramentas com o "+" aberto. Em 1366 e 1920 para todas; nos outros tamanhos, só as que tiveram correção, com antes e depois.
+- Olhe cada print antes de entregar. Painel vazio, corte ou texto de carregando: corrija e capture de novo.
+- Abra a página e a cópia de teste atualizada para mim, com dados fictícios e envio simulado.
+
+CONFERÊNCIA COM O LAYOUT
+A, B e C mudam o layout de propósito. Atualize a referência só das telas afetadas e anote quais. As outras têm de continuar iguais, sem mudar a tolerância.
+
+SÓ ANOTAR, NÃO FAZER AGORA
+No PROGRESSO.md, em "Próxima versão": agentes especialistas. Eu crio um agente para um assunto (exemplo: reforma tributária), com a própria base de conhecimento, e escolho qual deles entra em uma reunião ou responde no chat. Só não faça escolhas agora que impeçam isso.
+
+ORDEM: A, B e D junto com o que falta das telas; C; depois os itens restantes da resposta 21, os prints e o INSTALADOR DE TESTE 1. Aí me escreva em até 15 linhas e pare.
+```
+
+**Se ele parar antes do instalador 1, cole só isto:**
+
+```text
+Continua. Leia o topo do PROGRESSO.md e siga do primeiro item sem marca até o INSTALADOR DE TESTE 1, sem resumo e sem me perguntar nada.
+```
+
+---
+
 ## 21. Fase 6 até o instalador 1 (29/12/2026)
 
 ```text
