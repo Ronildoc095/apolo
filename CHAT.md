@@ -6,7 +6,7 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
-## 23. Modo live, navegador dentro do app, robô de pelúcia e ajustes (29/12/2026)
+## 23. Modo live, gravação, navegador dentro do app, robô de pelúcia vivo e ajustes (29/12/2026)
 
 Cole quando a 22 terminar ou parar.
 
@@ -39,28 +39,41 @@ Testei o app novo e tenho estes ajustes. Ponha como caixas no topo do PROGRESSO.
 - Senha: o campo aparece coberto no espelho. Não grave imagem, vídeo nem o que foi digitado.
 - Dá para minimizar o espelho e seguir usando o app. Se ele falhar, a ferramenta continua e avisa. Fora do modo ao vivo, a janela do navegador não fica pulando na minha frente.
 
-[ ] L. ROBÔ DE PELÚCIA
-O app ainda abre com o ícone antigo do Bits. Troque pelo robô novo, de pelúcia e rosto liso, em: ícone do programa, atalho, barra de tarefas, perto do relógio, instalador, avisos do Windows, boneco flutuante e a imagem dele na reunião, onde houver.
-- Baixe um a um, sem zip, e confira o sha256. Endereço: https://raw.githubusercontent.com/Ronildoc095/apolo/2350238fc5500b9f9d7fe16003603ee4dae2bd90/icones/ + nome
-  liso-natal-dormindo.png  f59c9ca71f176d6dfce7ef2a9069c4cf58569f26d80eef6a9e9be6ca4c8a1f8c
-  liso-natal-falando.png  ec547c542f0b5c8ccc71410faf3249db8f017f3e76bcb67ea8004294ed763154
-  liso-natal-feliz.png  c604aade040a0367590fb314658858de1b430e44117ad51dbbe05c3e451480bc
-  liso-natal-normal.png  de1e14cbd8238824bce9e0936e5c1405e4e13232a61a266d8f15069effd38153
-  liso-padrao-dormindo.png  f1d238d28f27d9cfb0a9eabbd3171b211259d27e8cfee04e6677a73de1699ddb
-  liso-padrao-falando.png  00144f77571d3b0d3fc6129ec1f42bb6ab527a0d798c2a1b9ad63d38465b9823
-  liso-padrao-feliz.png  9eae328ba83c15191a084d27afe7ecab2855cd2cf5ae3c28316d84f00c41f400
-  liso-padrao-normal.png  dd1835ba0eb285409baf5cd99a3a31b25918a060225eb3bad6dbafab6060603d
-- Boneco: normal, feliz ao terminar algo, falando enquanto fala, dormindo quando parado. A versão "natal" só de 1 a 31 de dezembro. O ícone do programa usa sempre a "liso-padrao-normal".
-- Gere o .ico com 16, 20, 24, 32, 40, 48, 64, 128 e 256. Nos tamanhos pequenos, aproxime o rosto para ficar nítido. Fundo transparente, sem corte.
+[ ] L. ROBÔ DE PELÚCIA VIVO
+O app ainda abre com o ícone antigo do Bits. O robô novo é de pelúcia, com uma anteninha única em cima, e o pelo se mexe de verdade quando passo o mouse. Vale no lugar de qualquer pedido anterior sobre o desenho dele, inclusive o de tirar a antena.
+- Baixe um a um, sem zip, e confira o sha256. Endereço: https://raw.githubusercontent.com/Ronildoc095/apolo/7302859f2cc9144a16e83a94d104ef0bc1c8fcc3/icones/pelucia-viva/ + nome
+  pelucia.js  aa2978e5bae5fb8485ab544f2948c5ba4d04faf567bb7cf5faff4acd1e47822d
+  demo.html  f36aa6cf65d67c3a6cde32ca53866ddd55d539c21a8d1539ef3ca3b0b19f270b
+  apollo-natal-dormindo.png  52d5acd32f3bb28076bb8a2a287eb7e30d6fd7bfc765a78b9aac0f04261a09a8
+  apollo-natal-falando.png  34dd6ef0f61316ed37b4ce750a4c3dadeaca74b79ca7c159b6d45f15796fad4f
+  apollo-natal-feliz.png  bfe4aae19da9de8f2f4a7e25b6b0a19a2dfaec1343de9e2711286422468342cc
+  apollo-natal-normal.png  03d39eca36a634bcfc4e6ea97738c4f3493b2b0969fdb308ed9992aa0d69c376
+  apollo-padrao-dormindo.png  f3ffa6ac9490557be97016c05420c03c3b9e1dacc1da4a30246f335a83abe31e
+  apollo-padrao-falando.png  3b79f9c4f7cb54715a54e418d6f8c8ed2c34f75db527ded53167cee857047f17
+  apollo-padrao-feliz.png  d516a5de27a4ab460733b3a45ff32e1dbf6b7d14da81d18a9237934c99425943
+  apollo-padrao-normal.png  12eae52d32460246679f68dcc4e735a1aa809d82578d32cbf7e77ee608da2906
+- pelucia.js é o robô vivo: arquivo único, sem pacote e sem rede, precisa de WebGL2. O uso está no começo dele. demo.html mostra como fica; não vai no instalador.
+- Robô vivo: boneco flutuante, Hoje, modo live e o topo de Ferramentas. Nos lugares pequenos (ao lado das mensagens, avisos, lista), use a imagem parada. No máximo 2 vivos ao mesmo tempo; destrua ao sair da tela.
+- Reações: olha para o mouse, o pelo penteia por onde passo, carinho deixa feliz, clique aperta. Ligue ao que já existe: falando com o volume real da voz, feliz ao terminar algo, dormindo quando parado há tempo. Mantenha as reações de hoje.
+- No boneco flutuante: passar o mouse só faz carinho; o menu e o arrastar continuam como hoje. Fora do robô, o clique atravessa para o programa de trás, como hoje.
+- Natal: natal(true) só de 1 a 31 de dezembro. Nesse mês, o gorro fica no lugar da anteninha.
+- Desempenho: parado, ele não pode ficar desenhando sem parar. Meça processador e memória do app com e sem o robô vivo, parado e em uso. Sem WebGL2, em falha ou se pesar neste PC, use as imagens paradas sozinho, sem erro na tela.
+- Ícone do programa, atalho, barra de tarefas, perto do relógio, instalador, avisos do Windows e imagem na reunião: use apollo-padrao-normal.png. Gere o .ico com 16, 20, 24, 32, 40, 48, 64, 128 e 256. Nos pequenos, aproxime o rosto para ficar nítido. Fundo transparente, sem corte.
 - Procure todo lugar que ainda usa a imagem antiga. O Windows guarda ícone em memória: confira pelo arquivo do programa, e não mexa no cache do Windows.
-- O robô desenhado dentro das telas (Hoje, Chat e Ferramentas) continua o do layout, por enquanto.
+
+[ ] N. DEFEITOS NA GRAVAÇÃO DE FERRAMENTA (faça primeiro)
+Achei usando o instalador 1. Reproduza cada um antes de corrigir e deixe um teste que falhe se voltar.
+1. Não captura a minha voz: só funciona digitando. Com "Falar enquanto faço" ligado, minha fala tem de virar legenda na hora e entrar no passo. Confira permissão do microfone, qual microfone está em uso, se outra parte do app já o ocupou e se o áudio chega na transcrição. Mostre um medidor de volume e, se não houver som, diga o motivo na tela.
+2. Passo repetido: cliquei em "Pular" uma vez e ele criou as etapas 5 e 6 iguais. Um clique é um passo. Descubra a causa: o mesmo clique contado por mais de um evento, por quadro interno da página ou depois que ela recarrega. Não resolva só apagando passos iguais: dois cliques de verdade no mesmo botão continuam sendo dois passos.
+3. Digitar o nome: o campo aceita uma letra e perde o foco, e preciso clicar de novo a cada letra. A causa provável é a tela ser redesenhada a cada letra ou a cada atualização. Corrija a causa e confira todos os campos do app, com atualização chegando durante a digitação: nome da ferramenta, assunto da reunião, tarefa, busca, resposta do Check, multi-sessões e Configurações. Foco, cursor, seleção e acentos têm de continuar.
+4. Confira também que digitar em um site gravado vira um passo só com o texto final, e não um passo por letra, e que senha continua fora.
 
 [ ] M. CONFERIR
 - Teste de clique para cada item, com voz por áudio gerado e site de teste. Nada enviado de verdade.
-- Os prints da pasta telas-apollo incluem: modo live, histórico minimizado, microfone no multi-sessões, Demandas dentro do app, navegador ao vivo e o robô novo em cada lugar.
-- G, H, I, J e K mudam o layout de propósito: atualize a referência só dessas telas e anote quais.
+- Os prints da pasta telas-apollo incluem: modo live, histórico minimizado, microfone no multi-sessões, Demandas dentro do app, navegador ao vivo, gravação com voz e o robô novo em cada lugar.
+- G, H, I, J, K e L mudam o layout de propósito: atualize a referência só dessas telas e anote quais.
 
-ORDEM: termine a 22, depois H, J, L, G, I, K e M. Portão completo, prova de que os dados continuam, instalador e RELATORIO.md. Não instale. Aí me escreva em até 15 linhas e pare.
+ORDEM: termine a parte em que você está, faça N, termine a 22, depois H, J, L, G, I, K e M. Portão completo, prova de que os dados continuam, instalador e RELATORIO.md. Não instale. Aí me escreva em até 15 linhas e pare.
 ```
 
 **Se ele parar antes do instalador, cole só isto:**
