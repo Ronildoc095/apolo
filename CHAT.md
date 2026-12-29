@@ -99,7 +99,8 @@ ORDEM: N, O com D, H, P, A, B, F, J, L, G, I, C com K, e por fim M com E. Depois
 **Se ele parar antes do instalador, cole só isto:**
 
 ```text
-Continua. Leia o topo do PROGRESSO.md e siga do primeiro item sem marca até o INSTALADOR DE TESTE 2, sem resumo e sem me perguntar nada.
+Sim, siga. E a resposta é sempre sim: não pergunte se pode seguir para a próxima caixa. Leia o topo do PROGRESSO.md e vá do primeiro item sem marca até o INSTALADOR DE TESTE 2, sem resumo entre as caixas.
+Um cuidado na N2: não clicar de novo no mesmo item não pode travar pedido que precisa repetir, como "avance até a última página" ou "carregue mais até o fim". Se a página mudou depois do clique, ou se o pedido tem "até", "todos" ou "cada", pode clicar de novo. Inclua no teste, se ainda não estiver.
 ```
 
 ---
