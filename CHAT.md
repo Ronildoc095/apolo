@@ -6,10 +6,17 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
-## 22. Agenda, fluxo das ferramentas, zoom e prints (29/12/2026)
+## 22. Agenda, "E aí, Apollo", fluxo das ferramentas, zoom e prints (29/12/2026)
 
 ```text
-Novos pedidos meus para ESTA versão. Junte à lista de caixas no topo do PROGRESSO.md e continue sem parar, com as regras e limites das respostas 20 e 21. Termine primeiro a parte em que você está. Se o instalador 1 já foi gerado, faça estes itens e gere outro no lugar dele.
+Excelente trabalho no instalador 1. Vou testar enquanto você segue. Estes são os pedidos do INSTALADOR DE TESTE 2. Ponha como caixas para marcar no topo do PROGRESSO.md e faça sem parar, com as regras e limites das respostas 20 e 21. Não mexa no Bits nem no "Bits Teste" instalados, e guarde o instalador 1.
+
+[ ] 0. PRIMEIRO, EM POUCOS MINUTOS
+- Cópia de segurança: copie a pasta de dados do app para uma pasta com a data de hoje, só lendo a original, e confira a cópia. Me diga onde ficou e, sem parar, siga.
+- O app instalado passou da 1.0.22 para a 1.0.24. Confira se tudo o que entrou na 1.0.23 e na 1.0.24 está na nossa branch. O que faltar, junte com o mesmo cuidado usado no trabalho do Matheus.
+- Os testes do núcleo não rodaram porque ele não está montado nesta máquina. Confira, só lendo, se o app de teste instalado encontra e usa o mesmo núcleo que o Bits usa hoje. Se o chat ou a voz puderem ficar sem resposta no instalador, corrija no nosso lado, sem alterar o núcleo.
+- Os dois apps usam os mesmos dados: ao abrir com o outro aberto, avise e não abra. Confira também que o Bits 1.0.24 continua lendo os dados depois que a versão nova gravou.
+- As duas falhas antigas do teste de login: não mexa. Só anote a causa provável no RELATORIO.md.
 
 A interface de hoje do Bits já faz bem o item A. Leia o código dela e reaproveite a regra e os dados.
 
@@ -42,6 +49,14 @@ Na etapa Revisar e em "Editar passos", troque a lista por um fluxo de cartões l
 - Segurança: usa só os acessos que eu já tenho; senha nunca é gravada; nunca altera nem apaga o arquivo de origem; salvar por cima pede confirmação; enviar mensagem ou gravar dado em um site para antes e espera meu clique, mesmo agendada. Nada de comando ou código livre.
 - Reaproveite o motor de gravação e as funções que o app já tem. Passo que não ficar firme em 2 tentativas: não mostre na lista, e anote. Os de Site, Arquivos e Dados são obrigatórios.
 
+[ ] F. CHAMAR ELE DE APOLLO
+- Na reunião do Teams, ele passa a ser ativado só por "E aí, Apollo". "E aí, Bits" e "E aí, Beta" deixam de ativar.
+- Aceite as formas como a transcrição pode escrever a mesma chamada: "e aí Apolo", "eaí Apollo", "ei Apolo", "e ai, Apolo", com ou sem acento e vírgula, e também quando a chamada e a pergunta chegam em pedaços separados.
+- Só citar o nome não ativa: "o Apollo ficou bom", "vou perguntar para o Apollo", "reunião do Apollo".
+- Vale para a legenda e para o áudio, na reunião e na chamada por voz fora dela, com uma única regra no código. A Etapa 3B e a 3C usam essa mesma regra.
+- Troque também o que ele diz e mostra: nome na reunião, saudação, avisos, dicas e ajuda. Nenhum texto visível deve chamar ele de Bits, menos onde for preciso citar a versão antiga. Não mude o nome da pasta de dados nem nomes internos. O instalador passa a se chamar "Apollo Teste"; me diga como remover o "Bits Teste" sem perder dados.
+- Teste com pelo menos 20 frases que devem ativar e 20 que não devem, com texto e áudio gerado, sem entrar em reunião real. Meça o tempo até ativar.
+
 [ ] D. TAMANHO E ZOOM
 - Confira todas as telas, painéis e janelinhas em 1100x640, 1366x768, 1440x940 e maximizada em 1920x1080, e com a escala do Windows em 100%, 125% e 150%. Siga a regra de zoom da ESPECIFICACAO.md.
 - Nada grande demais, cortado, sobreposto, fora do quadro ou com rolagem para o lado. Teste também redimensionar com um painel aberto. Meça pelo código, não só pelo olho, e corrija o que achar.
@@ -57,13 +72,13 @@ A, B e C mudam o layout de propósito. Atualize a referência só das telas afet
 SÓ ANOTAR, NÃO FAZER AGORA
 No PROGRESSO.md, em "Próxima versão": agentes especialistas. Eu crio um agente para um assunto (exemplo: reforma tributária), com a própria base de conhecimento, e escolho qual deles entra em uma reunião ou responde no chat. Só não faça escolhas agora que impeçam isso.
 
-ORDEM: A, B e D junto com o que falta das telas; C; depois os itens restantes da resposta 21, os prints e o INSTALADOR DE TESTE 1. Aí me escreva em até 15 linhas e pare.
+ORDEM: 0, A, B, F, D, C, E. Depois o portão completo, a prova de que os dados continuam, o INSTALADOR DE TESTE 2 e o RELATORIO.md atualizado. Não instale. Aí me escreva em até 15 linhas e pare. A Parte B da resposta 20 vem depois.
 ```
 
-**Se ele parar antes do instalador 1, cole só isto:**
+**Se ele parar antes do instalador 2, cole só isto:**
 
 ```text
-Continua. Leia o topo do PROGRESSO.md e siga do primeiro item sem marca até o INSTALADOR DE TESTE 1, sem resumo e sem me perguntar nada.
+Continua. Leia o topo do PROGRESSO.md e siga do primeiro item sem marca até o INSTALADOR DE TESTE 2, sem resumo e sem me perguntar nada.
 ```
 
 ---
