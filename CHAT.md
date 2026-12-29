@@ -6,6 +6,39 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 21. Fase 6 até o instalador 1 (29/12/2026)
+
+```text
+Excelente, o ritmo melhorou muito. Continua do commit b202afe, com as mesmas regras e limites da resposta 20, até o INSTALADOR DE TESTE 1.
+
+PARA NÃO PARAR NEM ESQUECER
+- Agora, em 1 minuto: grave no topo do PROGRESSO.md um resumo das regras da resposta 20 e a lista abaixo, com caixas para marcar. Quando a conversa for compactada, leia esse topo e siga do primeiro item sem marca.
+- "Próximo passo" não é fim de mensagem: comece o próximo passo. Não escreva resumo antes do instalador 1.
+
+LISTA ATÉ O INSTALADOR 1
+[ ] 1. Robô fora de dezembro: tire a antena nova. É o mesmo robô, só sem gorro e sem luzes, com a cabeça lisa. Se sobrar um buraco no desenho, complete a cabeça.
+[ ] 2. Lembrar o gestor: se o app já consegue enviar por Teams ou e-mail, prepare o texto e abra a confirmação com clique. Se não consegue, deixe "Ainda não disponível".
+[ ] 3. Manutenção com dados reais: teste só a leitura, com o acesso que o app já tem: abrir a lista e Conferir. Não clique em Pedir ajuste nem em Aprovar e lançar. Se o acesso falhar, não contorne: anote.
+[ ] 4. Fase 6: Acompanhar (meu trabalho, portfólio e equipe) e Enviar status, com confirmação por clique.
+[ ] 5. Fase 7: Configurações completas, retirada da Agenda do menu e revisão geral.
+[ ] 6. Multi-sessões e pastas, sobre o trabalho do Matheus: 3 conversas ao mesmo tempo, sem uma travar a outra, e todas de volta ao reabrir o app.
+[ ] 7. Voz e chat: a voz para na hora em que eu falo por cima; a resposta aparece enquanto é escrita; a segunda tarefa não espera a primeira. Meça antes e depois.
+[ ] 8. Etapa 4, segurança.
+[ ] 9. Portão completo e prova, em uma cópia, de que conversas, tarefas, ferramentas e configurações continuam depois de instalar.
+[ ] 10. INSTALADOR DE TESTE 1. Confira que saiu do último commit, que não leva dados de exemplo nem chaves e que o envio simulado NÃO vem ligado nele: o envio é real, só com meu clique.
+[ ] 11. RELATORIO.md curto: onde está o instalador, como instalar, como voltar à versão de hoje, tempos antes e depois, o que ainda está "Ainda não disponível" e 10 testes para eu fazer à mão.
+
+Não instale. Com o instalador 1 pronto, me escreva em até 15 linhas e pare: quero testar antes da Parte B.
+```
+
+**Se ele parar antes do instalador 1, cole só isto:**
+
+```text
+Continua. Leia o topo do PROGRESSO.md e siga do primeiro item sem marca até o INSTALADOR DE TESTE 1, sem resumo e sem me perguntar nada.
+```
+
+---
+
 ## 20. Mais rápido, sem perder qualidade (28/12/2026)
 
 Substitui a 19. Cole **só esta**.
