@@ -6,6 +6,71 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 23. Modo live, navegador dentro do app, robô de pelúcia e ajustes (29/12/2026)
+
+Cole quando a 22 terminar ou parar.
+
+```text
+Testei o app novo e tenho estes ajustes. Ponha como caixas no topo do PROGRESSO.md, junto do que ainda faltar da resposta 22, e siga sem parar, com as mesmas regras e limites. Se o instalador 2 ainda não saiu, faça estes itens antes dele. Se já saiu, gere o INSTALADOR DE TESTE 3 e guarde os anteriores.
+
+[ ] G. MODO LIVE NO HOJE E NO CHAT
+- Botão visível ao lado do microfone, com nome "Conversar ao vivo", no Hoje e no Chat. Abre a conversa por voz direta com o Apollo. Reaproveite a função Falar do boneco e a voz que o app já usa; não crie outra.
+- Na tela: robô reagindo, estado (ouvindo, pensando, falando), o texto dos dois lados, silenciar microfone e encerrar. Esc encerra. A conversa fica salva no histórico; no Chat, continua na conversa aberta.
+- Ele para na hora em que eu falo por cima. Se a conexão cair, tenta de novo e avisa. Sem microfone ou permissão, diz o que fazer.
+- Só uma conversa ao vivo por vez, contando o boneco e a reunião. O microfone só liga com meu clique, aparece um aviso enquanto está ligado, e desliga ao encerrar, trocar de tela ou fechar.
+- Pedido de envio por voz só abre a confirmação. Sai com meu clique.
+
+[ ] H. CHAT
+- Tire a barra de rolagem visível da conversa e do histórico. Rolar com o mouse, o toque e o teclado continua funcionando. Se houver duas áreas rolando uma dentro da outra, deixe só uma. Mensagem nova leva ao fim, mas não me puxa se eu estiver lendo mais acima; nesse caso mostre um botão para descer.
+- Botão para minimizar e reabrir o histórico, como na versão de hoje. Minimizado, a conversa usa o espaço todo. O app lembra a escolha ao trocar de tela e ao reabrir.
+
+[ ] I. ÁUDIO NO MULTI-SESSÕES
+- Um microfone em cada conversa. Eu falo, o texto entra no campo daquela conversa e eu confiro antes de mandar. O áudio nunca cai em outra conversa, mesmo se eu clicar em outra enquanto ele transcreve. Um microfone ligado por vez. Use a transcrição que o app já tem.
+
+[ ] J. DEMANDAS DENTRO DO APP
+- Abrir na área central do próprio aplicativo, com o menu e os botões da direita no lugar. Nunca em nova guia, nova janela ou navegador. O conteúdo da tela não muda, nem a escolha de pasta. Links dentro dela também abrem ali, com Voltar; se um site não permitir, avise e ofereça abrir fora.
+- Não afrouxe a segurança do app inteiro para isso: a página fica isolada, sem acesso às funções internas.
+- Procure outros botões que abram guia ou janela sem precisar e corrija do mesmo jeito.
+
+[ ] K. VER O NAVEGADOR DENTRO DO APP
+- Quando uma ferramenta usar o navegador (gravar, testar ou rodar), mostre a tela dele ao vivo dentro do Apollo: grande na área central, com os cartões do fluxo ao lado e o passo atual destacado.
+- Mantenha o navegador e o login que as ferramentas já usam hoje. Caminho preferido: espelhar a imagem dele no app, sem trocar de navegador nem de perfil. Meça o tempo da ferramenta com e sem espelho; se atrasar mais de 10%, diminua os quadros por segundo.
+- Botões: Pausar, Continuar, Parar e "Assumir", que me deixa clicar e digitar quando for preciso, como no login. Ao assumir, a ferramenta espera. Se clicar pela imagem não ficar firme, "Assumir" traz a janela do navegador para a frente.
+- Senha: o campo aparece coberto no espelho. Não grave imagem, vídeo nem o que foi digitado.
+- Dá para minimizar o espelho e seguir usando o app. Se ele falhar, a ferramenta continua e avisa. Fora do modo ao vivo, a janela do navegador não fica pulando na minha frente.
+
+[ ] L. ROBÔ DE PELÚCIA
+O app ainda abre com o ícone antigo do Bits. Troque pelo robô novo, de pelúcia e rosto liso, em: ícone do programa, atalho, barra de tarefas, perto do relógio, instalador, avisos do Windows, boneco flutuante e a imagem dele na reunião, onde houver.
+- Baixe um a um, sem zip, e confira o sha256. Endereço: https://raw.githubusercontent.com/Ronildoc095/apolo/2350238fc5500b9f9d7fe16003603ee4dae2bd90/icones/ + nome
+  liso-natal-dormindo.png  f59c9ca71f176d6dfce7ef2a9069c4cf58569f26d80eef6a9e9be6ca4c8a1f8c
+  liso-natal-falando.png  ec547c542f0b5c8ccc71410faf3249db8f017f3e76bcb67ea8004294ed763154
+  liso-natal-feliz.png  c604aade040a0367590fb314658858de1b430e44117ad51dbbe05c3e451480bc
+  liso-natal-normal.png  de1e14cbd8238824bce9e0936e5c1405e4e13232a61a266d8f15069effd38153
+  liso-padrao-dormindo.png  f1d238d28f27d9cfb0a9eabbd3171b211259d27e8cfee04e6677a73de1699ddb
+  liso-padrao-falando.png  00144f77571d3b0d3fc6129ec1f42bb6ab527a0d798c2a1b9ad63d38465b9823
+  liso-padrao-feliz.png  9eae328ba83c15191a084d27afe7ecab2855cd2cf5ae3c28316d84f00c41f400
+  liso-padrao-normal.png  dd1835ba0eb285409baf5cd99a3a31b25918a060225eb3bad6dbafab6060603d
+- Boneco: normal, feliz ao terminar algo, falando enquanto fala, dormindo quando parado. A versão "natal" só de 1 a 31 de dezembro. O ícone do programa usa sempre a "liso-padrao-normal".
+- Gere o .ico com 16, 20, 24, 32, 40, 48, 64, 128 e 256. Nos tamanhos pequenos, aproxime o rosto para ficar nítido. Fundo transparente, sem corte.
+- Procure todo lugar que ainda usa a imagem antiga. O Windows guarda ícone em memória: confira pelo arquivo do programa, e não mexa no cache do Windows.
+- O robô desenhado dentro das telas (Hoje, Chat e Ferramentas) continua o do layout, por enquanto.
+
+[ ] M. CONFERIR
+- Teste de clique para cada item, com voz por áudio gerado e site de teste. Nada enviado de verdade.
+- Os prints da pasta telas-apollo incluem: modo live, histórico minimizado, microfone no multi-sessões, Demandas dentro do app, navegador ao vivo e o robô novo em cada lugar.
+- G, H, I, J e K mudam o layout de propósito: atualize a referência só dessas telas e anote quais.
+
+ORDEM: termine a 22, depois H, J, L, G, I, K e M. Portão completo, prova de que os dados continuam, instalador e RELATORIO.md. Não instale. Aí me escreva em até 15 linhas e pare.
+```
+
+**Se ele parar antes do instalador, cole só isto:**
+
+```text
+Continua. Leia o topo do PROGRESSO.md e siga do primeiro item sem marca até o próximo instalador de teste, sem resumo e sem me perguntar nada.
+```
+
+---
+
 ## 22. Agenda, "E aí, Apollo", fluxo das ferramentas, zoom e prints (29/12/2026)
 
 ```text
