@@ -6,6 +6,94 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 
 ---
 
+## 25. Corrigir o que testei, em paralelo, e depois a V2 (30/12/2026)
+
+Cole na mesma conversa. Vale no lugar da ordem da 24.
+
+```text
+Testei o app instalado e a qualidade não está boa: várias coisas marcadas como prontas não funcionam na minha mão. Pare no próximo ponto seguro, salve em um commit e siga este prompt. Ele muda a ordem: primeiro CORREÇÕES até o INSTALADOR DE CORREÇÃO, depois a V2 (Parte 2 da resposta 24). Não pergunte se pode seguir. Ponha tudo como caixas no topo do PROGRESSO.md. Limites de sempre: nada de envio de verdade, sem push nem merge na principal, sem instalar, sem mexer no app instalado, nos meus dados, no login nem na Bridge, sem mostrar chave ou senha.
+
+=== O QUE É "PRONTO" DAQUI PARA A FRENTE ===
+- Os testes passaram e o app falhou, porque testavam com microfone, resposta e dados simulados. Simulado continua útil, mas não basta para marcar uma caixa.
+- Só marque [x] depois de abrir o app empacotado (a versão gerada em pasta, sem instalar), com uma cópia dos meus dados, fazer o caminho que eu descrevi clicando e digitando, e ver o resultado no print. Perguntas de teste vão para a Bridge de verdade; envio de e-mail, Teams e convite continua simulado.
+- Para cada item: reproduza o defeito, tire um print de antes, corrija a causa, tire um de depois. Não conseguiu reproduzir ou provar: marque [?] e escreva o que falta. Nunca [x].
+- Confira qual versão eu testei: veja a versão do app de teste instalado, só lendo. Se for mais antiga que o código de agora, confira cada item no código de agora mesmo assim. O que já estiver certo, prove com print.
+
+=== TRABALHO EM PARALELO ===
+Está demorando demais. Se a sua ferramenta permite agentes auxiliares, use até 4 ao mesmo tempo; você coordena.
+- Primeiro, sozinho e rápido: item 0 e os componentes comuns (item 1). Commit.
+- Depois divida: Agente A = item 2 (chat). Agente B = itens 3 e 4 (gravação e multi-sessões). Agente C = itens 5 e 6 (Hoje, agenda, Aprendi, boneco). Agente D = itens 7 e 8 (Acompanhar, Configurações, Manutenção).
+- Cada um em sua própria pasta de trabalho (git worktree) e branch local, com porta e cópia dos dados próprias, para um não atrapalhar o outro. Cada um só mexe nos arquivos da sua parte. Precisou de arquivo comum: pede a você.
+- Passe a cada um o texto do item, os limites e a regra do que é pronto. Você junta uma branch por vez, roda os testes e confere no app. Não aceite "feito" sem o print.
+- Sem agentes auxiliares, ou se der erro de limite: diga em uma linha e faça na ordem 0, 1, 2, 3, 4, 5, 6, 7, 8.
+- Rode só os testes do que mudou. O portão completo é uma vez, antes do instalador.
+
+=== CORREÇÕES ===
+
+[ ] 0. O QUE O BITS TINHA E O APOLLO PERDEU
+- O Apollo foi refeito e deixou para trás pontos fortes do Bits. A regra é: motor do Bits, visual novo. Abra o código do Bits 1.0.24 e compare tela por tela com o Apollo: chat, resposta, histórico, anexos, voz, ferramentas, agenda, boneco, avisos, atalhos.
+- Tabela no RELATORIO.md: função do Bits | existe no Apollo | funciona igual | o que fazer. Traga de volta tudo que faltar, reaproveitando o código que já funcionava em vez de escrever outro. Cada falta vai para o item da tela dela.
+
+[ ] 1. BOTÕES E TAMANHOS (app inteiro)
+- Os botões estão grandes demais e me incomodam, principalmente em Acompanhar e Configurações. Quero minimalista. Estes tamanhos valem no lugar dos do apollo-ux, medidos na tela a 1366x768: botão principal 32 px de altura; secundário, filtro e aba 28; botão só de ícone 28; campo de uma linha 32; texto de botão 13 px; espaço lateral 10 a 12; cantos 8. Linha de Configurações entre 40 e 48. Chave liga e desliga 32x18.
+- Um conjunto só de botões e campos, usado em todas as telas. Botões da mesma linha têm a mesma altura e ficam alinhados. Nada de tamanho solto em cada tela.
+- O campo de conversa do Hoje e do Chat continua confortável: começa com uma linha e cresce até seis.
+
+[ ] 2. CHAT
+a) Histórico sumiu: fiz uma pergunta e ele apagou a conversa, deixando só a última resposta. Grave. A conversa só começa do zero quando eu clico em Nova conversa. Pergunta nova sempre entra embaixo das anteriores. Continua ao trocar de tela, fechar e abrir o app, dar erro ou usar voz. Ele também precisa lembrar do que foi dito antes na mesma conversa. Descubra a causa e veja se conversas minhas foram apagadas dos dados ou só da tela; se der, recupere. Prove com 10 perguntas seguidas, troca de tela e reabertura.
+b) Resposta sem formato: veio tudo emendado, com ** aparecendo. Mostre de verdade: negrito, títulos, parágrafos, listas com pontos e números, listas dentro de listas, tabelas, código com Copiar, links e citações. Reaproveite a formatação do Bits. Tem de ficar certo também enquanto o texto chega. Texto seguro: nada do que vem na resposta pode rodar como código. Confira também se as instruções dadas ao agente são as mesmas do Bits; se o Apollo manda um pedido mais pobre, a resposta sai pobre.
+c) Mostrar o que está fazendo: enquanto responde, mostre os passos reais, como no Bits: "Lendo seus e-mails", "Procurando na agenda", "Escrevendo". O passo atual anima, os prontos ganham um visto, com tempo e botão Parar. No fim, viram uma linha que abre com um clique. Só passos que aconteceram; não invente.
+d) Minimizar o histórico: já pedi e não foi feito. Um botão visível no topo da lista de conversas a recolhe para uma faixa estreita, igual ao que o menu principal da esquerda já faz. A faixa mantém Nova conversa e o botão de abrir. O app lembra a escolha.
+e) Prova de qualidade: faça as mesmas 8 perguntas no Bits 1.0.24 e no Apollo (e-mails do dia, agenda, resumo longo, tabela, passo a passo, busca na internet, arquivo anexado, continuação de conversa). Prints lado a lado. O Apollo não pode ficar pior em nenhuma.
+
+[ ] 3. GRAVAR FERRAMENTA (minha prioridade em Ferramentas)
+- Segunda vez que relato: clico em gravar, falo e ele não transcreve nem faz o que peço. Precisa funcionar falando E digitando.
+- Siga o som passo a passo no app empacotado e ache onde ele se perde: permissão do Windows, microfone escolhido, som chegando, envio, texto de volta, pedido ao agente, ação no navegador. Compare com o microfone do Chat, que usa a mesma transcrição.
+- Teste sem mim: toque um áudio gerado como entrada, mas com a transcrição e o navegador de verdade. "Abra o YouTube e pesquise jazz" tem de abrir, digitar, pesquisar e virar cartões. Faça 3 vezes falando e 3 digitando.
+- Na tela de gravar: medidor de volume, o texto do que ele ouviu, o que está fazendo agora e, se falhar, qual etapa falhou e um "Testar microfone" que mostra cada etapa com visto ou erro. Assim, se falhar comigo, eu mando a foto.
+- Se o microfone falhar, digitar continua funcionando na mesma gravação. Só depois disso siga com os conectores.
+
+[ ] 4. MULTI-SESSÕES
+- Os cartões estão enormes e a tela não rola. Cartões pequenos: 280 a 340 px de largura e 220 a 260 de altura, quantos couberem por linha; a 1366x768 devem aparecer pelo menos 6. A área dos cartões rola com o mouse. Dentro do cartão, as últimas mensagens também rolam; no fim delas, a rolagem passa para a página. Um botão abre a conversa em tela cheia e volta. Teste com 1, 6 e 20 conversas.
+
+[ ] 5. HOJE
+a) Marcar reunião só me deu 3 horários, todos no mesmo dia (8h, 8h30 e 9h). Quero escolher: uma linha com os próximos 10 dias úteis, com setas para seguir e um calendário para ir direto a qualquer data. Clicar no dia mostra todos os horários livres dele, separados em manhã e tarde, dentro do expediente. No topo, "Sugestões": até 5, em dias e períodos diferentes. Também posso digitar um horário. Livre quer dizer livre para mim e para os convidados, quando a agenda deles permitir ver; se não permitir, avise. Dia sem horário diz isso. Falando "daqui a 3 dias à tarde", já abre no lugar certo.
+b) Calendário: como no Bits, o dia é uma bolinha e o número de reuniões fica pequeno na quina de cima da bolinha, sem cobrir o dia. O dia em que há reunião marcada por mim ganha um risquinho embaixo. Quem marcou é o organizador da reunião no Outlook, não só o que foi marcado pelo app. Hoje, selecionado, com e sem reunião têm de ser fáceis de distinguir. Compare com o Bits lado a lado. Se eu não tiver reunião marcada por mim no mês, prove com dados de teste.
+c) Aprendi: o defeito continua. Um caminho de rede, sem espaços, segue reto, passa por trás da barra da direita e some. Tem de quebrar linha dentro do quadro. Corrija a causa: o item precisa poder encolher (min-width: 0 em toda a cadeia de flex e grid) e quebrar em qualquer ponto (overflow-wrap: anywhere). Caminho mostra também Copiar e Abrir pasta. Teste com o meu cartão real e com 300 letras sem espaço, no Aprendi, Check, Tarefas, Feito, Chat, Ferramentas e Manutenção.
+
+[ ] 6. MENU DO BONECO FLUTUANTE
+- O boneco é novo, mas o menu que abre continua o antigo. Refaça com o visual do Apollo e as mesmas funções, sem perder nenhuma: liste as de hoje antes e confira depois. Menu compacto, com a mesma fonte, cores, ícones e botões do app, claro e escuro. Abre para o lado que couber na tela, em qualquer canto e monitor, fecha com Esc ou clique fora e nunca sai cortado. Vale também para o balão de fala, os avisos e as janelinhas que saem dele.
+
+[ ] 7. ACOMPANHAR
+- O fundo da coluna acaba antes dos cartões, e os últimos ficam sobre o branco. O fundo acompanha o conteúdo: as colunas têm a altura da área e os cartões rolam dentro delas, com o título da coluna sempre à vista.
+- Os cartões ficam desalinhados e de tamanhos diferentes. Mesma largura, mesmo espaço entre eles e altura padrão: título em até 2 linhas, com "..." e o texto completo ao abrir. Há três cartõezinhos soltos em cima de A fazer: veja o que são, alinhe com a grade ou ponha no lugar certo, e me diga.
+- Nova tarefa: ao digitar, o campo encolhe. Deve ocupar a largura da coluna, com tamanho fixo, crescer para baixo se o texto for longo e não perder o foco.
+- Teste com 0, 3 e 40 tarefas. Confira também Portfólio e Equipe.
+
+[ ] 8. MANUTENÇÃO E CONFIGURAÇÕES
+- Manutenção: o robô está parado, como uma imagem. Use o robô vivo, igual ao do Hoje, com as mesmas regras de desempenho. Confira se ele é o vivo também em Ferramentas e no Conversar ao vivo.
+- Configurações: aplique os tamanhos do item 1. Título e explicação curta à esquerda, controle pequeno à direita, tudo alinhado, em largura boa de ler. Nenhuma opção some.
+
+[ ] 9. INSTALADOR DE CORREÇÃO
+- Confira o que ainda faltava da Parte 1 da resposta 24 (fluxo de ferramentas, navegador dentro do app, dados de exemplo na tela, voz única, telas a revisar). Feito e provado, entra. Se faltar muito, não segure este instalador: passe para a V2 e me avise.
+- Passe você mesmo, no app empacotado, por todo o caminho que descrevi, do Hoje às Configurações, a 1366x768 e a 1920x1080 com 125%. Depois portão completo e prova de que os dados continuam.
+- Gere o "Apollo Teste" com número de versão novo, visível em Configurações. Guarde os anteriores. Página telas-apollo com antes e depois de cada item.
+- Me escreva em até 20 linhas: caminho do instalador, uma tabela com os itens 0 a 8 (provado ou [?]) e o que só eu consigo testar. E, na mesma resposta, comece a V2.
+
+=== DEPOIS: V2 ===
+Parte 2 da resposta 24, do 2.1 ao 2.11, com as mesmas regras de pronto e em paralelo quando os itens não mexerem nos mesmos arquivos. Defeito que eu relatar passa na frente.
+
+Comece agora pelo item 0.
+```
+
+**Se ele parar antes do fim, cole só isto:**
+
+```text
+Sim, siga, e não pergunte se pode continuar. Leia o topo do PROGRESSO.md e vá do primeiro item sem marca da resposta 25, com agentes em paralelo se a ferramenta permitir. Só marque [x] com print do app empacotado. Quando escrever "sigo para", siga na mesma resposta.
+```
+
+---
+
 ## 24. Terminar a 23, instalador 2 e V2 (30/12/2026)
 
 Cole na mesma conversa. Já inclui o que falta da 23.
