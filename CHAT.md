@@ -112,7 +112,12 @@ Comece agora pela 1.1.
 **Se ele parar antes do fim, cole só isto:**
 
 ```text
-Sim, siga, e não pergunte se pode continuar. Leia o topo do PROGRESSO.md e vá do primeiro item sem marca da resposta 24, sem resumo entre as caixas. Depois do instalador 2, comece a Parte 2 direto.
+Sim, siga, e não pergunte se pode continuar: a resposta é sempre sim. Leia o topo do PROGRESSO.md e vá do primeiro item sem marca da resposta 24, sem resumo entre as caixas. Depois do instalador 2, comece a Parte 2 direto.
+Antes do instalador 2, se ainda não fez, resolva também:
+1. Voz ao vivo e reunião juntas: só uma pode usar a voz por vez. Guarde em um lugar só do app quem está usando (modo live, boneco ou reunião) e faça todos consultarem ali. Se a reunião estiver usando, o botão Conversar ao vivo avisa e não abre. Se o modo live estiver aberto quando a reunião for usar a voz, pergunte antes de encerrar. Ao fechar, travar ou cair a conexão, libera sozinho. Teste os dois sentidos.
+2. Teste de envio por voz: faça o teste aceitar quebra de linha do Windows e do Linux, sem enfraquecer o que ele confere. Não mude a configuração do git nem converta os arquivos do projeto. Ele tem de passar nesta cópia.
+3. As 12 telas "a revisar": na caixa M com E, olhe uma por uma. Corrija o que for defeito. O que for mudança pedida por mim, anote o motivo no RELATORIO.md e atualize a referência. Nenhuma fica "a revisar" no instalador 2.
+4. Marque a caixa G no PROGRESSO.md, se ainda estiver sem marca.
 ```
 
 ---
