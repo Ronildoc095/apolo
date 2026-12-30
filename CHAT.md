@@ -38,6 +38,7 @@ Está demorando demais. Se a sua ferramenta permite agentes auxiliares, use até
 - Os botões estão grandes demais e me incomodam, principalmente em Acompanhar e Configurações. Quero minimalista. Estes tamanhos valem no lugar dos do apollo-ux, medidos na tela a 1366x768: botão principal 32 px de altura; secundário, filtro e aba 28; botão só de ícone 28; campo de uma linha 32; texto de botão 13 px; espaço lateral 10 a 12; cantos 8. Linha de Configurações entre 40 e 48. Chave liga e desliga 32x18.
 - Um conjunto só de botões e campos, usado em todas as telas. Botões da mesma linha têm a mesma altura e ficam alinhados. Nada de tamanho solto em cada tela.
 - O campo de conversa do Hoje e do Chat continua confortável: começa com uma linha e cresce até seis.
+- Menu principal da esquerda: Hoje, Chat, Ferramentas e os outros estão amontoados no alto. Centralize o grupo na altura livre entre o topo e o que fica no rodapé, com mais distância entre eles: 12 a 20 px, conforme a altura da janela. Ícone e texto não crescem, só o espaço. Em janela baixa, o espaço diminui até 4 px antes de qualquer coisa ser cortada. Vale para o menu aberto e o recolhido, e os botões não mudam de lugar ao trocar de tela. Confira a 1366x768, 1920x1080 e 1100x640.
 
 [ ] 2. CHAT
 a) Histórico sumiu: fiz uma pergunta e ele apagou a conversa, deixando só a última resposta. Grave. A conversa só começa do zero quando eu clico em Nova conversa. Pergunta nova sempre entra embaixo das anteriores. Continua ao trocar de tela, fechar e abrir o app, dar erro ou usar voz. Ele também precisa lembrar do que foi dito antes na mesma conversa. Descubra a causa e veja se conversas minhas foram apagadas dos dados ou só da tela; se der, recupere. Prove com 10 perguntas seguidas, troca de tela e reabertura.
@@ -90,6 +91,7 @@ Comece agora pelo item 0.
 
 ```text
 Sim, siga, e não pergunte se pode continuar. Leia o topo do PROGRESSO.md e vá do primeiro item sem marca da resposta 25, com agentes em paralelo se a ferramenta permitir. Só marque [x] com print do app empacotado. Quando escrever "sigo para", siga na mesma resposta.
+Inclua no item 1, se ainda não estiver: no menu principal da esquerda, os botões (Hoje, Chat, Ferramentas e os outros) estão amontoados no alto. Centralize o grupo na altura livre, com 12 a 20 px entre eles conforme a altura da janela, sem aumentar ícone nem texto. Em janela baixa, reduza o espaço até 4 px, sem cortar nada. Vale para o menu aberto e o recolhido.
 ```
 
 ---
