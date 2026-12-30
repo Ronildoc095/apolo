@@ -11,13 +11,15 @@ A resposta mais nova fica sempre no topo. Use o botão de copiar no canto do blo
 Cole na mesma conversa. Vale no lugar da ordem da 24.
 
 ```text
-Testei o app instalado e a qualidade não está boa: várias coisas marcadas como prontas não funcionam na minha mão. Pare no próximo ponto seguro, salve em um commit e siga este prompt. Ele muda a ordem: primeiro CORREÇÕES até o INSTALADOR DE CORREÇÃO, depois a V2 (Parte 2 da resposta 24). Não pergunte se pode seguir. Ponha tudo como caixas no topo do PROGRESSO.md. Limites de sempre: nada de envio de verdade, sem push nem merge na principal, sem instalar, sem mexer no app instalado, nos meus dados, no login nem na Bridge, sem mostrar chave ou senha.
+Testei o INSTALADOR DE TESTE 2, o "Apollo Teste", e a qualidade não está boa: várias coisas marcadas como prontas não funcionam na minha mão. Todos os defeitos abaixo são dele. Pare no próximo ponto seguro, salve em um commit o que já começou da V2, na branch dela, e siga este prompt. Ele muda a ordem: primeiro CORREÇÕES até o INSTALADOR DE CORREÇÃO, depois a V2 (Parte 2 da resposta 24). Não pergunte se pode seguir. Ponha tudo como caixas no topo do PROGRESSO.md. Limites de sempre: nada de envio de verdade, sem push nem merge na principal, sem instalar, sem mexer no app instalado, nos meus dados, no login nem na Bridge, sem mostrar chave ou senha.
 
 === O QUE É "PRONTO" DAQUI PARA A FRENTE ===
 - Os testes passaram e o app falhou, porque testavam com microfone, resposta e dados simulados. Simulado continua útil, mas não basta para marcar uma caixa.
 - Só marque [x] depois de abrir o app empacotado (a versão gerada em pasta, sem instalar), com uma cópia dos meus dados, fazer o caminho que eu descrevi clicando e digitando, e ver o resultado no print. Perguntas de teste vão para a Bridge de verdade; envio de e-mail, Teams e convite continua simulado.
 - Para cada item: reproduza o defeito, tire um print de antes, corrija a causa, tire um de depois. Não conseguiu reproduzir ou provar: marque [?] e escreva o que falta. Nunca [x].
-- Confira qual versão eu testei: veja a versão do app de teste instalado, só lendo. Se for mais antiga que o código de agora, confira cada item no código de agora mesmo assim. O que já estiver certo, prove com print.
+- Os defeitos são da versão mais nova, então não responda que já estava corrigido. Se no seu teste funciona e comigo não, ache a diferença: app empacotado ou de desenvolvimento, dados reais ou de teste, tamanho da janela, microfone, login. Anote qual era.
+- Desmarque no PROGRESSO.md as caixas antigas que este teste derrubou (chat, gravação, Aprendi, agenda, multi-sessões, tamanhos e robô) e explique em uma linha por que o teste delas não pegou o defeito.
+- Trabalhe em uma branch local de correção, a partir da tag do instalador 2. Se não houver a tag, use o commit que gerou aquele instalador. No fim, leve as correções para a branch da V2.
 
 === TRABALHO EM PARALELO ===
 Está demorando demais. Se a sua ferramenta permite agentes auxiliares, use até 4 ao mesmo tempo; você coordena.
@@ -76,7 +78,7 @@ c) Aprendi: o defeito continua. Um caminho de rede, sem espaços, segue reto, pa
 - Configurações: aplique os tamanhos do item 1. Título e explicação curta à esquerda, controle pequeno à direita, tudo alinhado, em largura boa de ler. Nenhuma opção some.
 
 [ ] 9. INSTALADOR DE CORREÇÃO
-- Confira o que ainda faltava da Parte 1 da resposta 24 (fluxo de ferramentas, navegador dentro do app, dados de exemplo na tela, voz única, telas a revisar). Feito e provado, entra. Se faltar muito, não segure este instalador: passe para a V2 e me avise.
+- Confira também, no app empacotado, o que eu ainda não testei: fluxo de ferramentas com o "+", navegador dentro do app, Demandas dentro do app, Conversar ao vivo, microfone do Multi-sessões, dados de exemplo na tela e voz única entre reunião e modo live. O que falhar, corrija. Se algo for demorar muito, não segure este instalador: marque [?], me avise e trate no começo da V2.
 - Passe você mesmo, no app empacotado, por todo o caminho que descrevi, do Hoje às Configurações, a 1366x768 e a 1920x1080 com 125%. Depois portão completo e prova de que os dados continuam.
 - Gere o "Apollo Teste" com número de versão novo, visível em Configurações. Guarde os anteriores. Página telas-apollo com antes e depois de cada item.
 - Me escreva em até 20 linhas: caminho do instalador, uma tabela com os itens 0 a 8 (provado ou [?]) e o que só eu consigo testar. E, na mesma resposta, comece a V2.
@@ -91,7 +93,6 @@ Comece agora pelo item 0.
 
 ```text
 Sim, siga, e não pergunte se pode continuar. Leia o topo do PROGRESSO.md e vá do primeiro item sem marca da resposta 25, com agentes em paralelo se a ferramenta permitir. Só marque [x] com print do app empacotado. Quando escrever "sigo para", siga na mesma resposta.
-Inclua no item 1, se ainda não estiver: no menu principal da esquerda, os botões (Hoje, Chat, Ferramentas e os outros) estão amontoados no alto. Centralize o grupo na altura livre, com 12 a 20 px entre eles conforme a altura da janela, sem aumentar ícone nem texto. Em janela baixa, reduza o espaço até 4 px, sem cortar nada. Vale para o menu aberto e o recolhido.
 ```
 
 ---
